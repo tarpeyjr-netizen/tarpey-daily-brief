@@ -59,7 +59,7 @@
 <div class="wrap">
   <a class="back" href="/trivia">&larr; Back to trivia</a>
   <h1><span>Durham Academy</span> Cavaliers Softball, 2022&ndash;2026</h1>
-  <p class="sub">Name every player who appeared in a varsity game for Durham Academy softball from 2022 through 2026. Type a player once and she fills in every season she played. Where players share a last name (Wiles, Gupta, Tarpey) or a first name, add the rest.</p>
+  <p class="sub">Name every player who appeared in a varsity game for Durham Academy softball from 2022 through 2026. Type a player once and she fills in every season she played. A last name credits every player who shares it (all the Wiles, Guptas and Tarpeys).</p>
 
   <div class="sticky">
     <div class="bar">
@@ -179,9 +179,8 @@ function guess(v, auto){
   const inp=$("guess"), msg=$("msg");
   const names=lookup(q) || lookup(q.replace(/ /g,""));
   if(!names){ if(auto) return; msg.textContent="Not on the board: "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
-  if(names.size>1){ if(auto) return; msg.textContent="More than one match: "+[...names].join(", ")+". Add a first name."; msg.className="msg bad"; return; }
-  const name=[...names][0];
-  const all=SLOTS.map((s,i)=>s.name===name?i:-1).filter(i=>i>=0);
+  const name=[...names].join(" + ");
+  const all=SLOTS.map((s,i)=>names.has(s.name)?i:-1).filter(i=>i>=0);
   const fresh=all.filter(i=>!found[i]);
   if(!fresh.length){ if(auto) return; msg.textContent="Already got "+name; msg.className="msg"; inp.value=""; return; }
   fresh.forEach(i=>{ found[i]=true; paint(i,true); });
