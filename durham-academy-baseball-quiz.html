@@ -9,7 +9,7 @@
   :root{--bg:#0b1a33;--panel:#12264a;--line:#244472;--ink:#eaf1ff;--mute:#8fa6cc;--gold:#3fae6a;--ok:#2ecc71;--miss:#ff6b6b;}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  .wrap{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
+  .wrap{max-width:1500px;margin:0 auto;padding:16px 16px 48px}
   a.back{color:var(--mute);font-size:13px;text-decoration:none}
   h1{margin:8px 0 2px;font-size:26px}
   h1 span{color:var(--gold)}
@@ -34,14 +34,16 @@
   .msg.good{color:var(--ok)} .msg.bad{color:var(--miss)}
   .progress{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
   .progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:12px;align-items:start}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;align-items:start}
+  @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .card h3{margin:0;padding:8px 12px;font-size:17px;background:#1b3763;display:flex;justify-content:space-between;align-items:center}
+  .card h3{margin:0;padding:8px 8px;font-size:16px;background:#1b3763;display:flex;justify-content:space-between;align-items:center}
   .card h3 small{color:var(--mute);font-weight:500;font-size:12px}
   .card.done h3 small{color:var(--ok)}
   .sec{padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);background:#0f2140;border-top:1px solid var(--line)}
-  .row{display:flex;align-items:center;gap:8px;padding:5px 12px;border-top:1px solid var(--line);min-height:32px;font-size:14px}
-  .nm{flex:1;font-weight:600}
+  .row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:1px solid var(--line);min-height:32px;font-size:14px}
+  .nm{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .gs{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px}
   .row.got .nm{color:var(--ok)} .row.got .gs{color:var(--ink)}
   .row.missed .nm{color:var(--miss)}
