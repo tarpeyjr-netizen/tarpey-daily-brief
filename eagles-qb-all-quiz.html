@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Every Eagles QB Since 1970 – Name Them All</title>
+<style>
+  :root{--bg:#0b1a33;--panel:#12264a;--line:#244472;--ink:#eaf1ff;--mute:#8fa6cc;--red:#e81828;--ok:#2ecc71;--miss:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+  h1{margin:0 0 2px;font-size:26px}
+  h1 span{color:var(--red)}
+  .sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat{min-width:90px}
+  .stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+  .stat small{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+  #guess{flex:1;min-width:200px;font-size:18px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:#0b1a33;color:var(--ink);outline:none}
+  #guess:focus{border-color:var(--red)}
+  #guess.shake{animation:shake .25s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b3763;color:var(--ink);cursor:pointer}
+  button:hover{background:#244472}
+  button.primary{background:var(--red);border-color:var(--red);font-weight:600}
+  button.primary:hover{background:#c40f1d}
+  .opts{display:flex;gap:16px;align-items:center;margin:10px 2px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .msg{min-height:22px;margin:6px 2px;font-size:14px;color:var(--mute)}
+  .msg.good{color:var(--ok)} .msg.bad{color:var(--miss)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px;margin-top:6px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  .row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);min-height:38px}
+  .rk{width:30px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+  .nm{flex:1;font-weight:600}
+  .hr{width:72px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+  .row.got .nm{color:var(--ok)}
+  .row.got .hr{color:var(--ink)}
+  .row.missed .nm{color:var(--miss)}
+  .row.flash{animation:flash .9s}
+  @keyframes flash{from{background:#2ecc7155}to{background:transparent}}
+  .result{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .result.show{display:block}
+  .result h2{margin:0 0 4px}
+  .foot{margin-top:22px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="/trivia" style="color:#8fa6cc;font-size:13px;text-decoration:none">&larr; Back to trivia</a>
+  <h1 style="margin-top:10px"><span>Eagles</span> QBs Since 1970: Every Passer</h1>
+  <p class="sub">Name all 47 quarterbacks who threw more than 10 passes in a regular season for the Eagles from 1970 through 2026. Last name is enough; for the two Detmers and the two McMahons, add a first name.</p>
+
+  <div class="bar">
+    <div class="stat"><b id="score">0 / 47</b><small>Found</small></div>
+    <div class="stat"><b id="clock">5:00</b><small>Time left</small></div>
+    <input id="guess" type="text" placeholder="Press Start, then type a name" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+    <button id="start" class="primary">Start</button>
+    <button id="giveup" disabled>Give up</button>
+  </div>
+
+  <div class="opts">
+    <label><input type="checkbox" id="showhr" checked> Show attempts and years</label>
+    <label><input type="checkbox" id="hide"> Hard mode (no hints)</label>
+    <span id="best"></span>
+  </div>
+  <div class="msg" id="msg"></div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="result" id="result">
+    <h2 id="rtitle"></h2>
+    <div id="rbody" class="sub"></div>
+    <button class="primary" id="again">Play again</button>
+  </div>
+
+  <p class="foot">Data: philadelphiaeagles.com team stats, regular-season passing tables for 1970 through 2026 (2026 is still in progress). A quarterback is listed if he had more than 10 pass attempts in at least one season; ranking and the ATT figure are his total regular-season attempts for the Eagles since 1970 (Norm Snead and Roman Gabriel&rsquo;s earlier years are not counted). Years are the seasons with any attempts.</p>
+</div>
+
+<script>
+const DATA = [
+ [1, "Donovan McNabb", "4,746 ATT · 1999–2009", []],
+ [2, "Ron Jaworski", "3,918 ATT · 1977–1986", ["jaws", "jaworski"]],
+ [3, "Randall Cunningham", "3,362 ATT · 1985–1995", ["randall"]],
+ [4, "Jalen Hurts", "2,547 ATT · 2020–2026", []],
+ [5, "Carson Wentz", "2,492 ATT · 2016–2020", []],
+ [6, "Michael Vick", "1,300 ATT · 2009–2013", ["michael vick", "mike vick", "vick"]],
+ [7, "Nick Foles", "1,189 ATT · 2012–2014, 2017–2018", ["nicholas foles"]],
+ [8, "Roman Gabriel", "1,185 ATT · 1973–1977", []],
+ [9, "Rodney Peete", "756 ATT · 1995–1998", ["rod peete"]],
+ [10, "Ty Detmer", "645 ATT · 1996–1997", ["ty", "tyler detmer"]],
+ [11, "Sam Bradford", "532 ATT · 2015", ["samuel bradford"]],
+ [12, "Mike Boryla", "514 ATT · 1974–1976", ["michael boryla"]],
+ [13, "Bobby Hoying", "449 ATT · 1997–1998", ["bob hoying"]],
+ [14, "Pete Liske", "407 ATT · 1971–1972", ["peter liske"]],
+ [15, "Mark Sanchez", "400 ATT · 2014–2015", ["sanchez"]],
+ [16, "Bubby Brister", "385 ATT · 1993–1994", ["walter brister"]],
+ [17, "Jim McMahon", "363 ATT · 1990–1992", ["james mcmahon", "jim mcmahon"]],
+ [18, "Koy Detmer", "354 ATT · 1998–2005", ["koy"]],
+ [19, "Norm Snead", "335 ATT · 1970", ["norman snead"]],
+ [20, "Kevin Kolb", "319 ATT · 2008–2010", []],
+ [21, "A.J. Feeley", "309 ATT · 2001–2002, 2006–2007", ["aj feeley", "feeley", "a j feeley"]],
+ [22, "John Reaves", "263 ATT · 1972–1974", []],
+ [23, "Joe Pisarcik", "248 ATT · 1980–1984", ["joseph pisarcik"]],
+ [24, "Doug Pederson", "227 ATT · 1999", ["douglas pederson"]],
+ [25, "Mike McMahon", "207 ATT · 2005", ["michael mcmahon", "mike mcmahon"]],
+ [26, "Rick Arrington", "204 ATT · 1970–1972", ["richard arrington"]],
+ [27, "Tanner McKee", "202 ATT · 2024–2026", ["mckee"]],
+ [28, "Jeff Garcia", "188 ATT · 2006", ["jeffrey garcia"]],
+ [29, "Ken O'Brien", "137 ATT · 1993", ["kenneth obrien", "obrien", "ken obrien"]],
+ [30, "Gardner Minshew", "136 ATT · 2021–2022", ["minshew"]],
+ [31, "Jeff Kemp", "114 ATT · 1991", ["jeffrey kemp"]],
+ [32, "Vince Young", "114 ATT · 2011", []],
+ [33, "Scott Tinsley", "86 ATT · 1987", []],
+ [34, "Joe Milton III", "86 ATT · 2026", ["joe milton", "milton"]],
+ [35, "Matt Cavanaugh", "79 ATT · 1986, 1988–1989", ["matthew cavanaugh"]],
+ [36, "John Walton", "65 ATT · 1976, 1978–1979", []],
+ [37, "Brad Goebel", "56 ATT · 1991", ["bradley goebel"]],
+ [38, "Matt Barkley", "50 ATT · 2013–2014", ["matthew barkley"]],
+ [39, "Kenny Pickett", "42 ATT · 2024", []],
+ [40, "Jeff Blake", "37 ATT · 2004", ["jeffrey blake"]],
+ [41, "Nate Sudfeld", "37 ATT · 2017–2018, 2020", ["nathan sudfeld"]],
+ [42, "Pat Ryan", "26 ATT · 1991", ["patrick ryan"]],
+ [43, "Marcus Mariota", "23 ATT · 2023", []],
+ [44, "Mike Kafka", "16 ATT · 2011", ["michael kafka"]],
+ [45, "Guido Merkens", "14 ATT · 1987", []],
+ [46, "Mark Rypien", "13 ATT · 1996", []],
+ [47, "Marty Horn", "11 ATT · 1987", ["martin horn"]]
+];
+const TOTAL = DATA.length; 
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.\-']/g," ").replace(/\s+/g," ").trim();
+const keys = DATA.map(d => {
+  const full = norm(d[1]); const last = full.split(" ").slice(-1)[0];
+  return new Set([full, last, ...d[3].map(norm)]);
+});
+const found = new Array(TOTAL).fill(false);
+let timer=null, left=600, running=false;
+const $ = id => document.getElementById(id);
+
+function best(){ try{return +localStorage.getItem("phi_eagles_qb_all_best")||0}catch(e){return 0} }
+function saveBest(n){ try{ if(n>best()) localStorage.setItem("phi_eagles_qb_all_best",n) }catch(e){} }
+function showBest(){ const b=best(); $("best").textContent = b? "Best: "+b+" / "+TOTAL : ""; }
+
+function render(){
+  const g=$("grid"); g.innerHTML="";
+  const half=Math.ceil(TOTAL/2);
+  const hideHR = $("hide").checked || !$("showhr").checked;
+  // column-major so ranks read down each column
+  const order=[]; for(let i=0;i<half;i++){ order.push(i); if(i+half<TOTAL) order.push(i+half); }
+  order.forEach(i=>{
+    const d=DATA[i]; const r=document.createElement("div");
+    r.className="row"+(found[i]?" got":""); r.id="r"+i;
+    r.innerHTML=`<span class="rk">${i>0&&DATA[i-1][0]===d[0]?"":d[0]}</span><span class="nm">${found[i]?d[1]:""}</span><span class="hr">${(found[i]||!hideHR)?d[2]:""}</span>`;
+    g.appendChild(r);
+  });
+  const n=found.filter(Boolean).length;
+  $("score").textContent=n+" / "+TOTAL;
+}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function start(){
+  found.fill(false); left=600; running=true;
+  $("result").classList.remove("show");
+  $("guess").disabled=false; $("guess").value=""; $("guess").focus();
+  $("start").disabled=true; $("giveup").disabled=false;
+  $("msg").textContent=""; $("msg").className="msg";
+  $("clock").textContent=fmt(left);
+  render();
+  clearInterval(timer);
+  timer=setInterval(()=>{ left--; $("clock").textContent=fmt(left); if(left<=0) end(); },1000);
+}
+function end(){
+  if(!running) return; running=false; clearInterval(timer);
+  $("guess").disabled=true; $("start").disabled=false; $("giveup").disabled=true;
+  const n=found.filter(Boolean).length;
+  saveBest(n); showBest();
+  DATA.forEach((d,i)=>{ if(!found[i]){ const r=$("r"+i); r.classList.add("missed"); r.querySelector(".nm").textContent=d[1]; r.querySelector(".hr").textContent=d[2]; }});
+  $("rtitle").textContent = n===TOTAL ? "Perfect. Every one." : n+" of "+TOTAL;
+  const pct=Math.round(n/TOTAL*100);
+  $("rbody").textContent = (n===TOTAL?"You cleared the board":"You got "+pct+"%")+" with "+fmt(left)+" left. Missed names are in red.";
+  $("result").classList.add("show");
+}
+function guess(v){
+  const q=norm(v); if(!q) return;
+  const idx=[]; keys.forEach((k,i)=>{ if(k.has(q)) idx.push(i); });
+  const inp=$("guess"), msg=$("msg");
+  if(!idx.length){ msg.textContent="Not on the list: "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
+  if(idx.length>1){ if(inp.dataset.auto==='1') return; msg.textContent='More than one '+v+': '+idx.map(i=>DATA[i][1]).join(', ')+'. Add a first name.'; msg.className='msg bad'; return; }
+  const fresh=idx.filter(i=>!found[i]);
+  if(!fresh.length){ msg.textContent="Already got "+DATA[idx[0]][1]; msg.className="msg"; inp.value=""; return; }
+  fresh.forEach(i=>{ found[i]=true; });
+  inp.value="";
+  msg.textContent="✓ "+fresh.map(i=>DATA[i][1]+" ("+DATA[i][2]+")").join(", "); msg.className="msg good";
+  render();
+  fresh.forEach(i=>$("r"+i).classList.add("flash"));
+  if(found.every(Boolean)) end();
+}
+$("guess").addEventListener("keydown",e=>{ if(e.key==="Enter") guess(e.target.value); });
+// auto-accept on exact unique match while typing (Sporcle style)
+$("guess").addEventListener("input",e=>{
+  const q=norm(e.target.value); if(!q||!running) return;
+  const idx=[]; keys.forEach((k,i)=>{ if(k.has(q)&&!found[i]) idx.push(i); });
+  if(idx.length && q.length>=3){
+    // only auto-fire if no longer name could still match (avoid "Jones" vs "Jonestown" style clashes)
+    const longer=[...keys].some(k=>[...k].some(x=>x!==q && x.startsWith(q+" ")));
+    if(!longer){ e.target.dataset.auto='1'; guess(e.target.value); e.target.dataset.auto='0'; }
+  }
+});
+$("start").onclick=start; $("again").onclick=start; $("giveup").onclick=end;
+$("showhr").onchange=render;
+$("hide").onchange=()=>{ if($("hide").checked) $("showhr").checked=false; else $("showhr").checked=true; render(); };
+showBest(); render();
+</script>
+</body>
+</html>
