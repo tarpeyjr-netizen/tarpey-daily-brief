@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Durham Academy Softball 2022–2026 – Name Them All</title>
+<style>
+  :root{--bg:#0b1a33;--panel:#12264a;--line:#244472;--ink:#eaf1ff;--mute:#8fa6cc;--gold:#3fae6a;--ok:#2ecc71;--miss:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1500px;margin:0 auto;padding:16px 16px 48px}
+  a.back{color:var(--mute);font-size:13px;text-decoration:none}
+  h1{margin:8px 0 2px;font-size:26px}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+  .sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat{min-width:90px}
+  .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .stat small{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+  #guess{flex:1;min-width:200px;font-size:18px;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:#0b1a33;color:var(--ink);outline:none;font-family:inherit}
+  #guess:focus{border-color:var(--gold)}
+  #guess.shake{animation:shake .25s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  button{font:inherit;color:var(--ink);padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b3763;cursor:pointer}
+  button:hover:not(:disabled){background:#244472}
+  button:disabled{opacity:.5;cursor:default}
+  button.primary{background:var(--gold);border-color:var(--gold);color:#06210f;font-weight:700}
+  button.primary:hover:not(:disabled){background:#2f8f52}
+  .opts{display:flex;gap:16px;align-items:center;margin:8px 2px 0;color:var(--mute);font-size:14px;flex-wrap:wrap}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .msg{min-height:22px;margin:6px 2px 0;font-size:14px;color:var(--mute)}
+  .msg.good{color:var(--ok)} .msg.bad{color:var(--miss)}
+  .progress{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;align-items:start}
+  @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .card h3{margin:0;padding:8px 8px;font-size:16px;background:#1b3763;display:flex;justify-content:space-between;align-items:center}
+  .card h3 small{color:var(--mute);font-weight:500;font-size:12px}
+  .card.done h3 small{color:var(--ok)}
+  .sec{padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);background:#0f2140;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:1px solid var(--line);min-height:32px;font-size:14px}
+  .nm{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gs{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px}
+  .row.got .nm{color:var(--ok)} .row.got .gs{color:var(--ink)}
+  .row.missed .nm{color:var(--miss)}
+  .row.flash{animation:flash .9s}
+  @keyframes flash{from{background:#2ecc7155}to{background:transparent}}
+  .result{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .result.show{display:block}
+  .result h2{margin:0 0 4px}
+  .foot{margin-top:22px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/trivia">&larr; Back to trivia</a>
+  <h1><span>Durham Academy</span> Cavaliers Softball, 2022&ndash;2026</h1>
+  <p class="sub">Name every player who appeared in a varsity game for Durham Academy softball from 2022 through 2026. Type a player once and she fills in every season she played. Where players share a last name (Wiles, Gupta, Tarpey) or a first name, add the rest.</p>
+
+  <div class="sticky">
+    <div class="bar">
+      <div class="stat"><b id="score">0 / 0</b><small>Found</small></div>
+      <div class="stat"><b id="clock">10:00</b><small>Time left</small></div>
+      <input id="guess" type="text" placeholder="Press Start, then type a player" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+      <button id="start" class="primary">Start</button>
+      <button id="giveup" disabled>Give up</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="opts">
+      <label><input type="checkbox" id="showgs" checked> Show games-played hints</label>
+      <label><input type="checkbox" id="hard"> Hard mode (no hints)</label>
+      <span id="best"></span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="result" id="result">
+    <h2 id="rtitle"></h2>
+    <div id="rbody" class="sub"></div>
+    <button class="primary" id="again">Play again</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">Data: MaxPreps varsity player stats for Durham Academy softball, 2021&ndash;22 through 2025&ndash;26 (games played, plus pitching appearances where recorded). Anyone with a games-played entry is listed; players on the roster who never appeared are not. The 2021 season (0&ndash;1 on MaxPreps) has no roster or stats, so it is not included. MaxPreps shows abbreviated names; full names come from each player&rsquo;s profile address, and nicknames are possible (Ry Tarpey appears there as Ava Tarpey in 2022 and 2023).</p>
+</div>
+
+<script>
+const DB = {"seasons":[[2026,[["Emma Asnani",17,null,"H"],["Meera Gupta",17,12,"HP"],["Siyona Gupta",17,5,"HP"],["Stella Teis",17,14,"HP"],["Vera Ruth",17,null,"H"],["Charlotte Gunsch",16,null,"H"],["Ry Tarpey",16,null,"H"],["Lillian Dardani",15,null,"H"],["Claire Lynch",13,null,"H"],["Cameron Keegan",7,null,"H"],["Eva Lasch-Gabara",6,null,"H"],["Cadie Gooch",5,null,"H"],["Olivia Pickens",4,null,"H"],["Scarlett Gao",4,null,"H"],["Jacky Rodriguez",1,null,"H"],["Kayla Cloninger",1,null,"H"]]],[2025,[["Maya Patel",17,7,"HP"],["Meera Gupta",17,15,"HP"],["Whitney Wiles",17,7,"HP"],["Cassie Stallone",16,null,"H"],["Claire Lynch",16,1,"HP"],["Matelon Barber",16,null,"H"],["Stella Teis",16,15,"HP"],["Lillian Dardani",15,null,"H"],["Ry Tarpey",15,null,"H"],["Emerson Windram",12,null,"H"],["Cadie Gooch",9,null,"H"],["Emma Asnani",9,null,"H"],["Kate Ryan",6,null,"H"],["Gabriella Nelson",2,1,"HP"],["Leon Keefe",1,null,"H"]]],[2024,[["Claire Lynch",14,null,"H"],["Maya Patel",14,8,"HP"],["Stella Teis",14,13,"HP"],["Whitney Wiles",14,10,"HP"],["Emerson Windram",13,null,"H"],["Matelon Barber",13,null,"H"],["Cadie Gooch",11,null,"H"],["Kate Ryan",10,null,"H"],["Sophie Mithani",9,1,"HP"],["Ry Tarpey",8,null,"H"],["Vera Ruth",7,null,"H"],["Julia Zhou",6,null,"H"],["Neta Ariely",4,null,"H"],["Gabriella Nelson",2,null,"H"],["Kacy Sun",2,null,"H"],["Scarlett Gao",2,null,"H"]]],[2023,[["Amelia Fay",18,null,"H"],["Elliott Cochran",18,null,"H"],["Whitney Wiles",18,14,"HP"],["Anabel Gutierrez",17,null,"H"],["Maya Patel",17,9,"HP"],["Stella Teis",17,16,"HP"],["Vera Ruth",17,null,"H"],["Holly Wilcox",16,null,"H"],["Ry Tarpey",14,null,"H"],["Emerson Windram",10,null,"H"],["Matelon Barber",10,null,"H"],["Rashyia Williams",10,null,"H"],["Kate Ryan",7,null,"H"],["Maya Maynard",7,null,"H"],["Sarah Jackson",6,null,"H"],["Sophie Mithani",5,null,"H"],["Neta Ariely",4,null,"H"]]],[2022,[["Holly Wilcox",13,1,"HP"],["Whitney Wiles",13,10,"HP"],["Elliott Cochran",12,null,"H"],["Emerson Windram",12,null,"H"],["Stephanie Krieger",12,null,"H"],["Makenzie Wiles",10,null,"H"],["Maya Maynard",10,null,"H"],["Anabel Gutierrez",9,null,"H"],["Jaden Read",9,null,"H"],["Maya Patel",9,8,"HP"],["Meghan Tarpey",5,null,"H"],["Madison Smithwick",3,null,"H"],["Anna Templeton",2,null,"H"],["Claire Derfeuil",2,null,"H"],["Monica Pastor-Valverde",1,null,"H"],["Ry Tarpey",1,null,"H"]]]],"aliases":{"Emma Asnani":["asnani","emma asani","emma asnani","emmaasnani"],"Meera Gupta":["gupta","meera gupta","meeragupta","mira gupta"],"Siyona Gupta":["gupta","siyona gupta","siyonagupta"],"Stella Teis":["stella teis","stellateis","teis"],"Vera Ruth":["ruth","vera ruth","veraruth"],"Charlotte Gunsch":["charlie gunsch","charlotte gunsch","charlottegunsch","gunsch"],"Ry Tarpey":["ava ry tarpey","ava tarpey","ry","ry tarpey","rytarpey","tarpey"],"Lillian Dardani":["dardani","lillian dardani","lilliandardani","lillie dardani","lilly dardani","lily dardani"],"Claire Lynch":["claire lynch","clairelynch","lynch"],"Cameron Keegan":["cam keegan","cameron keegan","cameronkeegan","keegan"],"Eva Lasch-Gabara":["eva lasch","eva lasch gabara","evalaschgabara","gabara","lasch","lasch gabara","laschgabara"],"Cadie Gooch":["cadie gooch","cadiegooch","cady gooch","gooch","kadie gooch"],"Olivia Pickens":["olivia pickens","oliviapickens","pickens"],"Scarlett Gao":["gao","scarlett gao","scarlettgao"],"Jacky Rodriguez":["jackie rodriguez","jacky rodriguez","jackyrodriguez","jacqueline rodriguez","rodriguez"],"Kayla Cloninger":["cloninger","kayla cloninger","kaylacloninger","kaylah cloninger"],"Maya Patel":["maya patel","mayapatel","patel"],"Whitney Wiles":["whit wiles","whitney wiles","whitneywiles","wiles"],"Cassie Stallone":["cassandra stallone","cassie stallone","cassiestallone","stallone"],"Matelon Barber":["barber","matelon barber","matelonbarber"],"Emerson Windram":["emerson windram","emersonwindram","windram"],"Kate Ryan":["kate ryan","kateryan","ryan"],"Gabriella Nelson":["gabby nelson","gabi nelson","gabriela nelson","gabriella nelson","gabriellanelson","nelson"],"Leon Keefe":["keefe","leon keefe","leonkeefe"],"Sophie Mithani":["mithani","sophia mithani","sophie mithani","sophiemithani"],"Julia Zhou":["julia zhou","juliazhou","zhou"],"Neta Ariely":["ariely","neta ariely","netaariely"],"Kacy Sun":["casey sun","kacey sun","kacy sun","kacysun","sun"],"Amelia Fay":["amelia fay","ameliafay","fay"],"Elliott Cochran":["cochran","elliot cochran","elliott cochran","elliottcochran"],"Anabel Gutierrez":["anabel gutierrez","anabelgutierrez","anabelle gutierrez","annabel gutierrez","gutierrez"],"Holly Wilcox":["holly wilcox","hollywilcox","wilcox"],"Rashyia Williams":["rashyia shy williams","rashyia williams","rashyiawilliams","shy","shy williams","williams"],"Maya Maynard":["maya maynard","mayamaynard","maynard"],"Sarah Jackson":["jackson","sarah jackson","sarahjackson"],"Stephanie Krieger":["krieger","steph krieger","stephanie krieger","stephaniekrieger"],"Makenzie Wiles":["kenzie wiles","mackenzie wiles","makenzie wiles","makenziewiles","wiles"],"Jaden Read":["jaden read","jadenread","read"],"Meghan Tarpey":["megan tarpey","meghan tarpey","meghantarpey","tarpey"],"Madison Smithwick":["maddie smithwick","maddy smithwick","madison smithwick","madisonsmithwick","smithwick"],"Anna Templeton":["anna templeton","annatempleton","templeton"],"Claire Derfeuil":["claire derfeuil","clairederfeuil","derfeuil"],"Monica Pastor-Valverde":["monica pastor","monica pastor valverde","monicapastorvalverde","pastor valverde","pastorvalverde","valverde"]},"labels":{},"records":{}};
+const $ = id => document.getElementById(id);
+const LIMIT = 600;
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.\-']/g," ").replace(/\s+/g," ").trim();
+
+const SLOTS = []; // {year,name,gp,app,kind}
+DB.seasons.forEach(([yr,rows])=>rows.forEach(r=>SLOTS.push({year:yr,name:r[0],gp:r[1],app:r[2],kind:r[3]})));
+const ALIAS = {};
+Object.entries(DB.aliases).forEach(([name,ks])=>ks.forEach(k=>{ (ALIAS[k]=ALIAS[k]||new Set()).add(name); }));
+
+const found = new Array(SLOTS.length).fill(false);
+const elOf = [];
+let timer=null, left=LIMIT, running=false;
+
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function hideGs(){ return $("hard").checked || !$("showgs").checked; }
+function bestGet(){ try{return +localStorage.getItem("da_sb_best")||0}catch(e){return 0} }
+function bestSet(n){ try{ if(n>bestGet()) localStorage.setItem("da_sb_best",n) }catch(e){} }
+function hint(s){
+  if(s.kind==="P") return s.app+" APP";
+  if(s.kind==="HP") return s.gp+" GP · "+s.app+" APP";
+  return s.gp+" GP";
+}
+function build(){
+  const g=$("grid"); g.innerHTML="";
+  let i=0;
+  DB.seasons.forEach(([yr,rows])=>{
+    const c=document.createElement("div"); c.className="card"; c.id="y"+yr;
+    c.innerHTML=`<h3>${yr} <span style="font-weight:500;color:var(--mute);font-size:13px">&middot; ${DB.records[yr]||''}</span><small id="ys${yr}">0 / ${rows.length}</small></h3>`;
+    let sec=null;
+    rows.forEach(r=>{
+      const d=document.createElement("div"); d.className="row";
+      d.innerHTML=`<span class="nm"></span><span class="gs"></span>`;
+      c.appendChild(d); elOf[i]=d; i++;
+    });
+    g.appendChild(c);
+  });
+  refreshAll();
+}
+function paint(i,flash){
+  const d=elOf[i], s=SLOTS[i];
+  const show=found[i]||d.classList.contains("missed");
+  d.classList.toggle("got",found[i]);
+  d.querySelector(".nm").textContent = show ? s.name : "";
+  d.querySelector(".gs").textContent = (show||!hideGs()) ? hint(s) : "";
+  if(flash){ d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); }
+}
+function refreshAll(){ SLOTS.forEach((s,i)=>paint(i,false)); tally(); }
+function tally(){
+  const n=found.filter(Boolean).length;
+  $("score").textContent=n+" / "+SLOTS.length;
+  $("bar").style.width=(n/SLOTS.length*100)+"%";
+  DB.seasons.forEach(([yr,rows])=>{
+    let k=0,t=0; SLOTS.forEach((s,i)=>{ if(s.year===yr){ t++; if(found[i]) k++; } });
+    $("ys"+yr).textContent=k+" / "+t;
+    $("y"+yr).classList.toggle("done",k===t);
+  });
+}
+function showBest(){ const b=bestGet(); $("best").textContent=b?"Best: "+b+" / "+SLOTS.length:""; }
+
+function start(){
+  found.fill(false); left=LIMIT; running=true;
+  elOf.forEach(d=>d.classList.remove("missed","flash"));
+  $("result").classList.remove("show");
+  $("guess").disabled=false; $("guess").value=""; $("guess").focus();
+  $("start").disabled=true; $("giveup").disabled=false;
+  $("msg").textContent=""; $("msg").className="msg";
+  $("clock").textContent=fmt(left);
+  refreshAll();
+  clearInterval(timer);
+  timer=setInterval(()=>{ left--; $("clock").textContent=fmt(left); if(left<=0) end(); },1000);
+}
+function end(){
+  if(!running) return; running=false; clearInterval(timer);
+  $("guess").disabled=true; $("start").disabled=false; $("giveup").disabled=true;
+  const n=found.filter(Boolean).length;
+  bestSet(n); showBest();
+  SLOTS.forEach((s,i)=>{ if(!found[i]){ elOf[i].classList.add("missed"); paint(i,false); } });
+  $("rtitle").textContent = n===SLOTS.length ? "Perfect. Every Cavalier." : n+" of "+SLOTS.length+" ("+Math.round(n/SLOTS.length*100)+"%)";
+  $("rbody").textContent = "Missed names are in red. Time left: "+fmt(left)+".";
+  $("result").classList.add("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function lookup(q){ return ALIAS[q]; }
+function guess(v, auto){
+  const q=norm(v); if(!q) return;
+  const inp=$("guess"), msg=$("msg");
+  const names=lookup(q) || lookup(q.replace(/ /g,""));
+  if(!names){ if(auto) return; msg.textContent="Not on the board: "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
+  if(names.size>1){ if(auto) return; msg.textContent="More than one match: "+[...names].join(", ")+". Add a first name."; msg.className="msg bad"; return; }
+  const name=[...names][0];
+  const all=SLOTS.map((s,i)=>s.name===name?i:-1).filter(i=>i>=0);
+  const fresh=all.filter(i=>!found[i]);
+  if(!fresh.length){ if(auto) return; msg.textContent="Already got "+name; msg.className="msg"; inp.value=""; return; }
+  fresh.forEach(i=>{ found[i]=true; paint(i,true); });
+  inp.value="";
+  const yrs=fresh.map(i=>SLOTS[i].year).sort();
+  msg.textContent="✓ "+name+" — "+yrs.join(", ");
+  msg.className="msg good";
+  tally();
+  if(found.every(Boolean)) end();
+}
+$("guess").addEventListener("keydown",e=>{ if(e.key==="Enter") guess(e.target.value,false); });
+$("guess").addEventListener("input",e=>{
+  const q=norm(e.target.value); if(!q||!running||q.length<3) return;
+  if(ALIAS[q]){
+    const longer=Object.keys(ALIAS).some(a=>a!==q && a.startsWith(q+" "));
+    if(!longer) guess(e.target.value,true);
+  }
+});
+$("start").onclick=start; $("again").onclick=start; $("giveup").onclick=end;
+$("showgs").onchange=refreshAll;
+$("hard").onchange=()=>{ $("showgs").checked=!$("hard").checked; refreshAll(); };
+build(); showBest();
+</script>
+</body>
+</html>
