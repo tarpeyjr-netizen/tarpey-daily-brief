@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>US Presidents – Name Them All</title>
+<style>
+  :root{--bg:#0b1a33;--panel:#12264a;--line:#244472;--ink:#eaf1ff;--mute:#8fa6cc;--gold:#d9534f;--ok:#2ecc71;--miss:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1500px;margin:0 auto;padding:16px 16px 48px}
+  a.back{color:var(--mute);font-size:13px;text-decoration:none}
+  h1{margin:8px 0 2px;font-size:26px}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+  .sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat{min-width:90px}
+  .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .stat small{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+  #guess{flex:1;min-width:200px;font-size:18px;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:#0b1a33;color:var(--ink);outline:none;font-family:inherit}
+  #guess:focus{border-color:var(--gold)}
+  #guess.shake{animation:shake .25s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  button{font:inherit;color:var(--ink);padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b3763;cursor:pointer}
+  button:hover:not(:disabled){background:#244472}
+  button:disabled{opacity:.5;cursor:default}
+  button.primary{background:var(--gold);border-color:var(--gold);color:#ffffff;font-weight:700}
+  button.primary:hover:not(:disabled){background:#b8403c}
+  .opts{display:flex;gap:16px;align-items:center;margin:8px 2px 0;color:var(--mute);font-size:14px;flex-wrap:wrap}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .msg{min-height:22px;margin:6px 2px 0;font-size:14px;color:var(--mute)}
+  .msg.good{color:var(--ok)} .msg.bad{color:var(--miss)}
+  .progress{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;align-items:start}
+  @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .card h3{margin:0;padding:8px 8px;font-size:16px;background:#1b3763;display:flex;justify-content:space-between;align-items:center}
+  .card h3 small{color:var(--mute);font-weight:500;font-size:12px}
+  .card.done h3 small{color:var(--ok)}
+  .sec{padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);background:#0f2140;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:1px solid var(--line);min-height:32px;font-size:14px}
+  .rk{width:24px;color:var(--mute);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+  .nm{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gs{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px}
+  .row.got .nm{color:var(--ok)} .row.got .gs{color:var(--ink)}
+  .row.missed .nm{color:var(--miss)}
+  .row.flash{animation:flash .9s}
+  @keyframes flash{from{background:#2ecc7155}to{background:transparent}}
+  .result{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .result.show{display:block}
+  .result h2{margin:0 0 4px}
+  .foot{margin-top:22px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/trivia">&larr; Back to trivia</a>
+  <h1><span>US</span> Presidents</h1>
+  <p class="sub">Name all 45 people who have been president, in 47 numbered slots. Grover Cleveland and Donald Trump served two non-consecutive terms, so one answer fills both of their slots. Last name is enough, except for the shared names (Adams, Bush, Harrison, Johnson, Roosevelt), which need a first name.</p>
+
+  <div class="sticky">
+    <div class="bar">
+      <div class="stat"><b id="score">0 / 0</b><small>Found</small></div>
+      <div class="stat"><b id="clock">10:00</b><small>Time left</small></div>
+      <input id="guess" type="text" placeholder="Press Start, then type a player" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+      <button id="start" class="primary">Start</button>
+      <button id="giveup" disabled>Give up</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="opts">
+      <label><input type="checkbox" id="showgs" checked> Show years in office as hints</label>
+      <label><input type="checkbox" id="hard"> Hard mode (no hints)</label>
+      <span id="best"></span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="result" id="result">
+    <h2 id="rtitle"></h2>
+    <div id="rbody" class="sub"></div>
+    <button class="primary" id="again">Play again</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">Presidents numbered by presidency. Trump&rsquo;s second term began in January 2025. Grover Cleveland (22nd and 24th) and Donald Trump (45th and 47th) each fill two slots.</p>
+</div>
+
+<script>
+const DB = {"seasons":[[1,[["George Washington","1789–1797",1,""],["John Adams","1797–1801",2,""],["Thomas Jefferson","1801–1809",3,""],["James Madison","1809–1817",4,""],["James Monroe","1817–1825",5,""],["John Quincy Adams","1825–1829",6,""],["Andrew Jackson","1829–1837",7,""],["Martin Van Buren","1837–1841",8,""],["William Henry Harrison","1841",9,""],["John Tyler","1841–1845",10,""],["James K. Polk","1845–1849",11,""],["Zachary Taylor","1849–1850",12,""]]],[2,[["Millard Fillmore","1850–1853",13,""],["Franklin Pierce","1853–1857",14,""],["James Buchanan","1857–1861",15,""],["Abraham Lincoln","1861–1865",16,""],["Andrew Johnson","1865–1869",17,""],["Ulysses S. Grant","1869–1877",18,""],["Rutherford B. Hayes","1877–1881",19,""],["James A. Garfield","1881",20,""],["Chester A. Arthur","1881–1885",21,""],["Grover Cleveland","1885–1889",22,""],["Benjamin Harrison","1889–1893",23,""],["Grover Cleveland","1893–1897",24,""]]],[3,[["William McKinley","1897–1901",25,""],["Theodore Roosevelt","1901–1909",26,""],["William Howard Taft","1909–1913",27,""],["Woodrow Wilson","1913–1921",28,""],["Warren G. Harding","1921–1923",29,""],["Calvin Coolidge","1923–1929",30,""],["Herbert Hoover","1929–1933",31,""],["Franklin D. Roosevelt","1933–1945",32,""],["Harry S. Truman","1945–1953",33,""],["Dwight D. Eisenhower","1953–1961",34,""],["John F. Kennedy","1961–1963",35,""],["Lyndon B. Johnson","1963–1969",36,""]]],[4,[["Richard Nixon","1969–1974",37,""],["Gerald Ford","1974–1977",38,""],["Jimmy Carter","1977–1981",39,""],["Ronald Reagan","1981–1989",40,""],["George H. W. Bush","1989–1993",41,""],["Bill Clinton","1993–2001",42,""],["George W. Bush","2001–2009",43,""],["Barack Obama","2009–2017",44,""],["Donald Trump","2017–2021",45,""],["Joe Biden","2021–2025",46,""],["Donald Trump","2025–present",47,""]]]],"aliases":{"George Washington":["george washington","georgewashington","washington"],"John Adams":["adams","john adams","johnadams"],"Thomas Jefferson":["jefferson","thomas jefferson","thomasjefferson","tom jefferson"],"James Madison":["james madison","jamesmadison","madison"],"James Monroe":["james monroe","jamesmonroe","monroe"],"John Quincy Adams":["adams","john quincy adams","johnquincyadams","jqa","quincy","quincy adams"],"Andrew Jackson":["andrew jackson","andrewjackson","jackson","old hickory"],"Martin Van Buren":["martin van buren","martinvanburen","van buren","vanburen"],"William Henry Harrison":["harrison","tippecanoe","wh harrison","william h harrison","william harrison","william henry harrison","williamhenryharrison"],"John Tyler":["john tyler","johntyler","tyler"],"James K. Polk":["james k polk","james polk","jameskpolk","polk"],"Zachary Taylor":["taylor","zach taylor","zachary taylor","zacharytaylor"],"Millard Fillmore":["fillmore","millard fillmore","millardfillmore"],"Franklin Pierce":["franklin pierce","franklinpierce","pierce"],"James Buchanan":["buchanan","james buchanan","jamesbuchanan"],"Abraham Lincoln":["abe","abe lincoln","abraham lincoln","abrahamlincoln","honest abe","lincoln"],"Andrew Johnson":["andrew johnson","andrewjohnson","johnson"],"Ulysses S. Grant":["grant","ulysses","ulysses grant","ulysses s grant","ulyssessgrant","us grant"],"Rutherford B. Hayes":["hayes","rutherford","rutherford b hayes","rutherford hayes","rutherfordbhayes"],"James A. Garfield":["garfield","james a garfield","james garfield","jamesagarfield"],"Chester A. Arthur":["arthur","chester","chester a arthur","chester arthur","chesteraarthur"],"Grover Cleveland":["cleveland","grover","grover cleveland","grovercleveland"],"Benjamin Harrison":["ben harrison","benjamin harrison","benjaminharrison","harrison"],"William McKinley":["mckinley","william mckinley","williammckinley"],"Theodore Roosevelt":["roosevelt","teddy","teddy r","teddy roosevelt","theodore","theodore roosevelt","theodoreroosevelt","tr"],"William Howard Taft":["taft","william howard taft","william taft","williamhowardtaft"],"Woodrow Wilson":["wilson","woodrow","woodrow wilson","woodrowwilson"],"Warren G. Harding":["harding","warren","warren g harding","warren harding","warrengharding"],"Calvin Coolidge":["calvin","calvin coolidge","calvincoolidge","coolidge","silent cal"],"Herbert Hoover":["herbert","herbert hoover","herberthoover","hoover"],"Franklin D. Roosevelt":["fdr","franklin d roosevelt","franklin delano roosevelt","franklin roosevelt","franklindroosevelt","roosevelt"],"Harry S. Truman":["harry s truman","harry truman","harrystruman","truman"],"Dwight D. Eisenhower":["dwight","dwight d eisenhower","dwight eisenhower","dwightdeisenhower","eisenhower","ike"],"John F. Kennedy":["jfk","john f kennedy","john kennedy","johnfkennedy","kennedy"],"Lyndon B. Johnson":["johnson","lbj","lyndon","lyndon b johnson","lyndon johnson","lyndonbjohnson"],"Richard Nixon":["nixon","richard","richard nixon","richardnixon"],"Gerald Ford":["ford","gerald","gerald ford","geraldford","gerry ford"],"Jimmy Carter":["carter","james carter","james earl carter","jimmy carter","jimmycarter"],"Ronald Reagan":["reagan","ronald","ronald reagan","ronaldreagan"],"George H. W. Bush":["bush","bush 41","bush senior","bush sr","george bush","george bush senior","george bush sr","george h w bush","george hw bush","georgehwbush","h w bush","hw bush","poppy bush"],"Bill Clinton":["bill clinton","billclinton","clinton","william clinton","william jefferson clinton"],"George W. Bush":["bush","bush 43","bush jr","bush junior","dubya","george bush","george bush jr","george bush junior","george w","george w bush","georgewbush","w bush"],"Barack Obama":["barack","barack hussein obama","barack obama","barackobama","obama"],"Donald Trump":["donald","donald trump","donaldtrump","trump"],"Joe Biden":["biden","joe biden","joebiden","joseph biden","joseph r biden"]},"labels":{"1":"Presidents 1–12","2":"Presidents 13–24","3":"Presidents 25–36","4":"Presidents 37–47"}};
+const $ = id => document.getElementById(id);
+const LIMIT = 600;
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.\-']/g," ").replace(/\s+/g," ").trim();
+
+const SLOTS = []; // {year,name,gp,app,kind}
+DB.seasons.forEach(([yr,rows])=>rows.forEach(r=>SLOTS.push({year:yr,name:r[0],gp:r[1],app:r[2],kind:r[3]})));
+const ALIAS = {};
+Object.entries(DB.aliases).forEach(([name,ks])=>ks.forEach(k=>{ (ALIAS[k]=ALIAS[k]||new Set()).add(name); }));
+
+const found = new Array(SLOTS.length).fill(false);
+const elOf = [];
+let timer=null, left=LIMIT, running=false;
+
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function hideGs(){ return $("hard").checked || !$("showgs").checked; }
+function bestGet(){ try{return +localStorage.getItem("pres_best")||0}catch(e){return 0} }
+function bestSet(n){ try{ if(n>bestGet()) localStorage.setItem("pres_best",n) }catch(e){} }
+function hint(s){ return s.gp; }
+function build(){
+  const g=$("grid"); g.innerHTML="";
+  let i=0;
+  DB.seasons.forEach(([yr,rows])=>{
+    const c=document.createElement("div"); c.className="card"; c.id="y"+yr;
+    c.innerHTML=`<h3>${DB.labels[yr]}<small id="ys${yr}">0 / ${rows.length}</small></h3>`;
+    let sec=null;
+    rows.forEach((r,ri)=>{
+      const d=document.createElement("div"); d.className="row";
+      d.innerHTML=`<span class="rk">${r[2]}</span><span class="nm"></span><span class="gs"></span>`;
+      c.appendChild(d); elOf[i]=d; i++;
+    });
+    g.appendChild(c);
+  });
+  refreshAll();
+}
+function paint(i,flash){
+  const d=elOf[i], s=SLOTS[i];
+  const show=found[i]||d.classList.contains("missed");
+  d.classList.toggle("got",found[i]);
+  d.querySelector(".nm").textContent = show ? s.name : "";
+  d.querySelector(".gs").textContent = (show||!hideGs()) ? hint(s) : "";
+  if(flash){ d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); }
+}
+function refreshAll(){ SLOTS.forEach((s,i)=>paint(i,false)); tally(); }
+function tally(){
+  const n=found.filter(Boolean).length;
+  $("score").textContent=n+" / "+SLOTS.length;
+  $("bar").style.width=(n/SLOTS.length*100)+"%";
+  DB.seasons.forEach(([yr,rows])=>{
+    let k=0,t=0; SLOTS.forEach((s,i)=>{ if(s.year===yr){ t++; if(found[i]) k++; } });
+    $("ys"+yr).textContent=k+" / "+t;
+    $("y"+yr).classList.toggle("done",k===t);
+  });
+}
+function showBest(){ const b=bestGet(); $("best").textContent=b?"Best: "+b+" / "+SLOTS.length:""; }
+
+function start(){
+  found.fill(false); left=LIMIT; running=true;
+  elOf.forEach(d=>d.classList.remove("missed","flash"));
+  $("result").classList.remove("show");
+  $("guess").disabled=false; $("guess").value=""; $("guess").focus();
+  $("start").disabled=true; $("giveup").disabled=false;
+  $("msg").textContent=""; $("msg").className="msg";
+  $("clock").textContent=fmt(left);
+  refreshAll();
+  clearInterval(timer);
+  timer=setInterval(()=>{ left--; $("clock").textContent=fmt(left); if(left<=0) end(); },1000);
+}
+function end(){
+  if(!running) return; running=false; clearInterval(timer);
+  $("guess").disabled=true; $("start").disabled=false; $("giveup").disabled=true;
+  const n=found.filter(Boolean).length;
+  bestSet(n); showBest();
+  SLOTS.forEach((s,i)=>{ if(!found[i]){ elOf[i].classList.add("missed"); paint(i,false); } });
+  $("rtitle").textContent = n===SLOTS.length ? "Perfect. Every president." : n+" of "+SLOTS.length+" ("+Math.round(n/SLOTS.length*100)+"%)";
+  $("rbody").textContent = "Missed names are in red. Time left: "+fmt(left)+".";
+  $("result").classList.add("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function lookup(q){ return ALIAS[q]; }
+function guess(v, auto){
+  const q=norm(v); if(!q) return;
+  const inp=$("guess"), msg=$("msg");
+  const names=lookup(q) || lookup(q.replace(/ /g,""));
+  if(!names){ if(auto) return; msg.textContent="Not on the board: "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
+  if(names.size>1){ if(auto) return; msg.textContent="More than one match: "+[...names].join(", ")+". Add a first name."; msg.className="msg bad"; return; }
+  const name=[...names][0];
+  const all=SLOTS.map((s,i)=>s.name===name?i:-1).filter(i=>i>=0);
+  const fresh=all.filter(i=>!found[i]);
+  if(!fresh.length){ if(auto) return; msg.textContent="Already got "+name; msg.className="msg"; inp.value=""; return; }
+  fresh.forEach(i=>{ found[i]=true; paint(i,true); });
+  inp.value="";
+  const yrs=fresh.map(i=>"#"+SLOTS[i].app);
+  msg.textContent="✓ "+name+" — "+yrs.join(", ");
+  msg.className="msg good";
+  tally();
+  if(found.every(Boolean)) end();
+}
+$("guess").addEventListener("keydown",e=>{ if(e.key==="Enter") guess(e.target.value,false); });
+$("guess").addEventListener("input",e=>{
+  const q=norm(e.target.value); if(!q||!running||q.length<3) return;
+  if(ALIAS[q]){
+    const longer=Object.keys(ALIAS).some(a=>a!==q && a.startsWith(q+" "));
+    if(!longer) guess(e.target.value,true);
+  }
+});
+$("start").onclick=start; $("again").onclick=start; $("giveup").onclick=end;
+$("showgs").onchange=refreshAll;
+$("hard").onchange=()=>{ $("showgs").checked=!$("hard").checked; refreshAll(); };
+build(); showBest();
+</script>
+</body>
+</html>
