@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eagles Yearly Leaders, 1980–2025 – Name Them All</title>
+<style>
+  :root{--bg:#0b1a33;--panel:#12264a;--line:#244472;--ink:#eaf1ff;--mute:#8fa6cc;--gold:#4fb06d;--ok:#2ecc71;--miss:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1500px;margin:0 auto;padding:16px 16px 48px}
+  a.back{color:var(--mute);font-size:13px;text-decoration:none}
+  h1{margin:8px 0 2px;font-size:26px}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+  .sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat{min-width:90px}
+  .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .stat small{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+  #guess{flex:1;min-width:200px;font-size:18px;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:#0b1a33;color:var(--ink);outline:none;font-family:inherit}
+  #guess:focus{border-color:var(--gold)}
+  #guess.shake{animation:shake .25s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  button{font:inherit;color:var(--ink);padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b3763;cursor:pointer}
+  button:hover:not(:disabled){background:#244472}
+  button:disabled{opacity:.5;cursor:default}
+  button.primary{background:var(--gold);border-color:var(--gold);color:#04210f;font-weight:700}
+  button.primary:hover:not(:disabled){background:#2a7f46}
+  .opts{display:flex;gap:16px;align-items:center;margin:8px 2px 0;color:var(--mute);font-size:14px;flex-wrap:wrap}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .msg{min-height:22px;margin:6px 2px 0;font-size:14px;color:var(--mute)}
+  .msg.good{color:var(--ok)} .msg.bad{color:var(--miss)}
+  .progress{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;align-items:start}
+  @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .card h3{margin:0;padding:8px 8px;font-size:16px;background:#1b3763;display:flex;justify-content:space-between;align-items:center}
+  .card h3 small{color:var(--mute);font-weight:500;font-size:12px}
+  .card.done h3 small{color:var(--ok)}
+  .sec{padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);background:#0f2140;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:1px solid var(--line);min-height:32px;font-size:14px}
+  .rk{width:34px;color:var(--gold);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+  .nm{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gs{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px}
+  .row.got .nm{color:var(--ok)} .row.got .gs{color:var(--ink)}
+  .row.missed .nm{color:var(--miss)}
+  .row.flash{animation:flash .9s}
+  @keyframes flash{from{background:#2ecc7155}to{background:transparent}}
+  .result{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .result.show{display:block}
+  .result h2{margin:0 0 4px}
+  .foot{margin-top:22px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/trivia">&larr; Back to trivia</a>
+  <h1><span>Eagles</span> Yearly Leaders, 1980&ndash;2025</h1>
+  <p class="sub">For every season from 1980 to 2025, name the Eagles head coach and the team leader in passing yards, rushing yards, receiving yards, points and sacks (sacks from 1982). Type a name once and it fills every slot he holds. Last name is enough, but where players share one (Brown, Jackson, Smith, Detmer, Murray, Graham) add a first name.</p>
+
+  <div class="sticky">
+    <div class="bar">
+      <div class="stat"><b id="score">0 / 0</b><small>Found</small></div>
+      <div class="stat"><b id="clock">30:00</b><small>Time left</small></div>
+      <input id="guess" type="text" placeholder="Press Start, then type a player" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+      <button id="start" class="primary">Start</button>
+      <button id="giveup" disabled>Give up</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="opts">
+      <label><input type="checkbox" id="showgs" checked> Show stat totals as hints</label>
+      <label><input type="checkbox" id="hard"> Hard mode (no stat hints)</label>
+      <span id="best"></span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="result" id="result">
+    <h2 id="rtitle"></h2>
+    <div id="rbody" class="sub"></div>
+    <button class="primary" id="again">Play again</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">Sources: philadelphiaeagles.com team stats pages (passing, rushing, receiving and sack leaders, regular season); points leaders from the Eagles media guide year-by-year statistics; head coaches from Wikipedia. Sacks became an official NFL stat in 1982, so the sacks board starts there. Ties for the sack lead (1985, 2012, 2021) have one slot per player. The head coach shown is the one who coached most of the season: Marion Campbell in 1985 (Fred Bruney coached the last game) and Chip Kelly in 2015 (Pat Shurmur coached the last game). Regular season only; the 1982 and 1987 strike seasons are shortened. Tackles are not included: the Eagles&rsquo; records do not carry a full set before the mid-1980s.</p>
+</div>
+
+<script>
+const DB = {"seasons":[[1,[["Dick Vermeil","",1980,""],["Dick Vermeil","",1981,""],["Dick Vermeil","",1982,""],["Marion Campbell","",1983,""],["Marion Campbell","",1984,""],["Marion Campbell","",1985,""],["Buddy Ryan","",1986,""],["Buddy Ryan","",1987,""],["Buddy Ryan","",1988,""],["Buddy Ryan","",1989,""],["Buddy Ryan","",1990,""],["Rich Kotite","",1991,""],["Rich Kotite","",1992,""],["Rich Kotite","",1993,""],["Rich Kotite","",1994,""],["Ray Rhodes","",1995,""],["Ray Rhodes","",1996,""],["Ray Rhodes","",1997,""],["Ray Rhodes","",1998,""],["Andy Reid","",1999,""],["Andy Reid","",2000,""],["Andy Reid","",2001,""],["Andy Reid","",2002,""],["Andy Reid","",2003,""],["Andy Reid","",2004,""],["Andy Reid","",2005,""],["Andy Reid","",2006,""],["Andy Reid","",2007,""],["Andy Reid","",2008,""],["Andy Reid","",2009,""],["Andy Reid","",2010,""],["Andy Reid","",2011,""],["Andy Reid","",2012,""],["Chip Kelly","",2013,""],["Chip Kelly","",2014,""],["Chip Kelly","",2015,""],["Doug Pederson","",2016,""],["Doug Pederson","",2017,""],["Doug Pederson","",2018,""],["Doug Pederson","",2019,""],["Doug Pederson","",2020,""],["Nick Sirianni","",2021,""],["Nick Sirianni","",2022,""],["Nick Sirianni","",2023,""],["Nick Sirianni","",2024,""],["Nick Sirianni","",2025,""]]],[2,[["Ron Jaworski","3,529 yds",1980,""],["Ron Jaworski","3,095 yds",1981,""],["Ron Jaworski","2,076 yds",1982,""],["Ron Jaworski","3,315 yds",1983,""],["Ron Jaworski","2,754 yds",1984,""],["Ron Jaworski","3,450 yds",1985,""],["Ron Jaworski","1,405 yds",1986,""],["Randall Cunningham","2,786 yds",1987,""],["Randall Cunningham","3,808 yds",1988,""],["Randall Cunningham","3,400 yds",1989,""],["Randall Cunningham","3,466 yds",1990,""],["Jim McMahon","2,239 yds",1991,""],["Randall Cunningham","2,775 yds",1992,""],["Bubby Brister","1,905 yds",1993,""],["Randall Cunningham","3,229 yds",1994,""],["Rodney Peete","2,326 yds",1995,""],["Ty Detmer","2,911 yds",1996,""],["Bobby Hoying","1,573 yds",1997,""],["Koy Detmer","1,011 yds",1998,""],["Doug Pederson","1,276 yds",1999,""],["Donovan McNabb","3,365 yds",2000,""],["Donovan McNabb","3,233 yds",2001,""],["Donovan McNabb","2,289 yds",2002,""],["Donovan McNabb","3,216 yds",2003,""],["Donovan McNabb","3,875 yds",2004,""],["Donovan McNabb","2,507 yds",2005,""],["Donovan McNabb","2,647 yds",2006,""],["Donovan McNabb","3,324 yds",2007,""],["Donovan McNabb","3,916 yds",2008,""],["Donovan McNabb","3,553 yds",2009,""],["Michael Vick","3,018 yds",2010,""],["Michael Vick","3,303 yds",2011,""],["Michael Vick","2,362 yds",2012,""],["Nick Foles","2,891 yds",2013,""],["Mark Sanchez","2,418 yds",2014,""],["Sam Bradford","3,725 yds",2015,""],["Carson Wentz","3,782 yds",2016,""],["Carson Wentz","3,296 yds",2017,""],["Carson Wentz","3,074 yds",2018,""],["Carson Wentz","4,039 yds",2019,""],["Carson Wentz","2,620 yds",2020,""],["Jalen Hurts","3,144 yds",2021,""],["Jalen Hurts","3,701 yds",2022,""],["Jalen Hurts","3,858 yds",2023,""],["Jalen Hurts","2,903 yds",2024,""],["Jalen Hurts","3,224 yds",2025,""]]],[3,[["Wilbert Montgomery","778 yds",1980,""],["Wilbert Montgomery","1,402 yds",1981,""],["Wilbert Montgomery","515 yds",1982,""],["Hubie Oliver","434 yds",1983,""],["Wilbert Montgomery","789 yds",1984,""],["Earnest Jackson","1,028 yds",1985,""],["Keith Byars","577 yds",1986,""],["Randall Cunningham","505 yds",1987,""],["Randall Cunningham","624 yds",1988,""],["Randall Cunningham","621 yds",1989,""],["Randall Cunningham","942 yds",1990,""],["James Joseph","440 yds",1991,""],["Herschel Walker","1,070 yds",1992,""],["Herschel Walker","746 yds",1993,""],["Herschel Walker","528 yds",1994,""],["Ricky Watters","1,273 yds",1995,""],["Ricky Watters","1,411 yds",1996,""],["Ricky Watters","1,110 yds",1997,""],["Duce Staley","1,065 yds",1998,""],["Duce Staley","1,273 yds",1999,""],["Donovan McNabb","629 yds",2000,""],["Duce Staley","604 yds",2001,""],["Duce Staley","1,029 yds",2002,""],["Brian Westbrook","613 yds",2003,""],["Brian Westbrook","812 yds",2004,""],["Brian Westbrook","617 yds",2005,""],["Brian Westbrook","1,217 yds",2006,""],["Brian Westbrook","1,333 yds",2007,""],["Brian Westbrook","936 yds",2008,""],["LeSean McCoy","637 yds",2009,""],["LeSean McCoy","1,080 yds",2010,""],["LeSean McCoy","1,309 yds",2011,""],["LeSean McCoy","840 yds",2012,""],["LeSean McCoy","1,607 yds",2013,""],["LeSean McCoy","1,319 yds",2014,""],["DeMarco Murray","702 yds",2015,""],["Ryan Mathews","661 yds",2016,""],["LeGarrette Blount","766 yds",2017,""],["Josh Adams","511 yds",2018,""],["Miles Sanders","818 yds",2019,""],["Miles Sanders","867 yds",2020,""],["Jalen Hurts","784 yds",2021,""],["Miles Sanders","1,269 yds",2022,""],["D'Andre Swift","1,049 yds",2023,""],["Saquon Barkley","2,005 yds",2024,""],["Saquon Barkley","1,140 yds",2025,""]]],[4,[["Charlie Smith","825 yds",1980,""],["Harold Carmichael","1,028 yds",1981,""],["Harold Carmichael","540 yds",1982,""],["Mike Quick","1,409 yds",1983,""],["Mike Quick","1,052 yds",1984,""],["Mike Quick","1,247 yds",1985,""],["Mike Quick","939 yds",1986,""],["Mike Quick","790 yds",1987,""],["Keith Jackson","869 yds",1988,""],["Keith Byars","721 yds",1989,""],["Keith Byars","819 yds",1990,""],["Fred Barnett","948 yds",1991,""],["Fred Barnett","1,083 yds",1992,""],["Calvin Williams","725 yds",1993,""],["Fred Barnett","1,127 yds",1994,""],["Calvin Williams","768 yds",1995,""],["Irving Fryar","1,195 yds",1996,""],["Irving Fryar","1,316 yds",1997,""],["Jeff Graham","600 yds",1998,""],["Torrance Small","655 yds",1999,""],["Chad Lewis","735 yds",2000,""],["James Thrash","833 yds",2001,""],["Todd Pinkston","798 yds",2002,""],["Todd Pinkston","575 yds",2003,""],["Terrell Owens","1,200 yds",2004,""],["Terrell Owens","763 yds",2005,""],["Reggie Brown","816 yds",2006,""],["Kevin Curtis","1,110 yds",2007,""],["DeSean Jackson","912 yds",2008,""],["DeSean Jackson","1,156 yds",2009,""],["DeSean Jackson","1,056 yds",2010,""],["DeSean Jackson","961 yds",2011,""],["Jeremy Maclin","857 yds",2012,""],["DeSean Jackson","1,332 yds",2013,""],["Jeremy Maclin","1,318 yds",2014,""],["Jordan Matthews","997 yds",2015,""],["Zach Ertz","816 yds",2016,""],["Zach Ertz","824 yds",2017,""],["Zach Ertz","1,163 yds",2018,""],["Zach Ertz","916 yds",2019,""],["Travis Fulgham","539 yds",2020,""],["DeVonta Smith","916 yds",2021,""],["A.J. Brown","1,496 yds",2022,""],["A.J. Brown","1,456 yds",2023,""],["A.J. Brown","1,079 yds",2024,""],["DeVonta Smith","1,008 yds",2025,""]]],[5,[["Tony Franklin","96 pts",1980,""],["Tony Franklin","101 pts",1981,""],["Wilbert Montgomery","54 pts",1982,""],["Mike Quick","78 pts",1983,""],["Paul McFadden","116 pts",1984,""],["Paul McFadden","104 pts",1985,""],["Paul McFadden","86 pts",1986,""],["Paul McFadden","84 pts",1987,""],["Luis Zendejas","87 pts",1988,""],["Cris Carter","66 pts",1989,""],["Roger Ruzek","108 pts",1990,""],["Roger Ruzek","111 pts",1991,""],["Roger Ruzek","88 pts",1992,""],["Calvin Williams","60 pts",1993,""],["Eddie Murray","96 pts",1994,""],["Gary Anderson","98 pts",1995,""],["Gary Anderson","115 pts",1996,""],["Chris Boniol","99 pts",1997,""],["Chris Boniol","57 pts",1998,""],["Norm Johnson","79 pts",1999,""],["David Akers","121 pts",2000,""],["David Akers","115 pts",2001,""],["David Akers","133 pts",2002,""],["David Akers","114 pts",2003,""],["David Akers","122 pts",2004,""],["David Akers","102 pts",2005,""],["David Akers","102 pts",2006,""],["David Akers","108 pts",2007,""],["David Akers","144 pts",2008,""],["David Akers","139 pts",2009,""],["David Akers","143 pts",2010,""],["LeSean McCoy","120 pts",2011,""],["Alex Henery","106 pts",2012,""],["Alex Henery","114 pts",2013,""],["Cody Parkey","150 pts",2014,""],["Caleb Sturgis","89 pts",2015,""],["Caleb Sturgis","135 pts",2016,""],["Jake Elliott","117 pts",2017,""],["Jake Elliott","111 pts",2018,""],["Jake Elliott","101 pts",2019,""],["Jake Elliott","66 pts",2020,""],["Jake Elliott","134 pts",2021,""],["Jake Elliott","111 pts",2022,""],["Jake Elliott","135 pts",2023,""],["Jake Elliott","131 pts",2024,""],["Jake Elliott","101 pts",2025,""]]],[6,[["Dennis Harrison","10.5 sacks",1982,""],["Dennis Harrison","11.5 sacks",1983,""],["Greg Brown","16 sacks",1984,""],["Greg Brown","13 sacks (tie)",1985,""],["Reggie White","13 sacks (tie)",1985,""],["Reggie White","18 sacks",1986,""],["Reggie White","21 sacks",1987,""],["Reggie White","18 sacks",1988,""],["Clyde Simmons","15.5 sacks",1989,""],["Reggie White","14 sacks",1990,""],["Reggie White","15 sacks",1991,""],["Clyde Simmons","19 sacks",1992,""],["Andy Harmon","11.5 sacks",1993,""],["William Fuller","9.5 sacks",1994,""],["William Fuller","13 sacks",1995,""],["William Fuller","13 sacks",1996,""],["Rhett Hall","8 sacks",1997,""],["Hugh Douglas","12.5 sacks",1998,""],["Mike Mamula","8.5 sacks",1999,""],["Hugh Douglas","15 sacks",2000,""],["Hugh Douglas","9.5 sacks",2001,""],["Hugh Douglas","12.5 sacks",2002,""],["Corey Simon","7.5 sacks",2003,""],["Jevon Kearse","7.5 sacks",2004,""],["Jevon Kearse","7.5 sacks",2005,""],["Trent Cole","8 sacks",2006,""],["Trent Cole","12.5 sacks",2007,""],["Darren Howard","10 sacks",2008,""],["Trent Cole","12.5 sacks",2009,""],["Trent Cole","10 sacks",2010,""],["Jason Babin","18 sacks",2011,""],["Jason Babin","5.5 sacks (tie)",2012,""],["Fletcher Cox","5.5 sacks (tie)",2012,""],["Brandon Graham","5.5 sacks (tie)",2012,""],["Trent Cole","8 sacks",2013,""],["Connor Barwin","14.5 sacks",2014,""],["Fletcher Cox","9.5 sacks",2015,""],["Fletcher Cox","6.5 sacks",2016,""],["Brandon Graham","9.5 sacks",2017,""],["Fletcher Cox","10.5 sacks",2018,""],["Brandon Graham","8.5 sacks",2019,""],["Brandon Graham","8 sacks",2020,""],["Javon Hargrave","7.5 sacks (tie)",2021,""],["Josh Sweat","7.5 sacks (tie)",2021,""],["Haason Reddick","16 sacks",2022,""],["Haason Reddick","11 sacks",2023,""],["Josh Sweat","8 sacks",2024,""],["Jalyx Hunt","6.5 sacks",2025,""]]]],"aliases":{"Dick Vermeil":["dick vermeil","dickvermeil","vermeil"],"Marion Campbell":["campbell","marion campbell","marioncampbell"],"Buddy Ryan":["buddy ryan","buddyryan","ryan"],"Rich Kotite":["kotite","rich kotite","richkotite"],"Ray Rhodes":["ray rhodes","rayrhodes","rhodes"],"Andy Reid":["andy","andy reid","andyreid","reid"],"Chip Kelly":["chip kelly","chipkelly","kelly"],"Doug Pederson":["doug pederson","dougpederson","pederson"],"Nick Sirianni":["nick sirianni","nicksirianni","sirianni"],"Ron Jaworski":["jaworski","jaws","ron jaworski","ronjaworski"],"Randall Cunningham":["cunningham","randall","randall cunningham","randallcunningham"],"Jim McMahon":["jim mcmahon","jimmcmahon","mcmahon"],"Bubby Brister":["brister","bubby brister","bubbybrister"],"Rodney Peete":["peete","rodney peete","rodneypeete"],"Ty Detmer":["detmer","ty detmer","tydetmer"],"Bobby Hoying":["bobby hoying","bobbyhoying","hoying"],"Koy Detmer":["detmer","koy detmer","koydetmer"],"Donovan McNabb":["donovan","donovan mcnabb","donovanmcnabb","mcnabb"],"Michael Vick":["michael vick","michaelvick","mike vick","vick"],"Nick Foles":["foles","nick foles","nickfoles"],"Mark Sanchez":["mark sanchez","marksanchez","sanchez"],"Sam Bradford":["bradford","sam bradford","sambradford"],"Carson Wentz":["carson wentz","carsonwentz","wentz"],"Jalen Hurts":["hurts","jalen hurts","jalenhurts"],"Wilbert Montgomery":["montgomery","wilbert montgomery","wilbertmontgomery"],"Hubie Oliver":["hubie oliver","hubieoliver","oliver"],"Earnest Jackson":["earnest jackson","earnestjackson","jackson"],"Keith Byars":["byars","keith byars","keithbyars"],"James Joseph":["james joseph","jamesjoseph","joseph"],"Herschel Walker":["herschel","herschel walker","herschelwalker","walker"],"Ricky Watters":["ricky watters","rickywatters","watters"],"Duce Staley":["duce staley","ducestaley","staley"],"Brian Westbrook":["brian westbrook","brianwestbrook","westbrook"],"LeSean McCoy":["lesean mccoy","leseanmccoy","mccoy"],"DeMarco Murray":["demarco murray","demarcomurray","murray"],"Ryan Mathews":["mathews","ryan mathews","ryanmathews"],"LeGarrette Blount":["blount","legarrette blount","legarretteblount"],"Josh Adams":["adams","josh adams","joshadams"],"Miles Sanders":["miles sanders","milessanders","sanders"],"D'Andre Swift":["d andre swift","dandre swift","dandreswift","swift"],"Saquon Barkley":["barkley","saquon barkley","saquonbarkley"],"Charlie Smith":["charlie smith","charliesmith","smith"],"Harold Carmichael":["carmichael","harold carmichael","haroldcarmichael"],"Mike Quick":["mike quick","mikequick","quick"],"Keith Jackson":["jackson","keith jackson","keithjackson"],"Fred Barnett":["barnett","fred barnett","fredbarnett"],"Calvin Williams":["calvin williams","calvinwilliams","williams"],"Irving Fryar":["fryar","irving fryar","irvingfryar"],"Jeff Graham":["graham","jeff graham","jeffgraham"],"Torrance Small":["small","torrance small","torrancesmall"],"Chad Lewis":["chad lewis","chadlewis","lewis"],"James Thrash":["james thrash","jamesthrash","thrash"],"Todd Pinkston":["pinkston","todd pinkston","toddpinkston"],"Terrell Owens":["owens","terrell owens","terrellowens"],"Reggie Brown":["brown","reggie brown","reggiebrown"],"Kevin Curtis":["curtis","kevin curtis","kevincurtis"],"DeSean Jackson":["desean jackson","deseanjackson","jackson"],"Jeremy Maclin":["jeremy maclin","jeremymaclin","maclin"],"Jordan Matthews":["jordan matthews","jordanmatthews","matthews"],"Zach Ertz":["ertz","zach ertz","zachertz"],"Travis Fulgham":["fulgham","travis fulgham","travisfulgham"],"DeVonta Smith":["devonta smith","devontasmith","smith"],"A.J. Brown":["a j brown","aj","aj brown","ajbrown","brown"],"Tony Franklin":["franklin","tony franklin","tonyfranklin"],"Paul McFadden":["mcfadden","paul mcfadden","paulmcfadden"],"Luis Zendejas":["luis zendejas","luiszendejas","zendejas"],"Cris Carter":["carter","cris carter","criscarter"],"Roger Ruzek":["roger ruzek","rogerruzek","ruzek"],"Eddie Murray":["eddie murray","eddiemurray","murray"],"Gary Anderson":["anderson","gary anderson","garyanderson"],"Chris Boniol":["boniol","chris boniol","chrisboniol"],"Norm Johnson":["johnson","norm johnson","normjohnson"],"David Akers":["akers","david akers","davidakers"],"Alex Henery":["alex henery","alexhenery","henery"],"Cody Parkey":["cody parkey","codyparkey","parkey"],"Caleb Sturgis":["caleb sturgis","calebsturgis","sturgis"],"Jake Elliott":["elliott","jake elliott","jakeelliott"],"Dennis Harrison":["dennis harrison","dennisharrison","harrison"],"Greg Brown":["brown","greg brown","gregbrown"],"Reggie White":["reggie","reggie white","reggiewhite","white"],"Clyde Simmons":["clyde simmons","clydesimmons","simmons"],"Andy Harmon":["andy harmon","andyharmon","harmon"],"William Fuller":["fuller","william fuller","williamfuller"],"Rhett Hall":["hall","rhett hall","rhetthall"],"Hugh Douglas":["douglas","hugh douglas","hughdouglas"],"Mike Mamula":["mamula","mike mamula","mikemamula"],"Corey Simon":["corey simon","coreysimon","simon"],"Jevon Kearse":["jevon kearse","jevonkearse","kearse"],"Trent Cole":["cole","trent cole","trentcole"],"Darren Howard":["darren howard","darrenhoward","howard"],"Jason Babin":["babin","jason babin","jasonbabin"],"Fletcher Cox":["cox","fletcher cox","fletchercox"],"Brandon Graham":["brandon graham","brandongraham","graham"],"Connor Barwin":["barwin","connor barwin","connorbarwin"],"Javon Hargrave":["hargrave","javon hargrave","javonhargrave"],"Josh Sweat":["josh sweat","joshsweat","sweat"],"Haason Reddick":["haason reddick","haasonreddick","reddick"],"Jalyx Hunt":["hunt","jalyx hunt","jalyxhunt"]},"labels":{"1":"Head coach","2":"Passing yards leader","3":"Rushing yards leader","4":"Receiving yards leader","5":"Points leader","6":"Sacks leader"}};
+const $ = id => document.getElementById(id);
+const LIMIT = 1800;
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.\-']/g," ").replace(/\s+/g," ").trim();
+
+const SLOTS = []; // {year,name,gp,app,kind}
+DB.seasons.forEach(([yr,rows])=>rows.forEach(r=>SLOTS.push({year:yr,name:r[0],gp:r[1],app:r[2],kind:r[3]})));
+const ALIAS = {};
+Object.entries(DB.aliases).forEach(([name,ks])=>ks.forEach(k=>{ (ALIAS[k]=ALIAS[k]||new Set()).add(name); }));
+
+const found = new Array(SLOTS.length).fill(false);
+const elOf = [];
+let timer=null, left=LIMIT, running=false;
+
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function hideGs(){ return $("hard").checked || !$("showgs").checked; }
+function bestGet(){ try{return +localStorage.getItem("eagles_leaders_best")||0}catch(e){return 0} }
+function bestSet(n){ try{ if(n>bestGet()) localStorage.setItem("eagles_leaders_best",n) }catch(e){} }
+function hint(s){ return s.gp; }
+function build(){
+  const g=$("grid"); g.innerHTML="";
+  let i=0;
+  DB.seasons.forEach(([yr,rows])=>{
+    const c=document.createElement("div"); c.className="card"; c.id="y"+yr;
+    c.innerHTML=`<h3>${DB.labels[yr]}<small id="ys${yr}">0 / ${rows.length}</small></h3>`;
+    let sec=null;
+    rows.forEach((r,ri)=>{
+      const d=document.createElement("div"); d.className="row";
+      d.innerHTML=`<span class="rk">${r[2]}</span><span class="nm"></span><span class="gs"></span>`;
+      c.appendChild(d); elOf[i]=d; i++;
+    });
+    g.appendChild(c);
+  });
+  refreshAll();
+}
+function paint(i,flash){
+  const d=elOf[i], s=SLOTS[i];
+  const show=found[i]||d.classList.contains("missed");
+  d.classList.toggle("got",found[i]);
+  d.querySelector(".nm").textContent = show ? s.name : "";
+  d.querySelector(".gs").textContent = (show||!hideGs()) ? hint(s) : "";
+  if(flash){ d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); }
+}
+function refreshAll(){ SLOTS.forEach((s,i)=>paint(i,false)); tally(); }
+function tally(){
+  const n=found.filter(Boolean).length;
+  $("score").textContent=n+" / "+SLOTS.length;
+  $("bar").style.width=(n/SLOTS.length*100)+"%";
+  DB.seasons.forEach(([yr,rows])=>{
+    let k=0,t=0; SLOTS.forEach((s,i)=>{ if(s.year===yr){ t++; if(found[i]) k++; } });
+    $("ys"+yr).textContent=k+" / "+t;
+    $("y"+yr).classList.toggle("done",k===t);
+  });
+}
+function showBest(){ const b=bestGet(); $("best").textContent=b?"Best: "+b+" / "+SLOTS.length:""; }
+
+function start(){
+  found.fill(false); left=LIMIT; running=true;
+  elOf.forEach(d=>d.classList.remove("missed","flash"));
+  $("result").classList.remove("show");
+  $("guess").disabled=false; $("guess").value=""; $("guess").focus();
+  $("start").disabled=true; $("giveup").disabled=false;
+  $("msg").textContent=""; $("msg").className="msg";
+  $("clock").textContent=fmt(left);
+  refreshAll();
+  clearInterval(timer);
+  timer=setInterval(()=>{ left--; $("clock").textContent=fmt(left); if(left<=0) end(); },1000);
+}
+function end(){
+  if(!running) return; running=false; clearInterval(timer);
+  $("guess").disabled=true; $("start").disabled=false; $("giveup").disabled=true;
+  const n=found.filter(Boolean).length;
+  bestSet(n); showBest();
+  SLOTS.forEach((s,i)=>{ if(!found[i]){ elOf[i].classList.add("missed"); paint(i,false); } });
+  $("rtitle").textContent = n===SLOTS.length ? "Perfect. Every season." : n+" of "+SLOTS.length+" ("+Math.round(n/SLOTS.length*100)+"%)";
+  $("rbody").textContent = "Missed names are in red. Time left: "+fmt(left)+".";
+  $("result").classList.add("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function lookup(q){ return ALIAS[q]; }
+function guess(v, auto){
+  const q=norm(v); if(!q) return;
+  const inp=$("guess"), msg=$("msg");
+  const names=lookup(q) || lookup(q.replace(/ /g,""));
+  if(!names){ if(auto) return; msg.textContent="Not on the board: "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
+  if(names.size>1){ if(auto) return; msg.textContent="More than one match: "+[...names].join(", ")+". Add a first name."; msg.className="msg bad"; return; }
+  const name=[...names][0];
+  const all=SLOTS.map((s,i)=>s.name===name?i:-1).filter(i=>i>=0);
+  const fresh=all.filter(i=>!found[i]);
+  if(!fresh.length){ if(auto) return; msg.textContent="Already got "+name; msg.className="msg"; inp.value=""; return; }
+  fresh.forEach(i=>{ found[i]=true; paint(i,true); });
+  inp.value="";
+  const yrs=fresh.map(i=>DB.labels[SLOTS[i].year].replace(" leader","")+" "+SLOTS[i].app);
+  msg.textContent="✓ "+name+" — "+yrs.join(", ");
+  msg.className="msg good";
+  tally();
+  if(found.every(Boolean)) end();
+}
+$("guess").addEventListener("keydown",e=>{ if(e.key==="Enter") guess(e.target.value,false); });
+$("guess").addEventListener("input",e=>{
+  const q=norm(e.target.value); if(!q||!running||q.length<3) return;
+  if(ALIAS[q]){
+    const longer=Object.keys(ALIAS).some(a=>a!==q && a.startsWith(q+" "));
+    if(!longer) guess(e.target.value,true);
+  }
+});
+$("start").onclick=start; $("again").onclick=start; $("giveup").onclick=end;
+$("showgs").onchange=refreshAll;
+$("hard").onchange=()=>{ $("showgs").checked=!$("hard").checked; refreshAll(); };
+build(); showBest();
+</script>
+</body>
+</html>
