@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Durham Academy Baseball Career Leaders, 2010–2025 – Name Them All</title>
+<style>
+  :root{--bg:#0b1a33;--panel:#12264a;--line:#244472;--ink:#eaf1ff;--mute:#8fa6cc;--gold:#3fae6a;--ok:#2ecc71;--miss:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1500px;margin:0 auto;padding:16px 16px 48px}
+  a.back{color:var(--mute);font-size:13px;text-decoration:none}
+  h1{margin:8px 0 2px;font-size:26px}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+  .sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat{min-width:90px}
+  .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .stat small{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+  #guess{flex:1;min-width:200px;font-size:18px;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:#0b1a33;color:var(--ink);outline:none;font-family:inherit}
+  #guess:focus{border-color:var(--gold)}
+  #guess.shake{animation:shake .25s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  button{font:inherit;color:var(--ink);padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b3763;cursor:pointer}
+  button:hover:not(:disabled){background:#244472}
+  button:disabled{opacity:.5;cursor:default}
+  button.primary{background:var(--gold);border-color:var(--gold);color:#06210f;font-weight:700}
+  button.primary:hover:not(:disabled){background:#2f8f52}
+  .opts{display:flex;gap:16px;align-items:center;margin:8px 2px 0;color:var(--mute);font-size:14px;flex-wrap:wrap}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .msg{min-height:22px;margin:6px 2px 0;font-size:14px;color:var(--mute)}
+  .msg.good{color:var(--ok)} .msg.bad{color:var(--miss)}
+  .progress{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;align-items:start}
+  @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .card h3{margin:0;padding:8px 8px;font-size:16px;background:#1b3763;display:flex;justify-content:space-between;align-items:center}
+  .card h3 small{color:var(--mute);font-weight:500;font-size:12px}
+  .card.done h3 small{color:var(--ok)}
+  .sec{padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);background:#0f2140;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:1px solid var(--line);min-height:32px;font-size:14px}
+  .nm{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gs{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px}
+  .row.got .nm{color:var(--ok)} .row.got .gs{color:var(--ink)}
+  .row.missed .nm{color:var(--miss)}
+  .row.flash{animation:flash .9s}
+  @keyframes flash{from{background:#2ecc7155}to{background:transparent}}
+  .result{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .result.show{display:block}
+  .result h2{margin:0 0 4px}
+  .foot{margin-top:22px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/trivia">&larr; Back to trivia</a>
+  <h1><span>Durham Academy</span> Baseball Career Leaders</h1>
+  <p class="sub">Name the top 10 Durham Academy varsity career leaders from 2010 through 2025 in eight categories, four for hitters and four for pitchers (ties at 10th are all listed). Type a player once and he fills in every list he is on. Where players share a last name (Therien, Goldstein, Niedel, Hollenbeck), add a first name.</p>
+
+  <div class="sticky">
+    <div class="bar">
+      <div class="stat"><b id="score">0 / 0</b><small>Found</small></div>
+      <div class="stat"><b id="clock">15:00</b><small>Time left</small></div>
+      <input id="guess" type="text" placeholder="Press Start, then type a player" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+      <button id="start" class="primary">Start</button>
+      <button id="giveup" disabled>Give up</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="opts">
+      <label><input type="checkbox" id="showgs" checked> Show stat totals as hints</label>
+      <label><input type="checkbox" id="hard"> Hard mode (no hints)</label>
+      <span id="best"></span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="result" id="result">
+    <h2 id="rtitle"></h2>
+    <div id="rbody" class="sub"></div>
+    <button class="primary" id="again">Play again</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">Data: MaxPreps varsity player stats for Durham Academy, 2009&ndash;10 through 2024&ndash;25 seasons, summed by player. MaxPreps coverage is uneven: games started were not recorded after about 2015, 2016&ndash;17 appears incomplete, and the 2019&ndash;20 season was cut short by COVID. Two Therien brothers and two Browns appear in the raw data and were separated using roster jersey numbers, so a few totals could be off.</p>
+</div>
+
+<script>
+const DB = {"seasons":[[1,[["Amare Burrus",88,null,"GP"],["Sam Schaeffer",81,null,"GP"],["Michael Jaffe",70,null,"GP"],["Davis Morgan",67,null,"GP"],["CW Hollenbeck",65,null,"GP"],["Aidan Therien",65,null,"GP"],["Zeph Hollenbeck",62,null,"GP"],["Brady Pollard",62,null,"GP"],["William Chen",59,null,"GP"],["Patrick Callaghan",59,null,"GP"],["Mark Caveney",59,null,"GP"]]],[2,[["Sam Schaeffer",89,null,"H"],["Davis Morgan",69,null,"H"],["Michael Jaffe",67,null,"H"],["Sammy Hobgood",66,null,"H"],["Zeph Hollenbeck",64,null,"H"],["Jackson Niedel",62,null,"H"],["Ethan Goldstein",58,null,"H"],["CW Hollenbeck",57,null,"H"],["Aaron Therien",57,null,"H"],["Patrick Callaghan",55,null,"H"]]],[3,[["Sam Schaeffer",11,null,"HR"],["Jack Goldstein",6,null,"HR"],["Harrison Grant",6,null,"HR"],["Ethan Goldstein",4,null,"HR"],["Amare Burrus",4,null,"HR"],["Michael Jaffe",3,null,"HR"],["Jackson Niedel",3,null,"HR"],["Sean Donahue",2,null,"HR"],["Sammy Hobgood",2,null,"HR"],["Mike Ronco",2,null,"HR"],["Cameron McHutchinson",2,null,"HR"],["Aaron Therien",2,null,"HR"]]],[4,[["Sam Schaeffer",73,null,"RBI"],["Zeph Hollenbeck",53,null,"RBI"],["Jackson Niedel",48,null,"RBI"],["Jack Goldstein",47,null,"RBI"],["Aaron Therien",43,null,"RBI"],["Ethan Goldstein",42,null,"RBI"],["Matt Willis",39,null,"RBI"],["Sammy Hobgood",38,null,"RBI"],["CW Hollenbeck",38,null,"RBI"],["Harrison Grant",37,null,"RBI"],["Amare Burrus",37,null,"RBI"]]],[5,[["Ben Tarpey",32,null,"APP"],["Emmet Christian",29,null,"APP"],["Cam Brown",27,null,"APP"],["Aaron Therien",27,null,"APP"],["Benny Klein",26,null,"APP"],["Brady Pollard",24,null,"APP"],["Maxwell Niedel",23,null,"APP"],["Matt Willis",23,null,"APP"],["Jackson Niedel",22,null,"APP"],["CW Hollenbeck",22,null,"APP"]]],[6,[["Tommy McClure",12,null,"GS"],["Jack Clayton",12,null,"GS"],["Andrew King",12,null,"GS"],["Neil Cornwell",11,null,"GS"],["John Plonk",10,null,"GS"],["Aaron Therien",9,null,"GS"],["Mike Ronco",7,null,"GS"],["Josh Choper",4,null,"GS"],["Patrick Callaghan",2,null,"GS"],["Jules Sawhill",2,null,"GS"],["Jackson Niedel",2,null,"GS"]]],[7,[["Ben Tarpey",15,null,"W"],["Jackson Niedel",11,null,"W"],["Matt Willis",8,null,"W"],["John Plonk",7,null,"W"],["Andrew King",7,null,"W"],["Jack Goldstein",6,null,"W"],["Emmet Christian",6,null,"W"],["Aaron Therien",6,null,"W"],["Tommy McClure",5,null,"W"],["Cam Brown",5,null,"W"]]],[8,[["Ben Tarpey",119,null,"K"],["Emmet Christian",111,null,"K"],["Jackson Niedel",109,null,"K"],["Jack Clayton",83,null,"K"],["Aaron Therien",83,null,"K"],["Jack Goldstein",73,null,"K"],["Neil Cornwell",62,null,"K"],["Tommy McClure",60,null,"K"],["Andrew King",60,null,"K"],["CW Hollenbeck",56,null,"K"]]]],"aliases":{"Amare Burrus":["amare burrus","amareburrus","burrus"],"Sam Schaeffer":["sam schaefer","sam schaeffer","samschaeffer","samuel schaeffer","schaefer","schaeffer"],"Michael Jaffe":["jaffe","michael jaffe","michaeljaffe","mike jaffe"],"Davis Morgan":["davis morgan","davismorgan","morgan"],"CW Hollenbeck":["c w hollenbeck","cw","cw hollenbeck","cwhollenbeck","hollenbeck"],"Aidan Therien":["aidan therian","aidan therien","aidantherien","aiden therian","aiden therien","therian","therien"],"Zeph Hollenbeck":["hollenbeck","zeph hollenbeck","zephaniah hollenbeck","zephhollenbeck"],"Brady Pollard":["brady pollard","bradypollard","pollard"],"William Chen":["bill chen","billy chen","chen","will chen","william chen","williamchen"],"Patrick Callaghan":["callaghan","pat callaghan","patrick callaghan","patrickcallaghan"],"Mark Caveney":["caveney","mark caveney","markcaveney"],"Sammy Hobgood":["hobgood","sam hobgood","sammy hobgood","sammyhobgood","samuel hobgood"],"Jackson Niedel":["jackson niedel","jacksonniedel","niedel"],"Ethan Goldstein":["ethan goldstein","ethangoldstein","goldstein"],"Aaron Therien":["aaron therian","aaron therien","aarontherien","therien"],"Jack Goldstein":["goldstein","jack goldstein","jackgoldstein","john goldstein"],"Harrison Grant":["grant","harrison grant","harrisongrant","harry grant"],"Sean Donahue":["donahue","sean donahue","seandonahue"],"Mike Ronco":["michael ronco","mike ronco","mikeronco","ronco"],"Cameron McHutchinson":["cameron mchutchinson","cameronmchutchinson","mchutchinson"],"Matt Willis":["matt willis","matthew willis","mattwillis","willis"],"Ben Tarpey":["ben tarpey","benjamin tarpey","bentarpey","tarpey"],"Emmet Christian":["christian","emmet christian","emmetchristian","emmett christian"],"Cam Brown":["brown","cam brown","cambrown","cameron brown"],"Benny Klein":["ben klein","benjamin klein","benny klein","bennyklein","klein"],"Maxwell Niedel":["max niedel","maxwell niedel","maxwellniedel","niedel"],"Tommy McClure":["mcclure","thomas mcclure","tom mcclure","tommy mcclure","tommymcclure"],"Jack Clayton":["clayton","jack clayton","jackclayton","john clayton"],"Andrew King":["andrew king","andrewking","andy king","drew king","king"],"Neil Cornwell":["cornwell","neal cornwell","neil cornwell","neilcornwell"],"John Plonk":["john plonk","johnny plonk","johnplonk","jon plonk","plonk"],"Josh Choper":["choper","josh choper","joshchoper"],"Jules Sawhill":["jules sawhill","julessawhill","sawhill"]},"labels":{"1":"Career games played","2":"Career hits","3":"Career home runs","4":"Career RBI","5":"Pitching appearances","6":"Games started","7":"Pitching wins","8":"Strikeouts"},"groups":["Hitters","Hitters","Hitters","Hitters","Pitchers","Pitchers","Pitchers","Pitchers"]};
+const $ = id => document.getElementById(id);
+const LIMIT = 900;
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.\-']/g," ").replace(/\s+/g," ").trim();
+
+const SLOTS = []; // {year,name,gp,app,kind}
+DB.seasons.forEach(([yr,rows])=>rows.forEach(r=>SLOTS.push({year:yr,name:r[0],gp:r[1],app:r[2],kind:r[3]})));
+const ALIAS = {};
+Object.entries(DB.aliases).forEach(([name,ks])=>ks.forEach(k=>{ (ALIAS[k]=ALIAS[k]||new Set()).add(name); }));
+
+const found = new Array(SLOTS.length).fill(false);
+const elOf = [];
+let timer=null, left=LIMIT, running=false;
+
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function hideGs(){ return $("hard").checked || !$("showgs").checked; }
+function bestGet(){ try{return +localStorage.getItem("da_leaders_best")||0}catch(e){return 0} }
+function bestSet(n){ try{ if(n>bestGet()) localStorage.setItem("da_leaders_best",n) }catch(e){} }
+function hint(s){ return s.gp+" "+s.kind; }
+function build(){
+  const g=$("grid"); g.innerHTML="";
+  let i=0;
+  DB.seasons.forEach(([yr,rows])=>{
+    const c=document.createElement("div"); c.className="card"; c.id="y"+yr;
+    c.innerHTML=`<h3>${DB.labels[yr]}<small id="ys${yr}">0 / ${rows.length}</small></h3>`;
+    let sec=null;
+    rows.forEach(r=>{
+      const d=document.createElement("div"); d.className="row";
+      d.innerHTML=`<span class="nm"></span><span class="gs"></span>`;
+      c.appendChild(d); elOf[i]=d; i++;
+    });
+    g.appendChild(c);
+  });
+  refreshAll();
+}
+function paint(i,flash){
+  const d=elOf[i], s=SLOTS[i];
+  const show=found[i]||d.classList.contains("missed");
+  d.classList.toggle("got",found[i]);
+  d.querySelector(".nm").textContent = show ? s.name : "";
+  d.querySelector(".gs").textContent = (show||!hideGs()) ? hint(s) : "";
+  if(flash){ d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); }
+}
+function refreshAll(){ SLOTS.forEach((s,i)=>paint(i,false)); tally(); }
+function tally(){
+  const n=found.filter(Boolean).length;
+  $("score").textContent=n+" / "+SLOTS.length;
+  $("bar").style.width=(n/SLOTS.length*100)+"%";
+  DB.seasons.forEach(([yr,rows])=>{
+    let k=0,t=0; SLOTS.forEach((s,i)=>{ if(s.year===yr){ t++; if(found[i]) k++; } });
+    $("ys"+yr).textContent=k+" / "+t;
+    $("y"+yr).classList.toggle("done",k===t);
+  });
+}
+function showBest(){ const b=bestGet(); $("best").textContent=b?"Best: "+b+" / "+SLOTS.length:""; }
+
+function start(){
+  found.fill(false); left=LIMIT; running=true;
+  elOf.forEach(d=>d.classList.remove("missed","flash"));
+  $("result").classList.remove("show");
+  $("guess").disabled=false; $("guess").value=""; $("guess").focus();
+  $("start").disabled=true; $("giveup").disabled=false;
+  $("msg").textContent=""; $("msg").className="msg";
+  $("clock").textContent=fmt(left);
+  refreshAll();
+  clearInterval(timer);
+  timer=setInterval(()=>{ left--; $("clock").textContent=fmt(left); if(left<=0) end(); },1000);
+}
+function end(){
+  if(!running) return; running=false; clearInterval(timer);
+  $("guess").disabled=true; $("start").disabled=false; $("giveup").disabled=true;
+  const n=found.filter(Boolean).length;
+  bestSet(n); showBest();
+  SLOTS.forEach((s,i)=>{ if(!found[i]){ elOf[i].classList.add("missed"); paint(i,false); } });
+  $("rtitle").textContent = n===SLOTS.length ? "Perfect. Every Cavalier." : n+" of "+SLOTS.length+" ("+Math.round(n/SLOTS.length*100)+"%)";
+  $("rbody").textContent = "Missed names are in red. Time left: "+fmt(left)+".";
+  $("result").classList.add("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function lookup(q){ return ALIAS[q]; }
+function guess(v, auto){
+  const q=norm(v); if(!q) return;
+  const inp=$("guess"), msg=$("msg");
+  const names=lookup(q) || lookup(q.replace(/ /g,""));
+  if(!names){ if(auto) return; msg.textContent="Not on the board: "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
+  if(names.size>1){ if(auto) return; msg.textContent="More than one match: "+[...names].join(", ")+". Add a first name."; msg.className="msg bad"; return; }
+  const name=[...names][0];
+  const all=SLOTS.map((s,i)=>s.name===name?i:-1).filter(i=>i>=0);
+  const fresh=all.filter(i=>!found[i]);
+  if(!fresh.length){ if(auto) return; msg.textContent="Already got "+name; msg.className="msg"; inp.value=""; return; }
+  fresh.forEach(i=>{ found[i]=true; paint(i,true); });
+  inp.value="";
+  const yrs=fresh.map(i=>DB.labels[SLOTS[i].year]);
+  msg.textContent="✓ "+name+" — "+yrs.join(", ");
+  msg.className="msg good";
+  tally();
+  if(found.every(Boolean)) end();
+}
+$("guess").addEventListener("keydown",e=>{ if(e.key==="Enter") guess(e.target.value,false); });
+$("guess").addEventListener("input",e=>{
+  const q=norm(e.target.value); if(!q||!running||q.length<3) return;
+  if(ALIAS[q]){
+    const longer=Object.keys(ALIAS).some(a=>a!==q && a.startsWith(q+" "));
+    if(!longer) guess(e.target.value,true);
+  }
+});
+$("start").onclick=start; $("again").onclick=start; $("giveup").onclick=end;
+$("showgs").onchange=refreshAll;
+$("hard").onchange=()=>{ $("showgs").checked=!$("hard").checked; refreshAll(); };
+build(); showBest();
+</script>
+</body>
+</html>
