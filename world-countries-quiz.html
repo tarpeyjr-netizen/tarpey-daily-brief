@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Countries of the World by Continent – Name Them All</title>
+<style>
+  :root{--bg:#0b1a33;--panel:#12264a;--line:#244472;--ink:#eaf1ff;--mute:#8fa6cc;--gold:#4aa3ff;--ok:#2ecc71;--miss:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1500px;margin:0 auto;padding:16px 16px 48px}
+  a.back{color:var(--mute);font-size:13px;text-decoration:none}
+  h1{margin:8px 0 2px;font-size:26px}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+  .sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat{min-width:90px}
+  .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .stat small{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+  #guess{flex:1;min-width:200px;font-size:18px;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:#0b1a33;color:var(--ink);outline:none;font-family:inherit}
+  #guess:focus{border-color:var(--gold)}
+  #guess.shake{animation:shake .25s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  button{font:inherit;color:var(--ink);padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b3763;cursor:pointer}
+  button:hover:not(:disabled){background:#244472}
+  button:disabled{opacity:.5;cursor:default}
+  button.primary{background:var(--gold);border-color:var(--gold);color:#06182f;font-weight:700}
+  button.primary:hover:not(:disabled){background:#2b84d8}
+  .opts{display:flex;gap:16px;align-items:center;margin:8px 2px 0;color:var(--mute);font-size:14px;flex-wrap:wrap}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .msg{min-height:22px;margin:6px 2px 0;font-size:14px;color:var(--mute)}
+  .msg.good{color:var(--ok)} .msg.bad{color:var(--miss)}
+  .progress{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+  .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px;align-items:start}
+  @media(max-width:1250px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .card h3{margin:0;padding:8px 8px;font-size:16px;background:#1b3763;display:flex;justify-content:space-between;align-items:center}
+  .card h3 small{color:var(--mute);font-weight:500;font-size:12px}
+  .card.done h3 small{color:var(--ok)}
+  .sec{padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);background:#0f2140;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:1px solid var(--line);min-height:32px;font-size:14px}
+  .rk{width:22px;color:var(--mute);font-size:11px;text-align:right;font-variant-numeric:tabular-nums}
+  .nm{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gs{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px}
+  .row.got .nm{color:var(--ok)} .row.got .gs{color:var(--ink)}
+  .row.missed .nm{color:var(--miss)}
+  .row.flash{animation:flash .9s}
+  @keyframes flash{from{background:#2ecc7155}to{background:transparent}}
+  .result{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .result.show{display:block}
+  .result h2{margin:0 0 4px}
+  .foot{margin-top:22px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/trivia">&larr; Back to trivia</a>
+  <h1><span>Countries</span> of the World</h1>
+  <p class="sub">Name every country, one column per continent, listed largest to smallest by population. Type a country and it fills in its slot. Common short names and abbreviations (USA, UK, UAE) work. For the two Congos, type the full name.</p>
+
+  <div class="sticky">
+    <div class="bar">
+      <div class="stat"><b id="score">0 / 0</b><small>Found</small></div>
+      <div class="stat"><b id="clock">25:00</b><small>Time left</small></div>
+      <input id="guess" type="text" placeholder="Press Start, then type a player" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+      <button id="start" class="primary">Start</button>
+      <button id="giveup" disabled>Give up</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="opts">
+      <label><input type="checkbox" id="showgs" checked> Show populations as hints</label>
+      <label><input type="checkbox" id="hard"> Hard mode (no hints)</label>
+      <span id="best"></span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="result" id="result">
+    <h2 id="rtitle"></h2>
+    <div id="rbody" class="sub"></div>
+    <button class="primary" id="again">Play again</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">Countries: the 193 UN member states plus Vatican City, Palestine, Taiwan and Kosovo. Populations are older estimates (about 2018) used for ordering and hints, so a few close neighbors may have swapped places since. Continents follow common convention: Russia and Turkey are listed by their population-weighted continent (Europe and Asia), Egypt in Africa, and Cyprus, Georgia, Armenia and Azerbaijan in Asia.</p>
+</div>
+
+<script>
+const DB = {"seasons":[[1,[["China","1392.7M",null,""],["India","1352.6M",null,""],["Indonesia","267.7M",null,""],["Pakistan","212.2M",null,""],["Bangladesh","161.4M",null,""],["Japan","126.5M",null,""],["Philippines","106.7M",null,""],["Vietnam","95.5M",null,""],["Turkey","82.3M",null,""],["Iran","81.8M",null,""],["Thailand","69.4M",null,""],["Myanmar","53.7M",null,""],["South Korea","51.6M",null,""],["Iraq","38.4M",null,""],["Afghanistan","37.2M",null,""],["Saudi Arabia","33.7M",null,""],["Uzbekistan","33.0M",null,""],["Malaysia","31.5M",null,""],["Yemen","28.5M",null,""],["Nepal","28.1M",null,""],["North Korea","25.5M",null,""],["Taiwan","23.8M",null,""],["Sri Lanka","21.7M",null,""],["Kazakhstan","18.3M",null,""],["Syria","16.9M",null,""],["Cambodia","16.2M",null,""],["Jordan","10.0M",null,""],["Azerbaijan","9.9M",null,""],["United Arab Emirates","9.6M",null,""],["Tajikistan","9.1M",null,""],["Israel","8.9M",null,""],["Laos","7.1M",null,""],["Lebanon","6.8M",null,""],["Kyrgyzstan","6.3M",null,""],["Turkmenistan","5.9M",null,""],["Singapore","5.6M",null,""],["Oman","4.8M",null,""],["Palestine","4.6M",null,""],["Kuwait","4.1M",null,""],["Georgia","3.7M",null,""],["Mongolia","3.2M",null,""],["Armenia","3.0M",null,""],["Qatar","2.8M",null,""],["Bahrain","1.6M",null,""],["Timor-Leste","1.3M",null,""],["Cyprus","1.2M",null,""],["Bhutan","754k",null,""],["Maldives","516k",null,""],["Brunei","429k",null,""]]],[2,[["Nigeria","195.9M",null,""],["Ethiopia","109.2M",null,""],["Egypt","98.4M",null,""],["DR Congo","84.1M",null,""],["South Africa","57.8M",null,""],["Tanzania","56.3M",null,""],["Kenya","51.4M",null,""],["Uganda","42.7M",null,""],["Algeria","42.2M",null,""],["Sudan","41.8M",null,""],["Morocco","36.0M",null,""],["Angola","30.8M",null,""],["Ghana","29.8M",null,""],["Mozambique","29.5M",null,""],["Madagascar","26.3M",null,""],["Cameroon","25.2M",null,""],["Cote d'Ivoire","25.1M",null,""],["Niger","22.4M",null,""],["Burkina Faso","19.8M",null,""],["Mali","19.1M",null,""],["Malawi","18.1M",null,""],["Zambia","17.4M",null,""],["Senegal","15.9M",null,""],["Chad","15.5M",null,""],["Somalia","15.0M",null,""],["Zimbabwe","14.4M",null,""],["Guinea","12.4M",null,""],["Rwanda","12.3M",null,""],["Tunisia","11.6M",null,""],["Benin","11.5M",null,""],["Burundi","11.2M",null,""],["South Sudan","11.0M",null,""],["Togo","7.9M",null,""],["Sierra Leone","7.7M",null,""],["Libya","6.7M",null,""],["Eritrea","6.2M",null,""],["Republic of the Congo","5.2M",null,""],["Liberia","4.8M",null,""],["Central African Republic","4.7M",null,""],["Mauritania","4.4M",null,""],["Namibia","2.4M",null,""],["Gambia","2.3M",null,""],["Botswana","2.3M",null,""],["Gabon","2.1M",null,""],["Lesotho","2.1M",null,""],["Guinea-Bissau","1.9M",null,""],["Equatorial Guinea","1.3M",null,""],["Mauritius","1.3M",null,""],["Eswatini","1.1M",null,""],["Djibouti","959k",null,""],["Comoros","832k",null,""],["Cape Verde","544k",null,""],["Sao Tome and Principe","211k",null,""],["Seychelles","97k",null,""]]],[3,[["Russia","144.5M",null,""],["Germany","82.9M",null,""],["France","67.0M",null,""],["United Kingdom","66.5M",null,""],["Italy","60.4M",null,""],["Spain","46.8M",null,""],["Ukraine","44.6M",null,""],["Poland","38.0M",null,""],["Romania","19.5M",null,""],["Netherlands","17.2M",null,""],["Belgium","11.4M",null,""],["Greece","10.7M",null,""],["Czechia","10.6M",null,""],["Portugal","10.3M",null,""],["Sweden","10.2M",null,""],["Hungary","9.8M",null,""],["Belarus","9.5M",null,""],["Austria","8.8M",null,""],["Switzerland","8.5M",null,""],["Bulgaria","7.0M",null,""],["Serbia","7.0M",null,""],["Denmark","5.8M",null,""],["Finland","5.5M",null,""],["Slovakia","5.4M",null,""],["Norway","5.3M",null,""],["Ireland","4.9M",null,""],["Croatia","4.1M",null,""],["Bosnia and Herzegovina","3.3M",null,""],["Albania","2.9M",null,""],["Lithuania","2.8M",null,""],["Moldova","2.7M",null,""],["North Macedonia","2.1M",null,""],["Slovenia","2.1M",null,""],["Latvia","1.9M",null,""],["Kosovo","1.8M",null,""],["Estonia","1.3M",null,""],["Montenegro","631k",null,""],["Luxembourg","608k",null,""],["Malta","485k",null,""],["Iceland","353k",null,""],["Andorra","77k",null,""],["Monaco","39k",null,""],["Liechtenstein","38k",null,""],["San Marino","34k",null,""],["Vatican City","1k",null,""]]],[4,[["United States","326.7M",null,""],["Mexico","126.2M",null,""],["Canada","37.1M",null,""],["Guatemala","17.2M",null,""],["Cuba","11.3M",null,""],["Haiti","11.1M",null,""],["Dominican Republic","10.6M",null,""],["Honduras","9.6M",null,""],["Nicaragua","6.5M",null,""],["El Salvador","6.4M",null,""],["Costa Rica","5.0M",null,""],["Panama","4.2M",null,""],["Jamaica","2.9M",null,""],["Trinidad and Tobago","1.4M",null,""],["Bahamas","386k",null,""],["Belize","383k",null,""],["Barbados","287k",null,""],["Saint Lucia","182k",null,""],["Grenada","111k",null,""],["Saint Vincent and the Grenadines","110k",null,""],["Antigua and Barbuda","96k",null,""],["Dominica","72k",null,""],["Saint Kitts and Nevis","52k",null,""]]],[5,[["Brazil","209.5M",null,""],["Colombia","49.6M",null,""],["Argentina","44.5M",null,""],["Peru","32.0M",null,""],["Venezuela","28.9M",null,""],["Chile","18.7M",null,""],["Ecuador","17.1M",null,""],["Bolivia","11.4M",null,""],["Paraguay","7.0M",null,""],["Uruguay","3.4M",null,""],["Guyana","779k",null,""],["Suriname","576k",null,""]]],[6,[["Australia","25.0M",null,""],["Papua New Guinea","8.6M",null,""],["New Zealand","4.8M",null,""],["Fiji","883k",null,""],["Solomon Islands","653k",null,""],["Vanuatu","293k",null,""],["Samoa","196k",null,""],["Kiribati","116k",null,""],["Micronesia","113k",null,""],["Tonga","103k",null,""],["Marshall Islands","58k",null,""],["Palau","18k",null,""],["Nauru","13k",null,""],["Tuvalu","12k",null,""]]]],"aliases":{"China":["china"],"India":["india"],"Indonesia":["indonesia"],"Pakistan":["pakistan"],"Bangladesh":["bangladesh"],"Japan":["japan"],"Philippines":["philippines"],"Vietnam":["viet nam","vietnam"],"Turkey":["turkey","turkiye"],"Iran":["iran","persia"],"Thailand":["thailand"],"Myanmar":["burma","myanmar"],"South Korea":["korea south","republic of korea","south korea","southkorea"],"Iraq":["iraq"],"Afghanistan":["afghanistan"],"Saudi Arabia":["saudi arabia","saudiarabia"],"Uzbekistan":["uzbekistan"],"Malaysia":["malaysia"],"Yemen":["yemen"],"Nepal":["nepal"],"North Korea":["korea north","north korea","northkorea"],"Taiwan":["taiwan"],"Sri Lanka":["ceylon","sri lanka","srilanka"],"Kazakhstan":["kazakhstan"],"Syria":["syria","syrian arab republic"],"Cambodia":["cambodia"],"Jordan":["jordan"],"Azerbaijan":["azerbaijan"],"United Arab Emirates":["emirates","uae","united arab emirates","unitedarabemirates"],"Tajikistan":["tajikistan"],"Israel":["israel"],"Laos":["lao","laos"],"Lebanon":["lebanon"],"Kyrgyzstan":["kyrgyzstan"],"Turkmenistan":["turkmenistan"],"Singapore":["singapore"],"Oman":["oman"],"Palestine":["palestine","state of palestine"],"Kuwait":["kuwait"],"Georgia":["georgia"],"Mongolia":["mongolia"],"Armenia":["armenia"],"Qatar":["qatar"],"Bahrain":["bahrain"],"Timor-Leste":["east timor","timor leste","timorleste"],"Cyprus":["cyprus"],"Bhutan":["bhutan"],"Maldives":["maldives"],"Brunei":["brunei","brunei darussalam"],"Nigeria":["nigeria"],"Ethiopia":["ethiopia"],"Egypt":["egypt"],"DR Congo":["congo","congo kinshasa","democratic republic of congo","democratic republic of the congo","dr congo","drc","drcongo"],"South Africa":["south africa","southafrica"],"Tanzania":["tanzania","united republic of tanzania"],"Kenya":["kenya"],"Uganda":["uganda"],"Algeria":["algeria"],"Sudan":["sudan"],"Morocco":["morocco"],"Angola":["angola"],"Ghana":["ghana"],"Mozambique":["mozambique"],"Madagascar":["madagascar"],"Cameroon":["cameroon"],"Cote d'Ivoire":["cote d ivoire","cote divoire","cotedivoire","ivory coast"],"Niger":["niger"],"Burkina Faso":["burkina","burkina faso","burkinafaso","upper volta"],"Mali":["mali"],"Malawi":["malawi"],"Zambia":["zambia"],"Senegal":["senegal"],"Chad":["chad"],"Somalia":["somalia"],"Zimbabwe":["zimbabwe"],"Guinea":["guinea"],"Rwanda":["rwanda"],"Tunisia":["tunisia"],"Benin":["benin"],"Burundi":["burundi"],"South Sudan":["south sudan","southsudan"],"Togo":["togo"],"Sierra Leone":["sierra leone","sierraleone"],"Libya":["libya"],"Eritrea":["eritrea"],"Republic of the Congo":["congo","congo brazzaville","congo republic","republic of congo","republic of the congo","republicofthecongo"],"Liberia":["liberia"],"Central African Republic":["car","central african republic","centralafricanrepublic"],"Mauritania":["mauritania"],"Namibia":["namibia"],"Gambia":["gambia","the gambia"],"Botswana":["botswana"],"Gabon":["gabon"],"Lesotho":["lesotho"],"Guinea-Bissau":["guinea bissau","guineabissau"],"Equatorial Guinea":["equatorial guinea","equatorialguinea"],"Mauritius":["mauritius"],"Eswatini":["eswatini","swaziland"],"Djibouti":["djibouti"],"Comoros":["comoros"],"Cape Verde":["cabo verde","cape verde","capeverde"],"Sao Tome and Principe":["principe","sao tome","sao tome and principe","saotomeandprincipe"],"Seychelles":["seychelles"],"Russia":["russia","russian federation"],"Germany":["germany"],"France":["france"],"United Kingdom":["britain","great britain","uk","united kingdom","unitedkingdom"],"Italy":["italy"],"Spain":["spain"],"Ukraine":["ukraine"],"Poland":["poland"],"Romania":["romania"],"Netherlands":["holland","netherlands"],"Belgium":["belgium"],"Greece":["greece"],"Czechia":["czech republic","czechia"],"Portugal":["portugal"],"Sweden":["sweden"],"Hungary":["hungary"],"Belarus":["belarus"],"Austria":["austria"],"Switzerland":["switzerland"],"Bulgaria":["bulgaria"],"Serbia":["serbia"],"Denmark":["denmark"],"Finland":["finland"],"Slovakia":["slovakia"],"Norway":["norway"],"Ireland":["ireland"],"Croatia":["croatia"],"Bosnia and Herzegovina":["bosnia","bosnia and herzegovina","bosnia herzegovina","bosniaandherzegovina","herzegovina"],"Albania":["albania"],"Lithuania":["lithuania"],"Moldova":["moldova"],"North Macedonia":["macedonia","north macedonia","northmacedonia"],"Slovenia":["slovenia"],"Latvia":["latvia"],"Kosovo":["kosovo"],"Estonia":["estonia"],"Montenegro":["montenegro"],"Luxembourg":["luxembourg"],"Malta":["malta"],"Iceland":["iceland"],"Andorra":["andorra"],"Monaco":["monaco"],"Liechtenstein":["liechtenstein"],"San Marino":["san marino","sanmarino"],"Vatican City":["holy see","vatican","vatican city","vaticancity"],"United States":["america","united states","united states of america","unitedstates","us","usa"],"Mexico":["mexico"],"Canada":["canada"],"Guatemala":["guatemala"],"Cuba":["cuba"],"Haiti":["haiti"],"Dominican Republic":["dominican","dominican republic","dominicanrepublic"],"Honduras":["honduras"],"Nicaragua":["nicaragua"],"El Salvador":["el salvador","elsalvador"],"Costa Rica":["costa rica","costarica"],"Panama":["panama"],"Jamaica":["jamaica"],"Trinidad and Tobago":["tobago","trinidad","trinidad and tobago","trinidadandtobago"],"Bahamas":["bahamas","the bahamas"],"Belize":["belize"],"Barbados":["barbados"],"Saint Lucia":["saint lucia","saintlucia","st lucia"],"Grenada":["grenada"],"Saint Vincent and the Grenadines":["grenadines","saint vincent","saint vincent and the grenadines","saintvincentandthegrenadines","st vincent","st vincent and the grenadines"],"Antigua and Barbuda":["antigua","antigua and barbuda","antiguaandbarbuda","barbuda"],"Dominica":["dominica"],"Saint Kitts and Nevis":["nevis","saint kitts","saint kitts and nevis","saintkittsandnevis","st kitts","st kitts and nevis","st kitts nevis"],"Brazil":["brazil"],"Colombia":["colombia"],"Argentina":["argentina"],"Peru":["peru"],"Venezuela":["venezuela"],"Chile":["chile"],"Ecuador":["ecuador"],"Bolivia":["bolivia"],"Paraguay":["paraguay"],"Uruguay":["uruguay"],"Guyana":["guyana"],"Suriname":["suriname"],"Australia":["australia"],"Papua New Guinea":["papua new guinea","papuanewguinea","png"],"New Zealand":["new zealand","newzealand","nz"],"Fiji":["fiji"],"Solomon Islands":["solomon islands","solomonislands","solomons"],"Vanuatu":["vanuatu"],"Samoa":["samoa"],"Kiribati":["kiribati"],"Micronesia":["federated states of micronesia","micronesia"],"Tonga":["tonga"],"Marshall Islands":["marshall islands","marshallislands","marshalls"],"Palau":["palau"],"Nauru":["nauru"],"Tuvalu":["tuvalu"]},"labels":{"1":"Asia","2":"Africa","3":"Europe","4":"North America","5":"South America","6":"Oceania"}};
+const $ = id => document.getElementById(id);
+const LIMIT = 1500;
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.\-']/g," ").replace(/\s+/g," ").trim();
+
+const SLOTS = []; // {year,name,gp,app,kind}
+DB.seasons.forEach(([yr,rows])=>rows.forEach(r=>SLOTS.push({year:yr,name:r[0],gp:r[1],app:r[2],kind:r[3]})));
+const ALIAS = {};
+Object.entries(DB.aliases).forEach(([name,ks])=>ks.forEach(k=>{ (ALIAS[k]=ALIAS[k]||new Set()).add(name); }));
+
+const found = new Array(SLOTS.length).fill(false);
+const elOf = [];
+let timer=null, left=LIMIT, running=false;
+
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function hideGs(){ return $("hard").checked || !$("showgs").checked; }
+function bestGet(){ try{return +localStorage.getItem("geo_best")||0}catch(e){return 0} }
+function bestSet(n){ try{ if(n>bestGet()) localStorage.setItem("geo_best",n) }catch(e){} }
+function hint(s){ return s.gp; }
+function build(){
+  const g=$("grid"); g.innerHTML="";
+  let i=0;
+  DB.seasons.forEach(([yr,rows])=>{
+    const c=document.createElement("div"); c.className="card"; c.id="y"+yr;
+    c.innerHTML=`<h3>${DB.labels[yr]}<small id="ys${yr}">0 / ${rows.length}</small></h3>`;
+    let sec=null;
+    rows.forEach((r,ri)=>{
+      const d=document.createElement("div"); d.className="row";
+      d.innerHTML=`<span class="rk">${ri+1}</span><span class="nm"></span><span class="gs"></span>`;
+      c.appendChild(d); elOf[i]=d; i++;
+    });
+    g.appendChild(c);
+  });
+  refreshAll();
+}
+function paint(i,flash){
+  const d=elOf[i], s=SLOTS[i];
+  const show=found[i]||d.classList.contains("missed");
+  d.classList.toggle("got",found[i]);
+  d.querySelector(".nm").textContent = show ? s.name : "";
+  d.querySelector(".gs").textContent = (show||!hideGs()) ? hint(s) : "";
+  if(flash){ d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); }
+}
+function refreshAll(){ SLOTS.forEach((s,i)=>paint(i,false)); tally(); }
+function tally(){
+  const n=found.filter(Boolean).length;
+  $("score").textContent=n+" / "+SLOTS.length;
+  $("bar").style.width=(n/SLOTS.length*100)+"%";
+  DB.seasons.forEach(([yr,rows])=>{
+    let k=0,t=0; SLOTS.forEach((s,i)=>{ if(s.year===yr){ t++; if(found[i]) k++; } });
+    $("ys"+yr).textContent=k+" / "+t;
+    $("y"+yr).classList.toggle("done",k===t);
+  });
+}
+function showBest(){ const b=bestGet(); $("best").textContent=b?"Best: "+b+" / "+SLOTS.length:""; }
+
+function start(){
+  found.fill(false); left=LIMIT; running=true;
+  elOf.forEach(d=>d.classList.remove("missed","flash"));
+  $("result").classList.remove("show");
+  $("guess").disabled=false; $("guess").value=""; $("guess").focus();
+  $("start").disabled=true; $("giveup").disabled=false;
+  $("msg").textContent=""; $("msg").className="msg";
+  $("clock").textContent=fmt(left);
+  refreshAll();
+  clearInterval(timer);
+  timer=setInterval(()=>{ left--; $("clock").textContent=fmt(left); if(left<=0) end(); },1000);
+}
+function end(){
+  if(!running) return; running=false; clearInterval(timer);
+  $("guess").disabled=true; $("start").disabled=false; $("giveup").disabled=true;
+  const n=found.filter(Boolean).length;
+  bestSet(n); showBest();
+  SLOTS.forEach((s,i)=>{ if(!found[i]){ elOf[i].classList.add("missed"); paint(i,false); } });
+  $("rtitle").textContent = n===SLOTS.length ? "Perfect. Every country." : n+" of "+SLOTS.length+" ("+Math.round(n/SLOTS.length*100)+"%)";
+  $("rbody").textContent = "Missed names are in red. Time left: "+fmt(left)+".";
+  $("result").classList.add("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function lookup(q){ return ALIAS[q]; }
+function guess(v, auto){
+  const q=norm(v); if(!q) return;
+  const inp=$("guess"), msg=$("msg");
+  const names=lookup(q) || lookup(q.replace(/ /g,""));
+  if(!names){ if(auto) return; msg.textContent="Not on the board: "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
+  if(names.size>1){ if(auto) return; msg.textContent="More than one match: "+[...names].join(", ")+". Add a first name."; msg.className="msg bad"; return; }
+  const name=[...names][0];
+  const all=SLOTS.map((s,i)=>s.name===name?i:-1).filter(i=>i>=0);
+  const fresh=all.filter(i=>!found[i]);
+  if(!fresh.length){ if(auto) return; msg.textContent="Already got "+name; msg.className="msg"; inp.value=""; return; }
+  fresh.forEach(i=>{ found[i]=true; paint(i,true); });
+  inp.value="";
+  const yrs=fresh.map(i=>DB.labels[SLOTS[i].year]);
+  msg.textContent="✓ "+name+" — "+yrs.join(", ");
+  msg.className="msg good";
+  tally();
+  if(found.every(Boolean)) end();
+}
+$("guess").addEventListener("keydown",e=>{ if(e.key==="Enter") guess(e.target.value,false); });
+$("guess").addEventListener("input",e=>{
+  const q=norm(e.target.value); if(!q||!running||q.length<3) return;
+  if(ALIAS[q]){
+    const longer=Object.keys(ALIAS).some(a=>a!==q && a.startsWith(q+" "));
+    if(!longer) guess(e.target.value,true);
+  }
+});
+$("start").onclick=start; $("again").onclick=start; $("giveup").onclick=end;
+$("showgs").onchange=refreshAll;
+$("hard").onchange=()=>{ $("showgs").checked=!$("hard").checked; refreshAll(); };
+build(); showBest();
+</script>
+</body>
+</html>
