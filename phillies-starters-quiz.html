@@ -9,38 +9,40 @@
   :root{--bg:#0b1a33;--panel:#12264a;--line:#244472;--ink:#eaf1ff;--mute:#8fa6cc;--red:#e81828;--ok:#2ecc71;--miss:#ff6b6b;}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px 16px 48px}
   a.back{color:var(--mute);font-size:13px;text-decoration:none}
-  h1{margin:10px 0 2px;font-size:26px}
+  h1{margin:8px 0 2px;font-size:26px}
   h1 span{color:var(--red)}
-  .sub{color:var(--mute);margin:0 0 16px;font-size:14px}
-  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
-  .stat{min-width:80px}
-  .stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+  .sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+  .sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat{min-width:90px}
+  .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
   .stat small{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
-  select,button,input[type=text]{font:inherit;color:var(--ink)}
-  select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#1b3763}
-  #guess{flex:1;min-width:200px;font-size:18px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:#0b1a33;outline:none}
+  #guess{flex:1;min-width:200px;font-size:18px;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:#0b1a33;color:var(--ink);outline:none;font-family:inherit}
   #guess:focus{border-color:var(--red)}
   #guess.shake{animation:shake .25s}
   @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-  button{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b3763;cursor:pointer}
+  button{font:inherit;color:var(--ink);padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b3763;cursor:pointer}
   button:hover:not(:disabled){background:#244472}
   button:disabled{opacity:.5;cursor:default}
   button.primary{background:var(--red);border-color:var(--red);font-weight:600}
   button.primary:hover:not(:disabled){background:#c40f1d}
-  .opts{display:flex;gap:16px;align-items:center;margin:8px 2px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+  .opts{display:flex;gap:16px;align-items:center;margin:8px 2px 0;color:var(--mute);font-size:14px;flex-wrap:wrap}
   .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
-  .msg{min-height:22px;margin:6px 2px;font-size:14px;color:var(--mute)}
+  .msg{min-height:22px;margin:6px 2px 0;font-size:14px;color:var(--mute)}
   .msg.good{color:var(--ok)} .msg.bad{color:var(--miss)}
-  .year{font-size:54px;font-weight:800;letter-spacing:-.02em;margin:10px 0 4px;text-align:center}
-  .year small{display:block;font-size:13px;font-weight:500;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
-  .slots{margin-top:6px}
-  .row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);min-height:46px;background:rgba(18,38,74,.5)}
-  .row:first-child{border-radius:10px 10px 0 0}.row:last-child{border-radius:0 0 10px 10px;border-bottom:0}
-  .rk{width:26px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
-  .nm{flex:1;font-weight:600;font-size:18px}
-  .gs{width:70px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+  .progress{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .card h3{margin:0;padding:6px 10px;font-size:15px;background:#1b3763;display:flex;justify-content:space-between;align-items:center}
+  .card h3 small{color:var(--mute);font-weight:500;font-size:12px}
+  .card.done h3 small{color:var(--ok)}
+  .row{display:flex;align-items:center;gap:8px;padding:5px 10px;border-top:1px solid var(--line);min-height:32px;font-size:14px}
+  .rk{width:20px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums;font-size:12px}
+  .nm{flex:1;font-weight:600}
+  .gs{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px}
   .row.got .nm{color:var(--ok)} .row.got .gs{color:var(--ink)}
   .row.missed .nm{color:var(--miss)}
   .row.flash{animation:flash .9s}
@@ -48,7 +50,6 @@
   .result{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
   .result.show{display:block}
   .result h2{margin:0 0 4px}
-  .tally{margin-top:14px;color:var(--mute);font-size:14px;text-align:center}
   .foot{margin-top:22px;color:var(--mute);font-size:12px}
 </style>
 </head>
@@ -56,141 +57,152 @@
 <div class="wrap">
   <a class="back" href="/trivia">&larr; Back to trivia</a>
   <h1><span>Phillies</span> Top Starters by Year</h1>
-  <p class="sub">Pick a season, then name the five pitchers with the most games started. Last name is enough. Some years have six names when two tie for fifth.</p>
+  <p class="sub">Name the top five Phillies starters (by games started) for every season, 1960&ndash;2026. Type a pitcher once and he fills in every year he appears. Last name is enough; if two pitchers share one (Jackson, Williams), add a first name.</p>
 
-  <div class="bar">
-    <select id="yearsel" aria-label="Season"></select>
-    <button id="random">Random year</button>
-    <div class="stat"><b id="score">0 / 5</b><small>Found</small></div>
-    <div class="stat"><b id="clock">1:30</b><small>Time left</small></div>
+  <div class="sticky">
+    <div class="bar">
+      <div class="stat"><b id="score">0 / 0</b><small>Found</small></div>
+      <div class="stat"><b id="clock">30:00</b><small>Time left</small></div>
+      <input id="guess" type="text" placeholder="Press Start, then type a pitcher" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+      <button id="start" class="primary">Start</button>
+      <button id="giveup" disabled>Give up</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="opts">
+      <label><input type="checkbox" id="showgs" checked> Show games-started hints</label>
+      <label><input type="checkbox" id="hard"> Hard mode (no hints)</label>
+      <span id="best"></span>
+    </div>
+    <div class="msg" id="msg"></div>
   </div>
-  <div class="bar">
-    <input id="guess" type="text" placeholder="Press Start, then type a name" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
-    <button id="start" class="primary">Start</button>
-    <button id="giveup" disabled>Give up</button>
-  </div>
-  <div class="opts">
-    <label><input type="checkbox" id="showgs" checked> Show games-started hints</label>
-    <label><input type="checkbox" id="hard"> Hard mode (no hints)</label>
-  </div>
-  <div class="msg" id="msg"></div>
-
-  <div class="year" id="yeardisp">&mdash;<small>Select a season</small></div>
-  <div class="slots" id="slots"></div>
 
   <div class="result" id="result">
     <h2 id="rtitle"></h2>
     <div id="rbody" class="sub"></div>
-    <button class="primary" id="next">Next random year</button>
+    <button class="primary" id="again">Play again</button>
   </div>
-  <div class="tally" id="tally"></div>
 
-  <p class="foot">Data: Baseball-Reference Phillies season pitching tables (regular season games started), 1960&ndash;2026. Counts were read from each season page, so spot-check any that look off.</p>
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">Data: Baseball-Reference Phillies season pitching tables (regular-season games started), 1960&ndash;2026. Counts were read from each season page, so spot-check any that look off. Seven seasons have six names because two pitchers tie for fifth.</p>
 </div>
 
 <script>
 const DATA = [[1960,[["Robin Roberts",33,["roberts","robin roberts"]],["John Buzhardt",29,["buzhardt","john buzhardt"]],["Gene Conley",25,["conley","gene conley"]],["Jim Owens",22,["james owens","jim owens","owens"]],["Art Mahaffey",12,["art mahaffey","mahaffey"]]]],[1961,[["Art Mahaffey",32,["art mahaffey","mahaffey"]],["John Buzhardt",27,["buzhardt","john buzhardt"]],["Robin Roberts",18,["roberts","robin roberts"]],["Frank Sullivan",18,["frank sullivan","sullivan"]],["Jim Owens",17,["james owens","jim owens","owens"]]]],[1962,[["Art Mahaffey",39,["art mahaffey","mahaffey"]],["Jack Hamilton",26,["hamilton","jack hamilton"]],["Dennis Bennett",24,["bennett","dennis bennett"]],["Cal McLish",24,["cal mclish","mclish"]],["Jim Owens",12,["james owens","jim owens","owens"]],["Chris Short",12,["chris short","christopher short","short"]]]],[1963,[["Cal McLish",32,["cal mclish","mclish"]],["Ray Culp",30,["culp","ray culp"]],["Chris Short",27,["chris short","christopher short","short"]],["Art Mahaffey",22,["art mahaffey","mahaffey"]],["Dennis Bennett",16,["bennett","dennis bennett"]]]],[1964,[["Jim Bunning",39,["bunning","james bunning","jim bunning"]],["Dennis Bennett",32,["bennett","dennis bennett"]],["Chris Short",31,["chris short","christopher short","short"]],["Art Mahaffey",29,["art mahaffey","mahaffey"]],["Ray Culp",19,["culp","ray culp"]]]],[1965,[["Chris Short",40,["chris short","christopher short","short"]],["Jim Bunning",39,["bunning","james bunning","jim bunning"]],["Ray Culp",30,["culp","ray culp"]],["Ray Herbert",19,["herbert","ray herbert"]],["Bo Belinsky",14,["belinsky","bo belinsky"]]]],[1966,[["Jim Bunning",41,["bunning","james bunning","jim bunning"]],["Chris Short",39,["chris short","christopher short","short"]],["Larry Jackson",33,["jackson","larry jackson","lawrence jackson"]],["Bob Buhl",18,["bob buhl","buhl","robert buhl"]],["Rick Wise",13,["richard wise","rick wise","wise"]]]],[1967,[["Jim Bunning",40,["bunning","james bunning","jim bunning"]],["Larry Jackson",37,["jackson","larry jackson","lawrence jackson"]],["Chris Short",26,["chris short","christopher short","short"]],["Rick Wise",25,["richard wise","rick wise","wise"]],["Dick Ellsworth",21,["dick ellsworth","ellsworth","richard ellsworth"]]]],[1968,[["Chris Short",36,["chris short","christopher short","short"]],["Larry Jackson",34,["jackson","larry jackson","lawrence jackson"]],["Woodie Fryman",32,["fryman","woodie fryman","woody fryman"]],["Rick Wise",30,["richard wise","rick wise","wise"]],["Jeff James",13,["james","jeff james"]]]],[1969,[["Grant Jackson",35,["grant jackson","jackson"]],["Woodie Fryman",35,["fryman","woodie fryman","woody fryman"]],["Rick Wise",31,["richard wise","rick wise","wise"]],["Jerry Johnson",21,["jerry johnson","johnson"]],["Bill Champion",20,["bill champion","champion"]]]],[1970,[["Rick Wise",34,["richard wise","rick wise","wise"]],["Chris Short",34,["chris short","christopher short","short"]],["Jim Bunning",33,["bunning","james bunning","jim bunning"]],["Grant Jackson",23,["grant jackson","jackson"]],["Woodie Fryman",20,["fryman","woodie fryman","woody fryman"]]]],[1971,[["Rick Wise",37,["richard wise","rick wise","wise"]],["Barry Lersch",30,["barry lersch","lersch"]],["Chris Short",26,["chris short","christopher short","short"]],["Ken Reynolds",25,["ken reynolds","reynolds"]],["Woodie Fryman",17,["fryman","woodie fryman","woody fryman"]]]],[1972,[["Steve Carlton",41,["carlton","lefty","lefty carlton","steve carlton"]],["Ken Reynolds",23,["ken reynolds","reynolds"]],["Bill Champion",22,["bill champion","champion"]],["Woodie Fryman",17,["fryman","woodie fryman","woody fryman"]],["Wayne Twitchell",15,["twitchell","wayne twitchell"]]]],[1973,[["Steve Carlton",40,["carlton","lefty","lefty carlton","steve carlton"]],["Jim Lonborg",30,["james lonborg","jim lonborg","lonborg"]],["Wayne Twitchell",28,["twitchell","wayne twitchell"]],["Ken Brett",25,["brett","ken brett"]],["Dick Ruthven",23,["dick ruthven","richard ruthven","ruthven"]]]],[1974,[["Steve Carlton",39,["carlton","lefty","lefty carlton","steve carlton"]],["Jim Lonborg",39,["james lonborg","jim lonborg","lonborg"]],["Dick Ruthven",35,["dick ruthven","richard ruthven","ruthven"]],["Ron Schueler",27,["ron schueler","schueler"]],["Wayne Twitchell",18,["twitchell","wayne twitchell"]]]],[1975,[["Steve Carlton",37,["carlton","lefty","lefty carlton","steve carlton"]],["Tom Underwood",35,["tom underwood","underwood"]],["Larry Christenson",26,["christenson","larry christenson"]],["Jim Lonborg",26,["james lonborg","jim lonborg","lonborg"]],["Wayne Twitchell",20,["twitchell","wayne twitchell"]]]],[1976,[["Steve Carlton",35,["carlton","lefty","lefty carlton","steve carlton"]],["Jim Kaat",35,["james kaat","jim kaat","kaat"]],["Jim Lonborg",32,["james lonborg","jim lonborg","lonborg"]],["Larry Christenson",29,["christenson","larry christenson"]],["Tom Underwood",25,["tom underwood","underwood"]]]],[1977,[["Steve Carlton",36,["carlton","lefty","lefty carlton","steve carlton"]],["Larry Christenson",34,["christenson","larry christenson"]],["Randy Lerch",28,["lerch","randy lerch"]],["Jim Kaat",27,["james kaat","jim kaat","kaat"]],["Jim Lonborg",25,["james lonborg","jim lonborg","lonborg"]]]],[1978,[["Steve Carlton",34,["carlton","lefty","lefty carlton","steve carlton"]],["Larry Christenson",33,["christenson","larry christenson"]],["Randy Lerch",28,["lerch","randy lerch"]],["Jim Kaat",24,["james kaat","jim kaat","kaat"]],["Jim Lonborg",22,["james lonborg","jim lonborg","lonborg"]]]],[1979,[["Steve Carlton",35,["carlton","lefty","lefty carlton","steve carlton"]],["Randy Lerch",35,["lerch","randy lerch"]],["Nino Espinosa",33,["espinosa","nino espinosa"]],["Dick Ruthven",20,["dick ruthven","richard ruthven","ruthven"]],["Larry Christenson",17,["christenson","larry christenson"]]]],[1980,[["Steve Carlton",38,["carlton","lefty","lefty carlton","steve carlton"]],["Dick Ruthven",33,["dick ruthven","richard ruthven","ruthven"]],["Bob Walk",27,["bob walk","robert walk","walk"]],["Randy Lerch",22,["lerch","randy lerch"]],["Larry Christenson",14,["christenson","larry christenson"]]]],[1981,[["Steve Carlton",24,["carlton","lefty","lefty carlton","steve carlton"]],["Dick Ruthven",22,["dick ruthven","richard ruthven","ruthven"]],["Larry Christenson",15,["christenson","larry christenson"]],["Nino Espinosa",14,["espinosa","nino espinosa"]],["Marty Bystrom",9,["bystrom","marty bystrom"]],["Mark Davis",9,["davis","mark davis"]]]],[1982,[["Steve Carlton",38,["carlton","lefty","lefty carlton","steve carlton"]],["Larry Christenson",33,["christenson","larry christenson"]],["Mike Krukow",33,["krukow","michael krukow","mike krukow"]],["Dick Ruthven",33,["dick ruthven","richard ruthven","ruthven"]],["Marty Bystrom",16,["bystrom","marty bystrom"]]]],[1983,[["Steve Carlton",37,["carlton","lefty","lefty carlton","steve carlton"]],["John Denny",36,["denny","john denny"]],["Charles Hudson",26,["charles hudson","charlie hudson","hudson"]],["Marty Bystrom",23,["bystrom","marty bystrom"]],["Kevin Gross",17,["gross","kevin gross"]]]],[1984,[["Jerry Koosman",34,["jerry koosman","koosman"]],["Steve Carlton",33,["carlton","lefty","lefty carlton","steve carlton"]],["Charles Hudson",30,["charles hudson","charlie hudson","hudson"]],["John Denny",22,["denny","john denny"]],["Shane Rawley",18,["rawley","shane rawley"]]]],[1985,[["John Denny",33,["denny","john denny"]],["Kevin Gross",31,["gross","kevin gross"]],["Shane Rawley",31,["rawley","shane rawley"]],["Charles Hudson",26,["charles hudson","charlie hudson","hudson"]],["Jerry Koosman",18,["jerry koosman","koosman"]]]],[1986,[["Kevin Gross",36,["gross","kevin gross"]],["Shane Rawley",23,["rawley","shane rawley"]],["Charles Hudson",23,["charles hudson","charlie hudson","hudson"]],["Bruce Ruffin",21,["bruce ruffin","ruffin"]],["Steve Carlton",16,["carlton","lefty","lefty carlton","steve carlton"]],["Mike Maddux",16,["maddux","mike maddux"]]]],[1987,[["Shane Rawley",36,["rawley","shane rawley"]],["Don Carman",35,["carman","don carman"]],["Bruce Ruffin",35,["bruce ruffin","ruffin"]],["Kevin Gross",33,["gross","kevin gross"]],["Mike Jackson",7,["jackson","mike jackson"]]]],[1988,[["Kevin Gross",33,["gross","kevin gross"]],["Don Carman",32,["carman","don carman"]],["Shane Rawley",32,["rawley","shane rawley"]],["David Palmer",22,["david palmer","palmer"]],["Bruce Ruffin",15,["bruce ruffin","ruffin"]]]],[1989,[["Ken Howell",32,["howell","ken howell"]],["Bruce Ruffin",23,["bruce ruffin","ruffin"]],["Don Carman",20,["carman","don carman"]],["Terry Mulholland",17,["mulholland","terry mulholland"]],["Dennis Cook",16,["cook","dennis cook","denny cook"]],["Larry McWilliams",16,["larry mcwilliams","mcwilliams"]]]],[1990,[["Pat Combs",31,["combs","pat combs"]],["Terry Mulholland",26,["mulholland","terry mulholland"]],["Bruce Ruffin",25,["bruce ruffin","ruffin"]],["José de Jesús",22,["de jesus","jesus","jose de jesus"]],["Ken Howell",18,["howell","ken howell"]]]],[1991,[["Terry Mulholland",34,["mulholland","terry mulholland"]],["José de Jesús",29,["de jesus","jesus","jose de jesus"]],["Tommy Greene",27,["greene","tom greene","tommy greene"]],["Danny Cox",17,["cox","danny cox"]],["Bruce Ruffin",15,["bruce ruffin","ruffin"]]]],[1992,[["Terry Mulholland",32,["mulholland","terry mulholland"]],["Curt Schilling",26,["curt schilling","schilling"]],["Kyle Abbott",19,["abbott","kyle abbott"]],["Ben Rivera",14,["ben rivera","rivera"]],["Tommy Greene",12,["greene","tom greene","tommy greene"]]]],[1993,[["Curt Schilling",34,["curt schilling","schilling"]],["Danny Jackson",32,["daniel jackson","danny jackson","jackson"]],["Tommy Greene",30,["greene","tom greene","tommy greene"]],["Terry Mulholland",28,["mulholland","terry mulholland"]],["Ben Rivera",28,["ben rivera","rivera"]]]],[1994,[["Danny Jackson",25,["daniel jackson","danny jackson","jackson"]],["Bobby Muñoz",14,["bob munoz","bobby munoz","munoz","robert munoz"]],["Shawn Boskie",14,["boskie","shawn boskie"]],["David West",14,["david west","west"]],["Curt Schilling",13,["curt schilling","schilling"]]]],[1995,[["Paul Quantrill",29,["paul quantrill","quantrill"]],["Tyler Green",25,["green","tyler green"]],["Michael Mimbs",19,["michael mimbs","mike mimbs","mimbs"]],["Curt Schilling",17,["curt schilling","schilling"]],["Sid Fernandez",11,["fernandez","sid fernandez"]]]],[1996,[["Mike Williams",29,["michael williams","mike williams","williams"]],["Curt Schilling",26,["curt schilling","schilling"]],["Terry Mulholland",21,["mulholland","terry mulholland"]],["Michael Mimbs",17,["michael mimbs","mike mimbs","mimbs"]],["Rich Hunter",14,["hunter","rich hunter"]]]],[1997,[["Curt Schilling",35,["curt schilling","schilling"]],["Mark Leiter",31,["leiter","mark leiter"]],["Matt Beech",24,["beech","matt beech"]],["Garrett Stephenson",18,["garrett stephenson","stephenson"]],["Tyler Green",14,["green","tyler green"]]]],[1998,[["Curt Schilling",35,["curt schilling","schilling"]],["Tyler Green",27,["green","tyler green"]],["Mark Portugal",26,["mark portugal","portugal"]],["Carlton Loewer",21,["carlton loewer","loewer"]],["Matt Beech",21,["beech","matt beech"]]]],[1999,[["Paul Byrd",32,["byrd","paul byrd"]],["Chad Ogea",28,["chad ogea","ogea"]],["Curt Schilling",24,["curt schilling","schilling"]],["Robert Person",22,["person","robert person"]],["Randy Wolf",21,["randy wolf","wolf"]]]],[2000,[["Randy Wolf",32,["randy wolf","wolf"]],["Robert Person",28,["person","robert person"]],["Curt Schilling",16,["curt schilling","schilling"]],["Andy Ashby",16,["andy ashby","ashby"]],["Bruce Chen",15,["bruce chen","chen"]],["Paul Byrd",15,["byrd","paul byrd"]]]],[2001,[["Robert Person",33,["person","robert person"]],["Omar Daal",32,["daal","omar daal"]],["Randy Wolf",25,["randy wolf","wolf"]],["Dave Coggin",17,["coggin","dave coggin","david coggin"]],["Bruce Chen",16,["bruce chen","chen"]]]],[2002,[["Vicente Padilla",32,["padilla","vicente padilla"]],["Randy Wolf",31,["randy wolf","wolf"]],["Brandon Duckworth",29,["brandon duckworth","duckworth"]],["Terry Adams",19,["adams","terry adams"]],["Robert Person",16,["person","robert person"]]]],[2003,[["Kevin Millwood",35,["kevin millwood","millwood"]],["Randy Wolf",33,["randy wolf","wolf"]],["Vicente Padilla",32,["padilla","vicente padilla"]],["Brett Myers",32,["brett myers","myers"]],["Brandon Duckworth",18,["brandon duckworth","duckworth"]]]],[2004,[["Eric Milton",34,["eric milton","milton"]],["Brett Myers",31,["brett myers","myers"]],["Kevin Millwood",25,["kevin millwood","millwood"]],["Randy Wolf",23,["randy wolf","wolf"]],["Vicente Padilla",20,["padilla","vicente padilla"]]]],[2005,[["Jon Lieber",35,["jon lieber","jonathan lieber","lieber"]],["Brett Myers",34,["brett myers","myers"]],["Cory Lidle",31,["cory lidle","lidle"]],["Vicente Padilla",27,["padilla","vicente padilla"]],["Randy Wolf",13,["randy wolf","wolf"]],["Rob Tejeda",13,["rob tejeda","tejeda"]]]],[2006,[["Brett Myers",31,["brett myers","myers"]],["Jon Lieber",27,["jon lieber","jonathan lieber","lieber"]],["Cole Hamels",23,["cole hamels","hamels"]],["Cory Lidle",21,["cory lidle","lidle"]],["Ryan Madson",17,["madson","ryan madson"]]]],[2007,[["Jamie Moyer",33,["james moyer","jamie moyer","moyer"]],["Adam Eaton",30,["adam eaton","eaton"]],["Cole Hamels",28,["cole hamels","hamels"]],["Kyle Kendrick",20,["kendrick","kyle kendrick"]],["Jon Lieber",12,["jon lieber","jonathan lieber","lieber"]]]],[2008,[["Cole Hamels",33,["cole hamels","hamels"]],["Jamie Moyer",33,["james moyer","jamie moyer","moyer"]],["Brett Myers",30,["brett myers","myers"]],["Kyle Kendrick",30,["kendrick","kyle kendrick"]],["Adam Eaton",19,["adam eaton","eaton"]]]],[2009,[["Cole Hamels",32,["cole hamels","hamels"]],["Joe Blanton",31,["blanton","joe blanton"]],["Jamie Moyer",25,["james moyer","jamie moyer","moyer"]],["J.A. Happ",23,["happ","j a happ","ja happ"]],["Cliff Lee",12,["cliff lee","clifton lee","lee"]]]],[2010,[["Roy Halladay",33,["doc","doc halladay","halladay","roy halladay"]],["Cole Hamels",33,["cole hamels","hamels"]],["Kyle Kendrick",33,["kendrick","kyle kendrick"]],["Joe Blanton",29,["blanton","joe blanton"]],["Jamie Moyer",19,["james moyer","jamie moyer","moyer"]]]],[2011,[["Roy Halladay",32,["doc","doc halladay","halladay","roy halladay"]],["Cliff Lee",32,["cliff lee","clifton lee","lee"]],["Cole Hamels",31,["cole hamels","hamels"]],["Roy Oswalt",23,["oswalt","roy oswalt"]],["Vance Worley",21,["vance worley","worley"]]]],[2012,[["Cole Hamels",31,["cole hamels","hamels"]],["Cliff Lee",30,["cliff lee","clifton lee","lee"]],["Kyle Kendrick",25,["kendrick","kyle kendrick"]],["Roy Halladay",25,["doc","doc halladay","halladay","roy halladay"]],["Vance Worley",23,["vance worley","worley"]]]],[2013,[["Cole Hamels",33,["cole hamels","hamels"]],["Cliff Lee",31,["cliff lee","clifton lee","lee"]],["Kyle Kendrick",30,["kendrick","kyle kendrick"]],["Jonathan Pettibone",18,["jonathan pettibone","pettibone"]],["John Lannan",14,["john lannan","lannan"]]]],[2014,[["A.J. Burnett",34,["a j burnett","aj burnett","burnett"]],["Kyle Kendrick",32,["kendrick","kyle kendrick"]],["Cole Hamels",30,["cole hamels","hamels"]],["Roberto Hernández",20,["hernandez","roberto hernandez"]],["David Buchanan",20,["buchanan","david buchanan"]]]],[2015,[["Aaron Harang",29,["aaron harang","harang"]],["Jerome Williams",21,["jerome williams","williams"]],["Cole Hamels",20,["cole hamels","hamels"]],["Adam Morgan",15,["adam morgan","morgan"]],["David Buchanan",15,["buchanan","david buchanan"]]]],[2016,[["Jerad Eickhoff",33,["eickhoff","jared eickhoff","jerad eickhoff"]],["Jeremy Hellickson",32,["hellickson","jeremy hellickson"]],["Vince Velasquez",24,["velasquez","vince velasquez","vincent velasquez"]],["Adam Morgan",21,["adam morgan","morgan"]],["Aaron Nola",20,["aaron nola","nola"]]]],[2017,[["Aaron Nola",27,["aaron nola","nola"]],["Nick Pivetta",26,["nicholas pivetta","nick pivetta","pivetta"]],["Jerad Eickhoff",24,["eickhoff","jared eickhoff","jerad eickhoff"]],["Jeremy Hellickson",20,["hellickson","jeremy hellickson"]],["Ben Lively",15,["ben lively","lively"]],["Vince Velasquez",15,["velasquez","vince velasquez","vincent velasquez"]]]],[2018,[["Aaron Nola",33,["aaron nola","nola"]],["Nick Pivetta",32,["nicholas pivetta","nick pivetta","pivetta"]],["Jake Arrieta",31,["arrieta","jake arrieta"]],["Vince Velasquez",30,["velasquez","vince velasquez","vincent velasquez"]],["Zach Eflin",24,["eflin","zach eflin","zachary eflin"]]]],[2019,[["Aaron Nola",34,["aaron nola","nola"]],["Zach Eflin",28,["eflin","zach eflin","zachary eflin"]],["Jake Arrieta",24,["arrieta","jake arrieta"]],["Vince Velasquez",23,["velasquez","vince velasquez","vincent velasquez"]],["Nick Pivetta",13,["nicholas pivetta","nick pivetta","pivetta"]]]],[2020,[["Aaron Nola",12,["aaron nola","nola"]],["Zack Wheeler",11,["wheeler","zachary wheeler","zack wheeler"]],["Zach Eflin",10,["eflin","zach eflin","zachary eflin"]],["Jake Arrieta",9,["arrieta","jake arrieta"]],["Vince Velasquez",7,["velasquez","vince velasquez","vincent velasquez"]]]],[2021,[["Zack Wheeler",32,["wheeler","zachary wheeler","zack wheeler"]],["Aaron Nola",32,["aaron nola","nola"]],["Zach Eflin",18,["eflin","zach eflin","zachary eflin"]],["Vince Velasquez",17,["velasquez","vince velasquez","vincent velasquez"]],["Matt Moore",13,["matt moore","moore"]]]],[2022,[["Aaron Nola",32,["aaron nola","nola"]],["Kyle Gibson",31,["gibson","kyle gibson"]],["Ranger Suárez",29,["ranger suarez","suarez"]],["Zack Wheeler",26,["wheeler","zachary wheeler","zack wheeler"]],["Bailey Falter",16,["bailey falter","falter"]]]],[2023,[["Aaron Nola",32,["aaron nola","nola"]],["Zack Wheeler",32,["wheeler","zachary wheeler","zack wheeler"]],["Taijuan Walker",31,["taijuan walker","walker"]],["Ranger Suárez",22,["ranger suarez","suarez"]],["Cristopher Sánchez",18,["cristopher sanchez","sanchez"]]]],[2024,[["Aaron Nola",33,["aaron nola","nola"]],["Zack Wheeler",32,["wheeler","zachary wheeler","zack wheeler"]],["Cristopher Sánchez",31,["cristopher sanchez","sanchez"]],["Ranger Suárez",27,["ranger suarez","suarez"]],["Taijuan Walker",15,["taijuan walker","walker"]]]],[2025,[["Cristopher Sánchez",32,["cristopher sanchez","sanchez"]],["Jesús Luzardo",32,["jesus luzardo","luzardo"]],["Ranger Suárez",26,["ranger suarez","suarez"]],["Zack Wheeler",24,["wheeler","zachary wheeler","zack wheeler"]],["Taijuan Walker",21,["taijuan walker","walker"]]]],[2026,[["Cristopher Sánchez",33,["cristopher sanchez","sanchez"]],["Aaron Nola",33,["aaron nola","nola"]],["Jesús Luzardo",29,["jesus luzardo","luzardo"]],["Zack Wheeler",28,["wheeler","zachary wheeler","zack wheeler"]],["Andrew Painter",23,["andrew painter","painter"]]]]];
-const BY = {}; DATA.forEach(d => BY[d[0]] = d[1]);
-const YEARS = DATA.map(d => d[0]);
 const $ = id => document.getElementById(id);
-const LIMIT = 90;
-let year=null, rows=[], found=[], left=LIMIT, timer=null, running=false;
-let sessFound=0, sessTotal=0;
-
+const LIMIT = 1800;
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.\-']/g," ").replace(/\s+/g," ").trim();
-const store = {
-  get(){ try{return JSON.parse(localStorage.getItem("phi_starters_best")||"{}")}catch(e){return {}} },
-  set(o){ try{localStorage.setItem("phi_starters_best",JSON.stringify(o))}catch(e){} }
-};
-function buildSelect(){
-  const b=store.get(), sel=$("yearsel"), cur=sel.value;
-  sel.innerHTML="";
-  YEARS.slice().reverse().forEach(y=>{
-    const o=document.createElement("option"); o.value=y;
-    const n=BY[y].length; o.textContent = y + (b[y]===n ? "  ✓" : "");
-    sel.appendChild(o);
-  });
-  if(cur) sel.value=cur;
-}
+
+// flatten into slots, newest season first
+const SLOTS = []; // {year, rank, name, gs, tied}
+DATA.slice().reverse().forEach(([yr,rows])=>{
+  rows.forEach((r,i)=>SLOTS.push({year:yr,rank:i+1,name:r[0],gs:r[1],tied:i>=5}));
+});
+// alias -> set of pitcher names
+const ALIAS = {};
+DATA.forEach(([yr,rows])=>rows.forEach(r=>r[2].forEach(a=>{ (ALIAS[a]=ALIAS[a]||new Set()).add(r[0]); })));
+
+const found = new Array(SLOTS.length).fill(false);
+const elOf = [];
+let timer=null, left=LIMIT, running=false;
+
 function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function hideGs(){ return $("hard").checked || !$("showgs").checked; }
+function bestGet(){ try{return +localStorage.getItem("phi_starters_all_best")||0}catch(e){return 0} }
+function bestSet(n){ try{ if(n>bestGet()) localStorage.setItem("phi_starters_all_best",n) }catch(e){} }
 
-function setYear(y){
-  year=+y; rows=BY[year]; found=new Array(rows.length).fill(false);
-  $("yearsel").value=year;
-  $("yeardisp").innerHTML = year + "<small>Top starters by games started</small>";
-  $("score").textContent="0 / "+rows.length;
-  render();
-}
-function render(){
-  const s=$("slots"); s.innerHTML="";
-  rows.forEach((r,i)=>{
-    const d=document.createElement("div");
-    d.className="row"+(found[i]?" got":""); d.id="r"+i;
-    const tied = i>=5;
-    d.innerHTML=`<span class="rk">${tied?"T5":i+1}</span><span class="nm">${found[i]?r[0]:""}</span><span class="gs">${(found[i]||!hideGs())?r[1]+" GS":""}</span>`;
-    s.appendChild(d);
+function build(){
+  const g=$("grid"); g.innerHTML="";
+  let i=0;
+  DATA.slice().reverse().forEach(([yr,rows])=>{
+    const c=document.createElement("div"); c.className="card"; c.id="y"+yr;
+    c.innerHTML=`<h3>${yr}<small id="ys${yr}">0 / ${rows.length}</small></h3>`;
+    rows.forEach((r,k)=>{
+      const d=document.createElement("div"); d.className="row";
+      d.innerHTML=`<span class="rk">${k>=5?"T5":k+1}</span><span class="nm"></span><span class="gs"></span>`;
+      c.appendChild(d); elOf[i]=d; i++;
+    });
+    g.appendChild(c);
   });
-  $("score").textContent=found.filter(Boolean).length+" / "+rows.length;
+  refreshAll();
 }
+function paint(i,flash){
+  const d=elOf[i], s=SLOTS[i];
+  d.classList.toggle("got",found[i]);
+  d.querySelector(".nm").textContent = found[i]||d.classList.contains("missed") ? s.name : "";
+  d.querySelector(".gs").textContent = (found[i]||d.classList.contains("missed")||!hideGs()) ? s.gs+" GS" : "";
+  if(flash){ d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); }
+}
+function refreshAll(){
+  SLOTS.forEach((s,i)=>paint(i,false));
+  tally();
+}
+function tally(){
+  const n=found.filter(Boolean).length;
+  $("score").textContent=n+" / "+SLOTS.length;
+  $("bar").style.width=(n/SLOTS.length*100)+"%";
+  DATA.forEach(([yr,rows])=>{
+    const idx=SLOTS.map((s,i)=>s.year===yr?i:-1).filter(i=>i>=0);
+    const k=idx.filter(i=>found[i]).length;
+    $("ys"+yr).textContent=k+" / "+rows.length;
+    $("y"+yr).classList.toggle("done",k===rows.length);
+  });
+}
+function showBest(){ const b=bestGet(); $("best").textContent=b?"Best: "+b+" / "+SLOTS.length:""; }
+
 function start(){
-  if(!year) setYear($("yearsel").value);
   found.fill(false); left=LIMIT; running=true;
+  elOf.forEach(d=>d.classList.remove("missed","flash"));
   $("result").classList.remove("show");
   $("guess").disabled=false; $("guess").value=""; $("guess").focus();
-  $("start").disabled=true; $("giveup").disabled=false; $("yearsel").disabled=true; $("random").disabled=true;
+  $("start").disabled=true; $("giveup").disabled=false;
   $("msg").textContent=""; $("msg").className="msg";
   $("clock").textContent=fmt(left);
-  render();
+  refreshAll();
   clearInterval(timer);
   timer=setInterval(()=>{ left--; $("clock").textContent=fmt(left); if(left<=0) end(); },1000);
 }
 function end(){
   if(!running) return; running=false; clearInterval(timer);
-  $("guess").disabled=true; $("start").disabled=false; $("giveup").disabled=true; $("yearsel").disabled=false; $("random").disabled=false;
+  $("guess").disabled=true; $("start").disabled=false; $("giveup").disabled=true;
   const n=found.filter(Boolean).length;
-  sessFound+=n; sessTotal+=rows.length;
-  const b=store.get(); if((b[year]||0)<n){ b[year]=n; store.set(b); } buildSelect();
-  rows.forEach((r,i)=>{ if(!found[i]){ const e=$("r"+i); e.classList.add("missed"); e.querySelector(".nm").textContent=r[0]; e.querySelector(".gs").textContent=r[1]+" GS"; }});
-  $("rtitle").textContent = n===rows.length ? "Perfect." : n+" of "+rows.length;
-  $("rbody").textContent = "Season "+year+" with "+fmt(left)+" left. Missed names are in red.";
+  bestSet(n); showBest();
+  SLOTS.forEach((s,i)=>{ if(!found[i]){ elOf[i].classList.add("missed"); paint(i,false); } });
+  $("rtitle").textContent = n===SLOTS.length ? "Perfect. Every season." : n+" of "+SLOTS.length+" ("+Math.round(n/SLOTS.length*100)+"%)";
+  $("rbody").textContent = "Missed names are in red. Time left: "+fmt(left)+".";
   $("result").classList.add("show");
-  $("tally").textContent="This session: "+sessFound+" of "+sessTotal+" across "+Math.round(sessTotal/5)+" season"+(sessTotal>5?"s":"");
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-function guess(v){
+function guess(v, auto){
   const q=norm(v); if(!q) return;
   const inp=$("guess"), msg=$("msg");
-  const idx=[]; rows.forEach((r,i)=>{ if(r[2].includes(q)) idx.push(i); });
-  if(!idx.length){ msg.textContent="Not in the top five for "+year+": "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
-  const fresh=idx.filter(i=>!found[i]);
-  if(!fresh.length){ msg.textContent="Already got "+rows[idx[0]][0]; msg.className="msg"; inp.value=""; return; }
-  fresh.forEach(i=>found[i]=true);
+  const names=ALIAS[q];
+  if(!names){ if(auto) return; msg.textContent="Not on the board: "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
+  if(names.size>1){ if(auto) return; msg.textContent="More than one "+v+": "+[...names].join(", ")+". Add a first name."; msg.className="msg bad"; return; }
+  const name=[...names][0];
+  const all=SLOTS.map((s,i)=>s.name===name?i:-1).filter(i=>i>=0);
+  const fresh=all.filter(i=>!found[i]);
+  if(!fresh.length){ if(auto) return; msg.textContent="Already got every "+name; msg.className="msg"; inp.value=""; return; }
+  fresh.forEach(i=>{ found[i]=true; paint(i,true); });
   inp.value="";
-  msg.textContent="✓ "+fresh.map(i=>rows[i][0]+" ("+rows[i][1]+" GS)").join(", "); msg.className="msg good";
-  render(); fresh.forEach(i=>$("r"+i).classList.add("flash"));
+  const yrs=fresh.map(i=>SLOTS[i].year).sort((a,b)=>a-b);
+  msg.textContent="✓ "+name+" — "+fresh.length+" season"+(fresh.length>1?"s":"")+" ("+(yrs.length>6?yrs.slice(0,6).join(", ")+"…":yrs.join(", "))+")";
+  msg.className="msg good";
+  tally();
   if(found.every(Boolean)) end();
 }
-function randomYear(){
-  let y; do{ y=YEARS[Math.floor(Math.random()*YEARS.length)]; } while(y===year && YEARS.length>1);
-  setYear(y);
-}
-$("guess").addEventListener("keydown",e=>{ if(e.key==="Enter") guess(e.target.value); });
+$("guess").addEventListener("keydown",e=>{ if(e.key==="Enter") guess(e.target.value,false); });
 $("guess").addEventListener("input",e=>{
   const q=norm(e.target.value); if(!q||!running||q.length<3) return;
-  const hit=rows.some((r,i)=>!found[i]&&r[2].includes(q));
-  if(hit){
-    const longer=rows.some(r=>r[2].some(a=>a!==q && a.startsWith(q+" ")));
-    if(!longer) guess(e.target.value);
+  if(ALIAS[q]){
+    const longer=Object.keys(ALIAS).some(a=>a!==q && a.startsWith(q+" "));
+    if(!longer) guess(e.target.value,true);
   }
 });
-$("start").onclick=start;
-$("giveup").onclick=end;
-$("random").onclick=()=>{ randomYear(); };
-$("next").onclick=()=>{ randomYear(); start(); };
-$("yearsel").onchange=e=>setYear(e.target.value);
-$("showgs").onchange=render;
-$("hard").onchange=()=>{ $("showgs").checked=!$("hard").checked; render(); };
-buildSelect();
+$("start").onclick=start; $("again").onclick=start; $("giveup").onclick=end;
+$("showgs").onchange=refreshAll;
+$("hard").onchange=()=>{ $("showgs").checked=!$("hard").checked; refreshAll(); };
+build(); showBest();
 </script>
 </body>
 </html>
