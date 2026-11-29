@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>76ers Yearly Leaders, 1977-78 to 2025-26 – Name Them All</title>
+<style>
+  :root{--bg:#0b1a33;--panel:#12264a;--line:#244472;--ink:#eaf1ff;--mute:#8fa6cc;--gold:#5aa7e6;--ok:#2ecc71;--miss:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1500px;margin:0 auto;padding:16px 16px 48px}
+  a.back{color:var(--mute);font-size:13px;text-decoration:none}
+  h1{margin:8px 0 2px;font-size:26px}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+  .sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat{min-width:90px}
+  .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .stat small{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+  #guess{flex:1;min-width:200px;font-size:18px;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:#0b1a33;color:var(--ink);outline:none;font-family:inherit}
+  #guess:focus{border-color:var(--gold)}
+  #guess.shake{animation:shake .25s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  button{font:inherit;color:var(--ink);padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b3763;cursor:pointer}
+  button:hover:not(:disabled){background:#244472}
+  button:disabled{opacity:.5;cursor:default}
+  button.primary{background:var(--gold);border-color:var(--gold);color:#031b2e;font-weight:700}
+  button.primary:hover:not(:disabled){background:#1d6fb5}
+  .opts{display:flex;gap:16px;align-items:center;margin:8px 2px 0;color:var(--mute);font-size:14px;flex-wrap:wrap}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .msg{min-height:22px;margin:6px 2px 0;font-size:14px;color:var(--mute)}
+  .msg.good{color:var(--ok)} .msg.bad{color:var(--miss)}
+  .progress{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;align-items:start}
+  @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .card h3{margin:0;padding:8px 8px;font-size:16px;background:#1b3763;display:flex;justify-content:space-between;align-items:center}
+  .card h3 small{color:var(--mute);font-weight:500;font-size:12px}
+  .card.done h3 small{color:var(--ok)}
+  .sec{padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);background:#0f2140;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:1px solid var(--line);min-height:32px;font-size:14px}
+  .rk{width:56px;color:var(--gold);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+  .nm{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gs{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px}
+  .row.got .nm{color:var(--ok)} .row.got .gs{color:var(--ink)}
+  .row.missed .nm{color:var(--miss)}
+  .row.flash{animation:flash .9s}
+  @keyframes flash{from{background:#2ecc7155}to{background:transparent}}
+  .result{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .result.show{display:block}
+  .result h2{margin:0 0 4px}
+  .foot{margin-top:22px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/trivia">&larr; Back to trivia</a>
+  <h1><span>76ers</span> Yearly Leaders, 1977&ndash;2026</h1>
+  <p class="sub">For every season from 1977-78 through 2025-26, name the 76ers&rsquo; leader in total points, rebounds, assists, three-pointers made (from 1979-80) and blocks. Type a name once and it fills every slot he holds. Last name is enough; where two players share one (Green, Williams) add a first name.</p>
+
+  <div class="sticky">
+    <div class="bar">
+      <div class="stat"><b id="score">0 / 0</b><small>Found</small></div>
+      <div class="stat"><b id="clock">25:00</b><small>Time left</small></div>
+      <input id="guess" type="text" placeholder="Press Start, then type a player" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+      <button id="start" class="primary">Start</button>
+      <button id="giveup" disabled>Give up</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="opts">
+      <label><input type="checkbox" id="showgs" checked> Show stat totals as hints</label>
+      <label><input type="checkbox" id="hard"> Hard mode (no stat hints)</label>
+      <span id="best"></span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="result" id="result">
+    <h2 id="rtitle"></h2>
+    <div id="rbody" class="sub"></div>
+    <button class="primary" id="again">Play again</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">Source: Basketball-Reference.com, 76ers team season pages (regular-season totals for players while with Philadelphia), 1977-78 through 2025-26. Leaders are by season total, not per-game average. Three-pointers were introduced in 1979-80, so that board starts there. The 2026-27 season is still in progress and is not included. Ties get one slot per player.</p>
+</div>
+
+<script>
+const DB = {"seasons":[[1,[["George McGinnis","1,587 pts","1977-78",""],["Julius Erving","1,803 pts","1978-79",""],["Julius Erving","2,100 pts","1979-80",""],["Julius Erving","2,014 pts","1980-81",""],["Julius Erving","1,974 pts","1981-82",""],["Moses Malone","1,908 pts","1982-83",""],["Julius Erving","1,727 pts","1983-84",""],["Moses Malone","1,941 pts","1984-85",""],["Moses Malone","1,759 pts","1985-86",""],["Charles Barkley","1,564 pts","1986-87",""],["Charles Barkley","2,264 pts","1987-88",""],["Charles Barkley","2,037 pts","1988-89",""],["Charles Barkley","1,989 pts","1989-90",""],["Charles Barkley","1,849 pts","1990-91",""],["Charles Barkley","1,730 pts","1991-92",""],["Hersey Hawkins","1,643 pts","1992-93",""],["Clarence Weatherspoon","1,506 pts","1993-94",""],["Dana Barros","1,686 pts","1994-95",""],["Jerry Stackhouse","1,384 pts","1995-96",""],["Allen Iverson","1,787 pts","1996-97",""],["Allen Iverson","1,758 pts","1997-98",""],["Allen Iverson","1,284 pts","1998-99",""],["Allen Iverson","1,989 pts","1999-00",""],["Allen Iverson","2,207 pts","2000-01",""],["Allen Iverson","1,883 pts","2001-02",""],["Allen Iverson","2,262 pts","2002-03",""],["Allen Iverson","1,266 pts","2003-04",""],["Allen Iverson","2,302 pts","2004-05",""],["Allen Iverson","2,377 pts","2005-06",""],["Andre Iguodala","1,386 pts","2006-07",""],["Andre Iguodala","1,630 pts","2007-08",""],["Andre Iguodala","1,541 pts","2008-09",""],["Andre Iguodala","1,401 pts","2009-10",""],["Elton Brand","1,217 pts","2010-11",""],["Lou Williams","956 pts","2011-12",""],["Jrue Holiday","1,383 pts","2012-13",""],["Thaddeus Young","1,417 pts","2013-14",""],["Robert Covington","943 pts","2014-15",""],["Jahlil Okafor","928 pts","2015-16",""],["Dario Šarić","1,040 pts","2016-17",""],["Joel Embiid","1,445 pts","2017-18",""],["Joel Embiid","1,761 pts","2018-19",""],["Tobias Harris","1,411 pts","2019-20",""],["Joel Embiid","1,451 pts","2020-21",""],["Joel Embiid","2,079 pts","2021-22",""],["Joel Embiid","2,183 pts","2022-23",""],["Tyrese Maxey","1,816 pts","2023-24",""],["Tyrese Maxey","1,369 pts","2024-25",""],["Tyrese Maxey","1,980 pts","2025-26",""]]],[2,[["George McGinnis","810 reb","1977-78",""],["Caldwell Jones","747 reb","1978-79",""],["Caldwell Jones","950 reb","1979-80",""],["Caldwell Jones","813 reb","1980-81",""],["Caldwell Jones","708 reb","1981-82",""],["Moses Malone","1,194 reb","1982-83",""],["Moses Malone","950 reb","1983-84",""],["Moses Malone","1,031 reb","1984-85",""],["Charles Barkley","1,026 reb","1985-86",""],["Charles Barkley","994 reb","1986-87",""],["Charles Barkley","951 reb","1987-88",""],["Charles Barkley","986 reb","1988-89",""],["Charles Barkley","909 reb","1989-90",""],["Charles Barkley","680 reb","1990-91",""],["Charles Barkley","830 reb","1991-92",""],["Clarence Weatherspoon","589 reb","1992-93",""],["Clarence Weatherspoon","832 reb","1993-94",""],["Shawn Bradley","659 reb","1994-95",""],["Clarence Weatherspoon","753 reb","1995-96",""],["Clarence Weatherspoon","679 reb","1996-97",""],["Derrick Coleman","587 reb","1997-98",""],["Theo Ratliff","407 reb","1998-99",""],["Tyrone Hill","625 reb","1999-00",""],["Tyrone Hill","687 reb","2000-01",""],["Dikembe Mutombo","863 reb","2001-02",""],["Keith Van Horn","524 reb","2002-03",""],["Kenny Thomas","750 reb","2003-04",""],["Samuel Dalembert","542 reb","2004-05",""],["Chris Webber","741 reb","2005-06",""],["Samuel Dalembert","733 reb","2006-07",""],["Samuel Dalembert","849 reb","2007-08",""],["Samuel Dalembert","701 reb","2008-09",""],["Samuel Dalembert","784 reb","2009-10",""],["Elton Brand","676 reb","2010-11",""],["Elton Brand","429 reb","2011-12",""],["Spencer Hawes","590 reb","2012-13",""],["Thaddeus Young","476 reb","2013-14",""],["Nerlens Noel","611 reb","2014-15",""],["Nerlens Noel","542 reb","2015-16",""],["Dario Šarić","513 reb","2016-17",""],["Joel Embiid","690 reb","2017-18",""],["Joel Embiid","871 reb","2018-19",""],["Joel Embiid","593 reb","2019-20",""],["Dwight Howard","580 reb","2020-21",""],["Joel Embiid","796 reb","2021-22",""],["Joel Embiid","670 reb","2022-23",""],["Paul Reed","488 reb","2023-24",""],["Guerschon Yabusele","395 reb","2024-25",""],["Andre Drummond","532 reb","2025-26",""]]],[3,[["Henry Bibby","464 ast","1977-78",""],["Maurice Cheeks","431 ast","1978-79",""],["Maurice Cheeks","556 ast","1979-80",""],["Maurice Cheeks","560 ast","1980-81",""],["Maurice Cheeks","667 ast","1981-82",""],["Maurice Cheeks","543 ast","1982-83",""],["Maurice Cheeks","478 ast","1983-84",""],["Maurice Cheeks","497 ast","1984-85",""],["Maurice Cheeks","753 ast","1985-86",""],["Maurice Cheeks","538 ast","1986-87",""],["Maurice Cheeks","635 ast","1987-88",""],["Maurice Cheeks","554 ast","1988-89",""],["Johnny Dawkins","601 ast","1989-90",""],["Rickey Green","413 ast","1990-91",""],["Johnny Dawkins","567 ast","1991-92",""],["Jeff Hornacek","548 ast","1992-93",""],["Dana Barros","424 ast","1993-94",""],["Dana Barros","619 ast","1994-95",""],["Vernon Maxwell","330 ast","1995-96",""],["Allen Iverson","567 ast","1996-97",""],["Allen Iverson","494 ast","1997-98",""],["Eric Snow","301 ast","1998-99",""],["Eric Snow","624 ast","1999-00",""],["Aaron McKie","377 ast","2000-01",""],["Eric Snow","400 ast","2001-02",""],["Eric Snow","544 ast","2002-03",""],["Eric Snow","563 ast","2003-04",""],["Allen Iverson","596 ast","2004-05",""],["Allen Iverson","532 ast","2005-06",""],["Andre Iguodala","432 ast","2006-07",""],["Andre Miller","565 ast","2007-08",""],["Andre Miller","534 ast","2008-09",""],["Andre Iguodala","472 ast","2009-10",""],["Jrue Holiday","531 ast","2010-11",""],["Andre Iguodala","339 ast","2011-12",""],["Jrue Holiday","625 ast","2012-13",""],["Michael Carter-Williams","441 ast","2013-14",""],["Michael Carter-Williams","302 ast","2014-15",""],["T.J. McConnell","367 ast","2015-16",""],["T.J. McConnell","534 ast","2016-17",""],["Ben Simmons","661 ast","2017-18",""],["Ben Simmons","610 ast","2018-19",""],["Ben Simmons","455 ast","2019-20",""],["Ben Simmons","401 ast","2020-21",""],["Tyrese Maxey","321 ast","2021-22",""],["James Harden","618 ast","2022-23",""],["Tyrese Maxey","433 ast","2023-24",""],["Tyrese Maxey","317 ast","2024-25",""],["Tyrese Maxey","461 ast","2025-26",""]]],[4,[["Henry Bibby","11 3PM","1979-80",""],["Andrew Toney","9 3PM","1980-81",""],["Andrew Toney","25 3PM","1981-82",""],["Andrew Toney","22 3PM","1982-83",""],["Andrew Toney","12 3PM","1983-84",""],["Andrew Toney","39 3PM","1984-85",""],["Charles Barkley","17 3PM","1985-86",""],["Andrew Toney","22 3PM","1986-87",""],["Gerald Henderson","67 3PM","1987-88",""],["Hersey Hawkins","71 3PM","1988-89",""],["Hersey Hawkins","84 3PM","1989-90",""],["Hersey Hawkins","108 3PM","1990-91",""],["Hersey Hawkins","91 3PM","1991-92",""],["Hersey Hawkins","122 3PM","1992-93",""],["Dana Barros","135 3PM","1993-94",""],["Dana Barros","197 3PM","1994-95",""],["Vernon Maxwell","146 3PM","1995-96",""],["Allen Iverson","155 3PM","1996-97",""],["Allen Iverson","70 3PM","1997-98",""],["Allen Iverson","58 3PM","1998-99",""],["Allen Iverson","89 3PM","1999-00",""],["Allen Iverson","98 3PM","2000-01",""],["Allen Iverson","78 3PM","2001-02",""],["Allen Iverson","84 3PM","2002-03",""],["Kyle Korver","81 3PM","2003-04",""],["Kyle Korver","226 3PM","2004-05",""],["Kyle Korver","184 3PM","2005-06",""],["Kyle Korver","132 3PM","2006-07",""],["Andre Iguodala","101 3PM","2007-08",""],["Andre Iguodala","80 3PM","2008-09",""],["Andre Iguodala","94 3PM","2009-10",""],["Jodie Meeks","138 3PM","2010-11",""],["Jodie Meeks","97 3PM","2011-12",""],["Dorell Wright","135 3PM","2012-13",""],["James Anderson","115 3PM","2013-14",""],["Robert Covington","167 3PM","2014-15",""],["Isaiah Canaan","176 3PM","2015-16",""],["Robert Covington","137 3PM","2016-17",""],["Robert Covington","203 3PM","2017-18",""],["JJ Redick","240 3PM","2018-19",""],["Furkan Korkmaz","143 3PM","2019-20",""],["Danny Green","175 3PM","2020-21",""],["Georges Niang","156 3PM","2021-22",""],["James Harden","161 3PM","2022-23",""],["Tyrese Maxey","212 3PM","2023-24",""],["Tyrese Maxey","161 3PM","2024-25",""],["Tyrese Maxey","220 3PM","2025-26",""]]],[5,[["Caldwell Jones","127 blk","1977-78",""],["Caldwell Jones","157 blk","1978-79",""],["Caldwell Jones","162 blk","1979-80",""],["Julius Erving","147 blk","1980-81",""],["Caldwell Jones","146 blk","1981-82",""],["Moses Malone","157 blk","1982-83",""],["Julius Erving","139 blk","1983-84",""],["Moses Malone","123 blk","1984-85",""],["Charles Barkley","125 blk","1985-86",""],["Roy Hinson","161 blk","1986-87",""],["Charles Barkley","103 blk","1987-88",""],["Mike Gminski","106 blk","1988-89",""],["Rick Mahorn","103 blk","1989-90",""],["Manute Bol","247 blk","1990-91",""],["Manute Bol","205 blk","1991-92",""],["Andrew Lang","141 blk","1992-93",""],["Shawn Bradley","147 blk","1993-94",""],["Shawn Bradley","274 blk","1994-95",""],["Clarence Weatherspoon","108 blk","1995-96",""],["Clarence Weatherspoon","86 blk","1996-97",""],["Theo Ratliff","203 blk","1997-98",""],["Theo Ratliff","149 blk","1998-99",""],["Theo Ratliff","171 blk","1999-00",""],["Theo Ratliff","187 blk","2000-01",""],["Dikembe Mutombo","190 blk","2001-02",""],["Derrick Coleman","69 blk","2002-03",""],["Samuel Dalembert","189 blk","2003-04",""],["Samuel Dalembert","121 blk","2004-05",""],["Samuel Dalembert","160 blk","2005-06",""],["Samuel Dalembert","159 blk","2006-07",""],["Samuel Dalembert","192 blk","2007-08",""],["Samuel Dalembert","146 blk","2008-09",""],["Samuel Dalembert","151 blk","2009-10",""],["Elton Brand","106 blk","2010-11",""],["Elton Brand","97 blk","2011-12",""],["Spencer Hawes","113 blk","2012-13",""],["Spencer Hawes","67 blk","2013-14",""],["Nerlens Noel","142 blk","2014-15",""],["Jerami Grant","127 blk","2015-16",""],["Joel Embiid","76 blk","2016-17",""],["Joel Embiid","111 blk","2017-18",""],["Joel Embiid","122 blk","2018-19",""],["Joel Embiid","65 blk","2019-20",""],["Matisse Thybulle","71 blk","2020-21",""],["Joel Embiid","99 blk","2021-22",""],["Joel Embiid","112 blk","2022-23",""],["Paul Reed","84 blk","2023-24",""],["Adem Bona","69 blk","2024-25",""],["Adem Bona","82 blk","2025-26",""]]]],"aliases":{"George McGinnis":["george mcginnis","georgemcginnis","mcginnis"],"Julius Erving":["doctor j","dr j","erving","julius","julius erving","juliuserving"],"Moses Malone":["malone","moses","moses malone","mosesmalone"],"Charles Barkley":["barkley","charles barkley","charlesbarkley","chuck barkley","sir charles"],"Hersey Hawkins":["hawkins","hersey","hersey hawkins","herseyhawkins"],"Clarence Weatherspoon":["clarence weatherspoon","clarenceweatherspoon","spoon","weatherspoon"],"Dana Barros":["barros","dana barros","danabarros"],"Jerry Stackhouse":["jerry stackhouse","jerrystackhouse","stackhouse"],"Allen Iverson":["ai","allen iverson","alleniverson","iverson","the answer"],"Andre Iguodala":["andre iggy","andre iguodala","andreiguodala","iggy","iguodala"],"Elton Brand":["brand","elton","elton brand","eltonbrand"],"Lou Williams":["lou will","lou williams","louis williams","louwilliams","williams"],"Jrue Holiday":["holiday","jrue holiday","jrueholiday"],"Thaddeus Young":["thaddeus young","thaddeusyoung","young"],"Robert Covington":["covington","rob covington","robert covington","robertcovington"],"Jahlil Okafor":["jahlil okafor","jahlilokafor","okafor"],"Dario Šarić":["dario saric","dariosaric","saric"],"Joel Embiid":["embiid","jo embiid","joel","joel embiid","joelembiid"],"Tobias Harris":["harris","tobias harris","tobiasharris"],"Tyrese Maxey":["maxey","tyrese","tyrese maxey","tyresemaxey"],"Caldwell Jones":["caldwell jones","caldwelljones","jones"],"Shawn Bradley":["bradley","shawn bradley","shawnbradley"],"Derrick Coleman":["coleman","derrick coleman","derrickcoleman"],"Theo Ratliff":["ratliff","theo ratliff","theoratliff"],"Tyrone Hill":["hill","tyrone hill","tyronehill"],"Dikembe Mutombo":["dikembe mutombo","dikembemutombo","mutombo"],"Keith Van Horn":["horn","keith van horn","keithvanhorn"],"Kenny Thomas":["kenneth thomas","kenny thomas","kennythomas","thomas"],"Samuel Dalembert":["dalembert","sam dalembert","samuel dalembert","samueldalembert"],"Chris Webber":["chris webber","christopher webber","chriswebber","webber"],"Spencer Hawes":["hawes","spencer hawes","spencerhawes"],"Nerlens Noel":["nerlens noel","nerlensnoel","noel"],"Dwight Howard":["dwight","dwight howard","dwighthoward","howard"],"Paul Reed":["paul reed","paulreed","reed"],"Guerschon Yabusele":["guerschon yabusele","guerschonyabusele","yabusele"],"Andre Drummond":["andre drummond","andredrummond","drummond"],"Henry Bibby":["bibby","henry bibby","henrybibby"],"Maurice Cheeks":["cheeks","maurice cheeks","mauricecheeks","mo cheeks"],"Johnny Dawkins":["dawkins","john dawkins","johnny dawkins","johnnydawkins"],"Rickey Green":["green","rickey green","rickeygreen","ricky green"],"Jeff Hornacek":["hornacek","jeff hornacek","jeffhornacek","jeffrey hornacek"],"Vernon Maxwell":["maxwell","vernon maxwell","vernonmaxwell"],"Eric Snow":["eric snow","ericsnow","snow"],"Aaron McKie":["aaron mckie","aaronmckie","mckie"],"Andre Miller":["andre miller","andremiller","miller"],"Michael Carter-Williams":["carter williams","mcw","michael carter williams","michaelcarterwilliams","williams"],"T.J. McConnell":["mcconnell","t j mcconnell","tj mcconnell","tjmcconnell"],"Ben Simmons":["ben simmons","benjamin simmons","bensimmons","simmons"],"James Harden":["harden","james harden","jamesharden"],"Andrew Toney":["andrew toney","andrewtoney","toney"],"Gerald Henderson":["gerald henderson","gerald henderson sr","geraldhenderson","henderson"],"Kyle Korver":["korver","kyle korver","kylekorver"],"Jodie Meeks":["jodie meeks","jodiemeeks","meeks"],"Dorell Wright":["dorell wright","dorellwright","wright"],"James Anderson":["anderson","james anderson","jamesanderson"],"Isaiah Canaan":["canaan","isaiah canaan","isaiahcanaan"],"JJ Redick":["j j redick","jj redick","jjredick","redick"],"Furkan Korkmaz":["furkan korkmaz","furkankorkmaz","korkmaz"],"Danny Green":["danny green","dannygreen","green"],"Georges Niang":["george niang","georges niang","georgesniang","niang"],"Roy Hinson":["hinson","roy hinson","royhinson"],"Mike Gminski":["gminski","michael gminski","mike gminski","mikegminski"],"Rick Mahorn":["mahorn","rick mahorn","rickmahorn"],"Manute Bol":["bol","manute bol","manutebol"],"Andrew Lang":["andrew lang","andrewlang","lang"],"Jerami Grant":["grant","jerami grant","jeramigrant"],"Matisse Thybulle":["matisse thybulle","matissethybulle","thybulle"],"Adem Bona":["adem bona","adembona","bona"]},"labels":{"1":"Points leader","2":"Rebounds leader","3":"Assists leader","4":"3-pointers leader","5":"Blocks leader"}};
+const $ = id => document.getElementById(id);
+const LIMIT = 1500;
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.\-']/g," ").replace(/\s+/g," ").trim();
+
+const SLOTS = []; // {year,name,gp,app,kind}
+DB.seasons.forEach(([yr,rows])=>rows.forEach(r=>SLOTS.push({year:yr,name:r[0],gp:r[1],app:r[2],kind:r[3]})));
+const ALIAS = {};
+Object.entries(DB.aliases).forEach(([name,ks])=>ks.forEach(k=>{ (ALIAS[k]=ALIAS[k]||new Set()).add(name); }));
+
+const found = new Array(SLOTS.length).fill(false);
+const elOf = [];
+let timer=null, left=LIMIT, running=false;
+
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function hideGs(){ return $("hard").checked || !$("showgs").checked; }
+function bestGet(){ try{return +localStorage.getItem("sixers_leaders_best")||0}catch(e){return 0} }
+function bestSet(n){ try{ if(n>bestGet()) localStorage.setItem("sixers_leaders_best",n) }catch(e){} }
+function hint(s){ return s.gp; }
+function build(){
+  const g=$("grid"); g.innerHTML="";
+  let i=0;
+  DB.seasons.forEach(([yr,rows])=>{
+    const c=document.createElement("div"); c.className="card"; c.id="y"+yr;
+    c.innerHTML=`<h3>${DB.labels[yr]}<small id="ys${yr}">0 / ${rows.length}</small></h3>`;
+    let sec=null;
+    rows.forEach((r,ri)=>{
+      const d=document.createElement("div"); d.className="row";
+      d.innerHTML=`<span class="rk">${r[2]}</span><span class="nm"></span><span class="gs"></span>`;
+      c.appendChild(d); elOf[i]=d; i++;
+    });
+    g.appendChild(c);
+  });
+  refreshAll();
+}
+function paint(i,flash){
+  const d=elOf[i], s=SLOTS[i];
+  const show=found[i]||d.classList.contains("missed");
+  d.classList.toggle("got",found[i]);
+  d.querySelector(".nm").textContent = show ? s.name : "";
+  d.querySelector(".gs").textContent = (show||!hideGs()) ? hint(s) : "";
+  if(flash){ d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); }
+}
+function refreshAll(){ SLOTS.forEach((s,i)=>paint(i,false)); tally(); }
+function tally(){
+  const n=found.filter(Boolean).length;
+  $("score").textContent=n+" / "+SLOTS.length;
+  $("bar").style.width=(n/SLOTS.length*100)+"%";
+  DB.seasons.forEach(([yr,rows])=>{
+    let k=0,t=0; SLOTS.forEach((s,i)=>{ if(s.year===yr){ t++; if(found[i]) k++; } });
+    $("ys"+yr).textContent=k+" / "+t;
+    $("y"+yr).classList.toggle("done",k===t);
+  });
+}
+function showBest(){ const b=bestGet(); $("best").textContent=b?"Best: "+b+" / "+SLOTS.length:""; }
+
+function start(){
+  found.fill(false); left=LIMIT; running=true;
+  elOf.forEach(d=>d.classList.remove("missed","flash"));
+  $("result").classList.remove("show");
+  $("guess").disabled=false; $("guess").value=""; $("guess").focus();
+  $("start").disabled=true; $("giveup").disabled=false;
+  $("msg").textContent=""; $("msg").className="msg";
+  $("clock").textContent=fmt(left);
+  refreshAll();
+  clearInterval(timer);
+  timer=setInterval(()=>{ left--; $("clock").textContent=fmt(left); if(left<=0) end(); },1000);
+}
+function end(){
+  if(!running) return; running=false; clearInterval(timer);
+  $("guess").disabled=true; $("start").disabled=false; $("giveup").disabled=true;
+  const n=found.filter(Boolean).length;
+  bestSet(n); showBest();
+  SLOTS.forEach((s,i)=>{ if(!found[i]){ elOf[i].classList.add("missed"); paint(i,false); } });
+  $("rtitle").textContent = n===SLOTS.length ? "Perfect. Every season." : n+" of "+SLOTS.length+" ("+Math.round(n/SLOTS.length*100)+"%)";
+  $("rbody").textContent = "Missed names are in red. Time left: "+fmt(left)+".";
+  $("result").classList.add("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function lookup(q){ return ALIAS[q]; }
+function guess(v, auto){
+  const q=norm(v); if(!q) return;
+  const inp=$("guess"), msg=$("msg");
+  const names=lookup(q) || lookup(q.replace(/ /g,""));
+  if(!names){ if(auto) return; msg.textContent="Not on the board: "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
+  if(names.size>1){ if(auto) return; msg.textContent="More than one match: "+[...names].join(", ")+". Add a first name."; msg.className="msg bad"; return; }
+  const name=[...names][0];
+  const all=SLOTS.map((s,i)=>s.name===name?i:-1).filter(i=>i>=0);
+  const fresh=all.filter(i=>!found[i]);
+  if(!fresh.length){ if(auto) return; msg.textContent="Already got "+name; msg.className="msg"; inp.value=""; return; }
+  fresh.forEach(i=>{ found[i]=true; paint(i,true); });
+  inp.value="";
+  const yrs=fresh.map(i=>DB.labels[SLOTS[i].year].replace(" leader","")+" "+SLOTS[i].app);
+  msg.textContent="✓ "+name+" — "+yrs.join(", ");
+  msg.className="msg good";
+  tally();
+  if(found.every(Boolean)) end();
+}
+$("guess").addEventListener("keydown",e=>{ if(e.key==="Enter") guess(e.target.value,false); });
+$("guess").addEventListener("input",e=>{
+  const q=norm(e.target.value); if(!q||!running||q.length<3) return;
+  if(ALIAS[q]){
+    const longer=Object.keys(ALIAS).some(a=>a!==q && a.startsWith(q+" "));
+    if(!longer) guess(e.target.value,true);
+  }
+});
+$("start").onclick=start; $("again").onclick=start; $("giveup").onclick=end;
+$("showgs").onchange=refreshAll;
+$("hard").onchange=()=>{ $("showgs").checked=!$("hard").checked; refreshAll(); };
+build(); showBest();
+</script>
+</body>
+</html>
