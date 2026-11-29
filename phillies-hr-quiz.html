@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Phillies Career HR Leaders – Name Them All</title>
+<style>
+  :root{--bg:#0b1a33;--panel:#12264a;--line:#244472;--ink:#eaf1ff;--mute:#8fa6cc;--red:#e81828;--ok:#2ecc71;--miss:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+  h1{margin:0 0 2px;font-size:26px}
+  h1 span{color:var(--red)}
+  .sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat{min-width:90px}
+  .stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+  .stat small{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+  #guess{flex:1;min-width:200px;font-size:18px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:#0b1a33;color:var(--ink);outline:none}
+  #guess:focus{border-color:var(--red)}
+  #guess.shake{animation:shake .25s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b3763;color:var(--ink);cursor:pointer}
+  button:hover{background:#244472}
+  button.primary{background:var(--red);border-color:var(--red);font-weight:600}
+  button.primary:hover{background:#c40f1d}
+  .opts{display:flex;gap:16px;align-items:center;margin:10px 2px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .msg{min-height:22px;margin:6px 2px;font-size:14px;color:var(--mute)}
+  .msg.good{color:var(--ok)} .msg.bad{color:var(--miss)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px;margin-top:6px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  .row{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);min-height:38px}
+  .rk{width:30px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+  .nm{flex:1;font-weight:600}
+  .hr{width:56px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+  .row.got .nm{color:var(--ok)}
+  .row.got .hr{color:var(--ink)}
+  .row.missed .nm{color:var(--miss)}
+  .row.flash{animation:flash .9s}
+  @keyframes flash{from{background:#2ecc7155}to{background:transparent}}
+  .result{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .result.show{display:block}
+  .result h2{margin:0 0 4px}
+  .foot{margin-top:22px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="/trivia" style="color:#8fa6cc;font-size:13px;text-decoration:none">&larr; Back to trivia</a>
+  <h1 style="margin-top:10px"><span>Phillies</span> Career Home Run Leaders</h1>
+  <p class="sub">Name the top 50 in franchise history. Last name is enough. Ties share a rank.</p>
+
+  <div class="bar">
+    <div class="stat"><b id="score">0 / 50</b><small>Found</small></div>
+    <div class="stat"><b id="clock">15:00</b><small>Time left</small></div>
+    <input id="guess" type="text" placeholder="Press Start, then type a name" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+    <button id="start" class="primary">Start</button>
+    <button id="giveup" disabled>Give up</button>
+  </div>
+
+  <div class="opts">
+    <label><input type="checkbox" id="showhr" checked> Show HR totals as hints</label>
+    <label><input type="checkbox" id="hide"> Hard mode (no HR hints)</label>
+    <span id="best"></span>
+  </div>
+  <div class="msg" id="msg"></div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="result" id="result">
+    <h2 id="rtitle"></h2>
+    <div id="rbody" class="sub"></div>
+    <button class="primary" id="again">Play again</button>
+  </div>
+
+  <p class="foot">Data: Baseball-Reference Phillies career leaders (regular season). Totals may not include the latest 2026 games, so a few counts near ties could be slightly off.</p>
+</div>
+
+<script>
+const DATA = [
+ [1,"Mike Schmidt",548,["schmidt","michael schmidt"]],
+ [2,"Ryan Howard",382,["howard"]],
+ [3,"Del Ennis",259,["ennis","delmer ennis"]],
+ [4,"Pat Burrell",251,["burrell","patrick burrell"]],
+ [5,"Chuck Klein",243,["klein","charles klein"]],
+ [6,"Chase Utley",233,["utley"]],
+ [7,"Kyle Schwarber",232,["schwarber"]],
+ [8,"Greg Luzinski",223,["luzinski","bull"]],
+ [9,"Cy Williams",217,["williams","fred williams"]],
+ [10,"Jimmy Rollins",216,["rollins","jimmy rollins","jim rollins","j-roll"]],
+ [11,"Bryce Harper",208,["harper"]],
+ [12,"Dick Allen",204,["allen","richie allen","richard allen"]],
+ [13,"Bobby Abreu",195,["abreu","bobby abreu"]],
+ [14,"Johnny Callison",185,["callison","john callison"]],
+ [15,"Willie Jones",180,["jones","william jones"]],
+ [16,"Mike Lieberthal",150,["lieberthal","michael lieberthal"]],
+ [17,"Scott Rolen",150,["rolen"]],
+ [18,"Rhys Hoskins",148,["hoskins"]],
+ [19,"Darren Daulton",134,["daulton","dutch daulton"]],
+ [20,"J.T. Realmuto",132,["realmuto","jt realmuto","j t realmuto","jt"]],
+ [21,"Von Hayes",124,["hayes"]],
+ [22,"Andy Seminick",123,["seminick","andrew seminick"]],
+ [23,"Gavvy Cravath",117,["cravath","gavy cravath","gavvy cravath"]],
+ [24,"Stan Lopata",116,["lopata","stanley lopata"]],
+ [25,"Don Hurst",112,["hurst","donald hurst"]],
+ [26,"Granny Hamner",103,["hamner","granville hamner"]],
+ [27,"Maikel Franco",102,["franco"]],
+ [28,"Jim Thome",101,["thome","james thome"]],
+ [29,"Juan Samuel",100,["samuel"]],
+ [30,"Sam Thompson",95,["thompson","samuel thompson"]],
+ [30,"Jayson Werth",95,["werth","jason werth"]],
+ [32,"Dolph Camilli",92,["camilli","adolph camilli"]],
+ [33,"Deron Johnson",88,["johnson"]],
+ [33,"Shane Victorino",88,["victorino","flyin hawaiian"]],
+ [35,"Ed Delahanty",87,["delahanty","edward delahanty","big ed delahanty"]],
+ [36,"Alec Bohm",85,["bohm"]],
+ [36,"Garry Maddox",85,["maddox","gary maddox"]],
+ [38,"Fred Luderus",83,["luderus","fred luderus"]],
+ [39,"Nick Castellanos",82,["castellanos"]],
+ [40,"Trea Turner",81,["turner"]],
+ [41,"Odubel Herrera",78,["herrera"]],
+ [42,"Tony Gonzalez",77,["gonzalez","tony gonzales"]],
+ [43,"Sherry Magee",75,["magee","sherwood magee"]],
+ [44,"Don Demeter",71,["demeter","donald demeter"]],
+ [45,"Jack Clements",70,["clements","john clements"]],
+ [45,"Raul Ibanez",70,["ibanez","ibañez"]],
+ [47,"Pinky Whitney",69,["whitney","arthur whitney"]],
+ [48,"Carlos Ruiz",68,["ruiz","chooch"]],
+ [49,"Dave Hollins",67,["hollins","david hollins"]],
+ [50,"Bob Boone",65,["boone","robert boone"]],
+ [50,"Rico Brogna",65,["brogna","rico brogna"]]
+];
+const TOTAL = DATA.length; // 52 rows, 50 ranks (ties)
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.\-']/g," ").replace(/\s+/g," ").trim();
+const keys = DATA.map(d => {
+  const full = norm(d[1]); const last = full.split(" ").slice(-1)[0];
+  return new Set([full, last, ...d[3].map(norm)]);
+});
+const found = new Array(TOTAL).fill(false);
+let timer=null, left=900, running=false;
+const $ = id => document.getElementById(id);
+
+function best(){ try{return +localStorage.getItem("phi_hr_best")||0}catch(e){return 0} }
+function saveBest(n){ try{ if(n>best()) localStorage.setItem("phi_hr_best",n) }catch(e){} }
+function showBest(){ const b=best(); $("best").textContent = b? "Best: "+b+" / "+TOTAL : ""; }
+
+function render(){
+  const g=$("grid"); g.innerHTML="";
+  const half=Math.ceil(TOTAL/2);
+  const hideHR = $("hide").checked || !$("showhr").checked;
+  // column-major so ranks read down each column
+  const order=[]; for(let i=0;i<half;i++){ order.push(i); if(i+half<TOTAL) order.push(i+half); }
+  order.forEach(i=>{
+    const d=DATA[i]; const r=document.createElement("div");
+    r.className="row"+(found[i]?" got":""); r.id="r"+i;
+    r.innerHTML=`<span class="rk">${i>0&&DATA[i-1][0]===d[0]?"":d[0]}</span><span class="nm">${found[i]?d[1]:""}</span><span class="hr">${(found[i]||!hideHR)?d[2]:""}</span>`;
+    g.appendChild(r);
+  });
+  const n=found.filter(Boolean).length;
+  $("score").textContent=n+" / "+TOTAL;
+}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function start(){
+  found.fill(false); left=900; running=true;
+  $("result").classList.remove("show");
+  $("guess").disabled=false; $("guess").value=""; $("guess").focus();
+  $("start").disabled=true; $("giveup").disabled=false;
+  $("msg").textContent=""; $("msg").className="msg";
+  $("clock").textContent=fmt(left);
+  render();
+  clearInterval(timer);
+  timer=setInterval(()=>{ left--; $("clock").textContent=fmt(left); if(left<=0) end(); },1000);
+}
+function end(){
+  if(!running) return; running=false; clearInterval(timer);
+  $("guess").disabled=true; $("start").disabled=false; $("giveup").disabled=true;
+  const n=found.filter(Boolean).length;
+  saveBest(n); showBest();
+  DATA.forEach((d,i)=>{ if(!found[i]){ const r=$("r"+i); r.classList.add("missed"); r.querySelector(".nm").textContent=d[1]; r.querySelector(".hr").textContent=d[2]; }});
+  $("rtitle").textContent = n===TOTAL ? "Perfect. Every one." : n+" of "+TOTAL;
+  const pct=Math.round(n/TOTAL*100);
+  $("rbody").textContent = (n===TOTAL?"You cleared the board":"You got "+pct+"%")+" with "+fmt(left)+" left. Missed names are in red.";
+  $("result").classList.add("show");
+}
+function guess(v){
+  const q=norm(v); if(!q) return;
+  const idx=[]; keys.forEach((k,i)=>{ if(k.has(q)) idx.push(i); });
+  const inp=$("guess"), msg=$("msg");
+  if(!idx.length){ msg.textContent="Not on the list: "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
+  const fresh=idx.filter(i=>!found[i]);
+  if(!fresh.length){ msg.textContent="Already got "+DATA[idx[0]][1]; msg.className="msg"; inp.value=""; return; }
+  fresh.forEach(i=>{ found[i]=true; });
+  inp.value="";
+  msg.textContent="✓ "+fresh.map(i=>DATA[i][1]+" ("+DATA[i][2]+")").join(", "); msg.className="msg good";
+  render();
+  fresh.forEach(i=>$("r"+i).classList.add("flash"));
+  if(found.every(Boolean)) end();
+}
+$("guess").addEventListener("keydown",e=>{ if(e.key==="Enter") guess(e.target.value); });
+// auto-accept on exact unique match while typing (Sporcle style)
+$("guess").addEventListener("input",e=>{
+  const q=norm(e.target.value); if(!q||!running) return;
+  const idx=[]; keys.forEach((k,i)=>{ if(k.has(q)&&!found[i]) idx.push(i); });
+  if(idx.length && q.length>=3){
+    // only auto-fire if no longer name could still match (avoid "Jones" vs "Jonestown" style clashes)
+    const longer=[...keys].some(k=>[...k].some(x=>x!==q && x.startsWith(q+" ")));
+    if(!longer) guess(e.target.value);
+  }
+});
+$("start").onclick=start; $("again").onclick=start; $("giveup").onclick=end;
+$("showhr").onchange=render;
+$("hide").onchange=()=>{ if($("hide").checked) $("showhr").checked=false; else $("showhr").checked=true; render(); };
+showBest(); render();
+</script>
+</body>
+</html>
