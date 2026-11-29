@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Phillies Best Player by Decade and Position – Name Them All</title>
+<style>
+  :root{--bg:#0b1a33;--panel:#12264a;--line:#244472;--ink:#eaf1ff;--mute:#8fa6cc;--gold:#e81828;--ok:#2ecc71;--miss:#ff6b6b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:1500px;margin:0 auto;padding:16px 16px 48px}
+  a.back{color:var(--mute);font-size:13px;text-decoration:none}
+  h1{margin:8px 0 2px;font-size:26px}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+  .sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat{min-width:90px}
+  .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .stat small{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+  #guess{flex:1;min-width:200px;font-size:18px;padding:11px 14px;border-radius:10px;border:2px solid var(--line);background:#0b1a33;color:var(--ink);outline:none;font-family:inherit}
+  #guess:focus{border-color:var(--gold)}
+  #guess.shake{animation:shake .25s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  button{font:inherit;color:var(--ink);padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b3763;cursor:pointer}
+  button:hover:not(:disabled){background:#244472}
+  button:disabled{opacity:.5;cursor:default}
+  button.primary{background:var(--gold);border-color:var(--gold);color:#ffffff;font-weight:700}
+  button.primary:hover:not(:disabled){background:#b5121f}
+  .opts{display:flex;gap:16px;align-items:center;margin:8px 2px 0;color:var(--mute);font-size:14px;flex-wrap:wrap}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .msg{min-height:22px;margin:6px 2px 0;font-size:14px;color:var(--mute)}
+  .msg.good{color:var(--ok)} .msg.bad{color:var(--miss)}
+  .progress{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;align-items:start}
+  @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .card h3{margin:0;padding:8px 8px;font-size:16px;background:#1b3763;display:flex;justify-content:space-between;align-items:center}
+  .card h3 small{color:var(--mute);font-weight:500;font-size:12px}
+  .card.done h3 small{color:var(--ok)}
+  .sec{padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);background:#0f2140;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:1px solid var(--line);min-height:32px;font-size:14px}
+  .rk{width:26px;color:var(--gold);font-size:12px;font-weight:700}
+  .nm{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gs{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px}
+  .row.got .nm{color:var(--ok)} .row.got .gs{color:var(--ink)}
+  .row.missed .nm{color:var(--miss)}
+  .row.flash{animation:flash .9s}
+  @keyframes flash{from{background:#2ecc7155}to{background:transparent}}
+  .result{display:none;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .result.show{display:block}
+  .result h2{margin:0 0 4px}
+  .foot{margin-top:22px;color:var(--mute);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/trivia">&larr; Back to trivia</a>
+  <h1><span>Phillies</span> Best Player by Position, 1960s&ndash;2020s</h1>
+  <p class="sub">For each decade since 1960, name the Phillies player with the most WAR at each position (Baseball-Reference WAR summed over that decade at that position). Type a player once and he fills in every decade where he is the answer. Last name is enough.</p>
+
+  <div class="sticky">
+    <div class="bar">
+      <div class="stat"><b id="score">0 / 0</b><small>Found</small></div>
+      <div class="stat"><b id="clock">20:00</b><small>Time left</small></div>
+      <input id="guess" type="text" placeholder="Press Start, then type a player" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+      <button id="start" class="primary">Start</button>
+      <button id="giveup" disabled>Give up</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="opts">
+      <label><input type="checkbox" id="showgs" checked> Show WAR as hint</label>
+      <label><input type="checkbox" id="hard"> Hard mode (no hints)</label>
+      <span id="best"></span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="result" id="result">
+    <h2 id="rtitle"></h2>
+    <div id="rbody" class="sub"></div>
+    <button class="primary" id="again">Play again</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="foot">Data: Baseball-Reference Phillies team pages, 1960&ndash;2026. WAR is summed by decade for the primary position listed in each season&rsquo;s position-player table (minimum 25 games in 1960&ndash;69 and 2020, otherwise 40). Each player is used once per decade, at the position where he had the most WAR. Players listed as UT, IF, OF or MI are not credited at a position. Ties are broken by games played. DH appears only in the 2020s. The 2020s include 2026.</p>
+</div>
+
+<script>
+const DB = {"seasons":[[1,[["Clay Dalrymple","15.2 WAR","C",""],["Bill White","7.2 WAR","1B",""],["Tony Taylor","8.5 WAR","2B",""],["Rubén Amaro Sr.","2.7 WAR","SS",""],["Dick Allen","28.0 WAR","3B",""],["Wes Covington","4.5 WAR","LF",""],["Tony González","14.2 WAR","CF",""],["Johnny Callison","36.5 WAR","RF",""]]],[2,[["Bob Boone","13.8 WAR","C",""],["Richie Hebner","4.4 WAR","1B",""],["Dave Cash","11.8 WAR","2B",""],["Larry Bowa","19.1 WAR","SS",""],["Mike Schmidt","50.2 WAR","3B",""],["Greg Luzinski","17.6 WAR","LF",""],["Garry Maddox","23.7 WAR","CF",""],["Bake McBride","9.3 WAR","RF",""]]],[3,[["Bo Díaz","5.9 WAR","C",""],["Von Hayes","10.8 WAR","1B",""],["Juan Samuel","12.6 WAR","2B",""],["Iván de Jesús","3.0 WAR","SS",""],["Mike Schmidt","51.7 WAR","3B",""],["Gary Matthews","4.8 WAR","LF",""],["Milt Thompson","6.6 WAR","CF",""],["Glenn Wilson","6.9 WAR","RF",""]]],[4,[["Darren Daulton","20.2 WAR","C",""],["John Kruk","15.0 WAR","1B",""],["Mickey Morandini","8.2 WAR","2B",""],["Kevin Stocker","3.6 WAR","SS",""],["Scott Rolen","15.9 WAR","3B",""],["Gregg Jefferies","3.5 WAR","LF",""],["Lenny Dykstra","26.1 WAR","CF",""],["Bobby Abreu","12.5 WAR","RF",""]]],[5,[["Mike Lieberthal","9.7 WAR","C",""],["Ryan Howard","16.8 WAR","1B",""],["Chase Utley","42.2 WAR","2B",""],["Jimmy Rollins","35.1 WAR","SS",""],["Scott Rolen","13.7 WAR","3B",""],["Pat Burrell","17.0 WAR","LF",""],["Shane Victorino","10.1 WAR","CF",""],["Bobby Abreu","34.8 WAR","RF",""]]],[6,[["Carlos Ruiz","17.0 WAR","C",""],["Carlos Santana","2.2 WAR","1B",""],["Chase Utley","19.7 WAR","2B",""],["Jimmy Rollins","12.6 WAR","SS",""],["Plácido Polanco","5.5 WAR","3B",""],["Juan Pierre","2.1 WAR","LF",""],["Odúbel Herrera","11.8 WAR","CF",""],["Bryce Harper","4.5 WAR","RF",""]]],[7,[["J.T. Realmuto","20.3 WAR","C",""],["Bryce Harper","10.8 WAR","1B",""],["Bryson Stott","10.6 WAR","2B",""],["Trea Turner","11.6 WAR","SS",""],["Alec Bohm","4.9 WAR","3B",""],["Andrew McCutchen","1.1 WAR","LF",""],["Brandon Marsh","5.8 WAR","CF",""],["Nick Castellanos","1.2 WAR","RF",""],["Kyle Schwarber","10.5 WAR","DH",""]]]],"aliases":{"Clay Dalrymple":["clay dalrymple","claydalrymple","dalrymple"],"Bill White":["bill white","billwhite","white"],"Tony Taylor":["taylor","tony taylor","tonytaylor"],"Rubén Amaro Sr.":["amaro","ruben amaro","ruben amaro sr","rubenamarosr"],"Dick Allen":["allen","dick allen","dickallen","richie allen"],"Wes Covington":["covington","wes covington","wescovington"],"Tony González":["gonzalez","tony gonzalez","tonygonzalez"],"Johnny Callison":["callison","john callison","johnny callison","johnnycallison"],"Bob Boone":["bob boone","bobboone","boone"],"Richie Hebner":["hebner","richie hebner","richiehebner"],"Dave Cash":["cash","dave cash","davecash"],"Larry Bowa":["bowa","larry bowa","larrybowa"],"Mike Schmidt":["michael jack schmidt","mike schmidt","mikeschmidt","schmidt"],"Greg Luzinski":["greg luzinski","gregluzinski","luzinski"],"Garry Maddox":["garry maddox","garrymaddox","maddox"],"Bake McBride":["bake mcbride","bakemcbride","mcbride"],"Bo Díaz":["bo diaz","bodiaz","diaz"],"Von Hayes":["hayes","von hayes","vonhayes"],"Juan Samuel":["juan samuel","juansamuel","samuel"],"Iván de Jesús":["de jesus","ivan de jesus","ivandejesus","jesus"],"Gary Matthews":["gary matthews","garymatthews","matthews"],"Milt Thompson":["milt thompson","miltthompson","thompson"],"Glenn Wilson":["glenn wilson","glennwilson","wilson"],"Darren Daulton":["darren daulton","darrendaulton","daulton"],"John Kruk":["john kruk","johnkruk","kruk"],"Mickey Morandini":["mickey morandini","mickeymorandini","morandini"],"Kevin Stocker":["kevin stocker","kevinstocker","stocker"],"Scott Rolen":["rolen","scott rolen","scottrolen"],"Gregg Jefferies":["gregg jefferies","greggjefferies","jefferies"],"Lenny Dykstra":["dykstra","lenny dykstra","lennydykstra","nails"],"Bobby Abreu":["abreu","bobby abreu","bobbyabreu"],"Mike Lieberthal":["lieberthal","mike lieberthal","mikelieberthal"],"Ryan Howard":["howard","ryan howard","ryanhoward"],"Chase Utley":["chase utley","chaseutley","utley"],"Jimmy Rollins":["jimmy rollins","jimmyrollins","rollins"],"Pat Burrell":["burrell","pat burrell","patburrell"],"Shane Victorino":["shane victorino","shanevictorino","victorino"],"Carlos Ruiz":["carlos ruiz","carlosruiz","ruiz"],"Carlos Santana":["carlos santana","carlossantana","santana"],"Plácido Polanco":["placido polanco","placidopolanco","polanco"],"Juan Pierre":["juan pierre","juanpierre","pierre"],"Odúbel Herrera":["herrera","odubel herrera","odubelherrera"],"Bryce Harper":["bryce harper","bryceharper","harper"],"J.T. Realmuto":["j t realmuto","jt","jtrealmuto","realmuto"],"Bryson Stott":["bryson stott","brysonstott","stott"],"Trea Turner":["trea turner","treaturner","turner"],"Alec Bohm":["alec bohm","alecbohm","bohm"],"Andrew McCutchen":["andrew mccutchen","andrewmccutchen","mccutchen"],"Brandon Marsh":["brandon marsh","brandonmarsh","marsh"],"Nick Castellanos":["castellanos","nick castellanos","nickcastellanos"],"Kyle Schwarber":["kyle schwarber","kyleschwarber","schwarber"]},"labels":{"1":"1960s","2":"1970s","3":"1980s","4":"1990s","5":"2000s","6":"2010s","7":"2020s"}};
+const $ = id => document.getElementById(id);
+const LIMIT = 1200;
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.\-']/g," ").replace(/\s+/g," ").trim();
+
+const SLOTS = []; // {year,name,gp,app,kind}
+DB.seasons.forEach(([yr,rows])=>rows.forEach(r=>SLOTS.push({year:yr,name:r[0],gp:r[1],app:r[2],kind:r[3]})));
+const ALIAS = {};
+Object.entries(DB.aliases).forEach(([name,ks])=>ks.forEach(k=>{ (ALIAS[k]=ALIAS[k]||new Set()).add(name); }));
+
+const found = new Array(SLOTS.length).fill(false);
+const elOf = [];
+let timer=null, left=LIMIT, running=false;
+
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function hideGs(){ return $("hard").checked || !$("showgs").checked; }
+function bestGet(){ try{return +localStorage.getItem("phi_lineup_best")||0}catch(e){return 0} }
+function bestSet(n){ try{ if(n>bestGet()) localStorage.setItem("phi_lineup_best",n) }catch(e){} }
+function hint(s){ return s.gp; }
+function build(){
+  const g=$("grid"); g.innerHTML="";
+  let i=0;
+  DB.seasons.forEach(([yr,rows])=>{
+    const c=document.createElement("div"); c.className="card"; c.id="y"+yr;
+    c.innerHTML=`<h3>${DB.labels[yr]}<small id="ys${yr}">0 / ${rows.length}</small></h3>`;
+    let sec=null;
+    rows.forEach((r,ri)=>{
+      const d=document.createElement("div"); d.className="row";
+      d.innerHTML=`<span class="rk">${r[2]}</span><span class="nm"></span><span class="gs"></span>`;
+      c.appendChild(d); elOf[i]=d; i++;
+    });
+    g.appendChild(c);
+  });
+  refreshAll();
+}
+function paint(i,flash){
+  const d=elOf[i], s=SLOTS[i];
+  const show=found[i]||d.classList.contains("missed");
+  d.classList.toggle("got",found[i]);
+  d.querySelector(".nm").textContent = show ? s.name : "";
+  d.querySelector(".gs").textContent = (show||!hideGs()) ? hint(s) : "";
+  if(flash){ d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash"); }
+}
+function refreshAll(){ SLOTS.forEach((s,i)=>paint(i,false)); tally(); }
+function tally(){
+  const n=found.filter(Boolean).length;
+  $("score").textContent=n+" / "+SLOTS.length;
+  $("bar").style.width=(n/SLOTS.length*100)+"%";
+  DB.seasons.forEach(([yr,rows])=>{
+    let k=0,t=0; SLOTS.forEach((s,i)=>{ if(s.year===yr){ t++; if(found[i]) k++; } });
+    $("ys"+yr).textContent=k+" / "+t;
+    $("y"+yr).classList.toggle("done",k===t);
+  });
+}
+function showBest(){ const b=bestGet(); $("best").textContent=b?"Best: "+b+" / "+SLOTS.length:""; }
+
+function start(){
+  found.fill(false); left=LIMIT; running=true;
+  elOf.forEach(d=>d.classList.remove("missed","flash"));
+  $("result").classList.remove("show");
+  $("guess").disabled=false; $("guess").value=""; $("guess").focus();
+  $("start").disabled=true; $("giveup").disabled=false;
+  $("msg").textContent=""; $("msg").className="msg";
+  $("clock").textContent=fmt(left);
+  refreshAll();
+  clearInterval(timer);
+  timer=setInterval(()=>{ left--; $("clock").textContent=fmt(left); if(left<=0) end(); },1000);
+}
+function end(){
+  if(!running) return; running=false; clearInterval(timer);
+  $("guess").disabled=true; $("start").disabled=false; $("giveup").disabled=true;
+  const n=found.filter(Boolean).length;
+  bestSet(n); showBest();
+  SLOTS.forEach((s,i)=>{ if(!found[i]){ elOf[i].classList.add("missed"); paint(i,false); } });
+  $("rtitle").textContent = n===SLOTS.length ? "Perfect. Every lineup." : n+" of "+SLOTS.length+" ("+Math.round(n/SLOTS.length*100)+"%)";
+  $("rbody").textContent = "Missed names are in red. Time left: "+fmt(left)+".";
+  $("result").classList.add("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function lookup(q){ return ALIAS[q]; }
+function guess(v, auto){
+  const q=norm(v); if(!q) return;
+  const inp=$("guess"), msg=$("msg");
+  const names=lookup(q) || lookup(q.replace(/ /g,""));
+  if(!names){ if(auto) return; msg.textContent="Not on the board: "+v; msg.className="msg bad"; inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); return; }
+  if(names.size>1){ if(auto) return; msg.textContent="More than one match: "+[...names].join(", ")+". Add a first name."; msg.className="msg bad"; return; }
+  const name=[...names][0];
+  const all=SLOTS.map((s,i)=>s.name===name?i:-1).filter(i=>i>=0);
+  const fresh=all.filter(i=>!found[i]);
+  if(!fresh.length){ if(auto) return; msg.textContent="Already got "+name; msg.className="msg"; inp.value=""; return; }
+  fresh.forEach(i=>{ found[i]=true; paint(i,true); });
+  inp.value="";
+  const yrs=fresh.map(i=>DB.labels[SLOTS[i].year]+" "+SLOTS[i].app);
+  msg.textContent="✓ "+name+" — "+yrs.join(", ");
+  msg.className="msg good";
+  tally();
+  if(found.every(Boolean)) end();
+}
+$("guess").addEventListener("keydown",e=>{ if(e.key==="Enter") guess(e.target.value,false); });
+$("guess").addEventListener("input",e=>{
+  const q=norm(e.target.value); if(!q||!running||q.length<3) return;
+  if(ALIAS[q]){
+    const longer=Object.keys(ALIAS).some(a=>a!==q && a.startsWith(q+" "));
+    if(!longer) guess(e.target.value,true);
+  }
+});
+$("start").onclick=start; $("again").onclick=start; $("giveup").onclick=end;
+$("showgs").onchange=refreshAll;
+$("hard").onchange=()=>{ $("showgs").checked=!$("hard").checked; refreshAll(); };
+build(); showBest();
+</script>
+</body>
+</html>
