@@ -90,6 +90,7 @@ Do NOT copy the list, or any part of it, into the repository.
     <p class="muted"><a href="[url from sheet]">LinkedIn profile</a> (open while signed in to see shared contacts)</p>
     </section>
 
+Some newer rows have no URL: then omit the LinkedIn line.
 Never put the person's email address on the page. If the Drive read or parse fails, replace
 the placeholder with `<section><h2>Nudger</h2><p class="muted">Unavailable today.</p></section>`
 and add the error to the Gaps line. A failed Nudger does not fail the page.
