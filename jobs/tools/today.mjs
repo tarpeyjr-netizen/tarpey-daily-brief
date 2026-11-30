@@ -7,6 +7,7 @@
 // (ESPN site API) and writes the complete page with two placeholders the routine fills:
 //   <!-- HEADLINES -->      the Headlines section (jobs/today.md step 3)
 //   <!-- MANUAL_TEAMS -->   rows for teams the feeds could not cover (step 4), if any
+//   <!-- NUDGE -->           the Nudger section (jobs/today.md step 3b)
 // Prints a JSON summary on stdout: { gaps:[...], manual:[{team,source,reason}], skipped:[...] }.
 // Never invents a figure. A failed fetch becomes a gap, never an estimate.
 
@@ -370,6 +371,8 @@ ${genreRows.join("\n")}
 </section>
 
 <!-- HEADLINES -->
+
+<!-- NUDGE -->
 
 <section>
 <h2>Sources</h2>

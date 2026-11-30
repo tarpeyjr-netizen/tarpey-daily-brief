@@ -8,6 +8,8 @@ Timezone for every date and time: America/New_York.
 ## 1 — Gate
 None. Build every day.
 
+Drive: used only by step 3b. Every other step is web or feed based.
+
 ## 2 — Build the data sections with the tool
 The tool fetches weather (Open-Meteo), the three index closes (Yahoo Finance), every
 roster team's schedule (ESPN site API), the No. 1 film of the latest US weekend (Box Office
@@ -54,6 +56,45 @@ outlets that carry the wire (ABC News, US News, Yahoo News).
 Write headlines in your own words, never copied. Use only facts stated in the story. If
 fewer than three can be confirmed, show the ones you have and add the shortfall to the Gaps line.
 
+## 3b — Nudger (temporary — remove when Jim says)
+One contact a day from Jim's LinkedIn connections export, to prompt him to reach out.
+Replace the line `<!-- NUDGE -->` with the section below.
+
+Source: Drive file `1wmm0SDDk7fbfaDv_UYyaqdici-AgYo0n` (Jim's LinkedIn connections export,
+~1,200 rows). This is the one sanctioned Drive read on this page. Do NOT copy the list, or any
+part of it, into the repository.
+
+1. `read_file_content` on that file ID. The result is large and is saved to a file; the content
+   is JSON with a `fileContent` string that is ONE line, not CSV lines. Parse it in python:
+   strip the header (`Connections First Name,Last Name,URL,Email Address,Primary Company,
+   Secondary Company,Company,Position,Connected On `), then split into rows by ending each row
+   at its `D-Mon-YY` date (`\d{1,2}-[A-Z][a-z]{2}-\d{2}`) and read each row with the csv
+   module. Columns: first, last, url, email, tag (Primary Company), tag2, company, position,
+   connected_on. Expect ~1,200 rows, all with 9 fields.
+2. Drop rows whose tag is `Family` (any case). Pick row `int(sha256(TODAY ISO date)) mod N`
+   from what is left, so a same-day re-run picks the same person.
+3. Public check: WebSearch the person's full name plus their sheet company/position (two or
+   three searches at most). linkedin.com profile pages cannot be fetched from a routine
+   (login wall), so do not try. Report only what a result clearly shows is the SAME person
+   (matching name AND company, role or location). If identity is uncertain, say so; never
+   guess. Never invent a job change.
+4. Shared contacts and live profile data need Jim's LinkedIn login, which a routine does not
+   have. Do not report shared contacts. The LinkedIn link in the section lets Jim open the
+   profile himself.
+
+    <section>
+    <h2>Nudger</h2>
+    <p><strong>[First Last]</strong> &middot; [tag, or "untagged"] &middot; connected [connected_on]</p>
+    <p>On your list: [position] at [company].</p>
+    <p>Public check: [one or two sentences with what was confirmed, e.g. a new role, retirement,
+    or move, with the source linked; or "No public update found."]</p>
+    <p class="muted"><a href="[url from sheet]">LinkedIn profile</a> (open while signed in to see shared contacts)</p>
+    </section>
+
+Never put the person's email address on the page. If the Drive read or parse fails, replace
+the placeholder with `<section><h2>Nudger</h2><p class="muted">Unavailable today.</p></section>`
+and add the error to the Gaps line. A failed Nudger does not fail the page.
+
 ## 4 — Teams the feed could not cover
 For each entry in today.json `manual` (in-season teams with no ESPN feed, or a failed
 fetch), check its fallback_source site for a game yesterday or today. Replace
@@ -66,9 +107,10 @@ Leave out any part with no game; if neither day has a game, leave the team out. 
 
 ## 5 — Email (not on this page)
 This site is public (noindex only, no login). Do NOT put any email content on today.html.
+The Nudger (step 3b) shows the sheet's name, tag, employer and role only. No email addresses.
 
 ## 6 — Finish
 - Update the Gaps line in the Sources section if steps 3 or 4 added a gap.
-- Confirm no `<!-- HEADLINES -->` or `<!-- MANUAL_TEAMS -->` placeholder remains.
+- Confirm no `<!-- HEADLINES -->`, `<!-- MANUAL_TEAMS -->` or `<!-- NUDGE -->` placeholder remains.
 - Confirm line 1 is `<!-- build: $BUILD_ID -->` (the tool writes it from the env var).
 - No merge: this page keeps no prior editions. Commit per _publish.md B6.
