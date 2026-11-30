@@ -57,20 +57,19 @@ Write headlines in your own words, never copied. Use only facts stated in the st
 fewer than three can be confirmed, show the ones you have and add the shortfall to the Gaps line.
 
 ## 3b — Nudger (temporary — remove when Jim says)
-One contact a day from Jim's LinkedIn connections export, to prompt him to reach out.
+One contact a day from Jim's LinkedIn connections sheet, to prompt him to reach out.
 Replace the line `<!-- NUDGE -->` with the section below.
 
-Source: Drive file `1wmm0SDDk7fbfaDv_UYyaqdici-AgYo0n` (Jim's LinkedIn connections export,
-~1,200 rows). This is the one sanctioned Drive read on this page. Do NOT copy the list, or any
-part of it, into the repository.
+Source: Drive file `14Of_KcueU2sdnId-GMHkVk2eW2Ns9wOTwoIDUFtE8XA` ("LinkedIn Connections (updated
+2026-11-29 v2)", a Google Sheet, ~1,300 rows). This is the one sanctioned Drive read on this page.
+Do NOT copy the list, or any part of it, into the repository.
 
-1. `read_file_content` on that file ID. The result is large and is saved to a file; the content
-   is JSON with a `fileContent` string that is ONE line, not CSV lines. Parse it in python:
-   strip the header (`Connections First Name,Last Name,URL,Email Address,Primary Company,
-   Secondary Company,Company,Position,Connected On `), then split into rows by ending each row
-   at its `D-Mon-YY` date (`\d{1,2}-[A-Z][a-z]{2}-\d{2}`) and read each row with the csv
-   module. Columns: first, last, url, email, tag (Primary Company), tag2, company, position,
-   connected_on. Expect ~1,200 rows, all with 9 fields.
+1. Call the Drive `download_file_content` tool with that file ID and `exportMimeType`
+   `text/csv`. Do NOT use `read_file_content` for this sheet: it returns only a sample of the
+   rows. The tool saves the CSV to a file and returns its path. Read it with python's csv
+   module (utf-8). Row 1 is the header: First Name, Last Name, URL, Email Address, Primary
+   Company, Secondary Company, Company, Position, Connected On. Every row has 9 fields. Skip
+   rows with no first and last name.
 2. Drop rows whose tag is `Family` (any case). Pick row `int(sha256(TODAY ISO date)) mod N`
    from what is left, so a same-day re-run picks the same person.
 3. Public check: WebSearch the person's full name plus their sheet company/position (two or
