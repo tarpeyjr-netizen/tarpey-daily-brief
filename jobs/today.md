@@ -70,7 +70,7 @@ Do NOT copy the list, or any part of it, into the repository.
    module (utf-8). Row 1 is the header: First Name, Last Name, URL, Email Address, Primary
    Company, Secondary Company, Company, Position, Connected On. Every row has 9 fields. Skip
    rows with no first and last name.
-2. Drop rows whose tag is `Family` (any case). Pick row `int(sha256(TODAY ISO date)) mod N`
+2. Drop rows whose Primary Company is `Family` (any case). Pick row `int(sha256(TODAY ISO date)) mod N`
    from what is left, so a same-day re-run picks the same person.
 3. Public check: WebSearch the person's full name plus their sheet company/position (two or
    three searches at most). linkedin.com profile pages cannot be fetched from a routine
@@ -83,7 +83,8 @@ Do NOT copy the list, or any part of it, into the repository.
 
     <section>
     <h2>Nudger</h2>
-    <p><strong>[First Last]</strong> &middot; [tag, or "untagged"] &middot; connected [connected_on]</p>
+    <p><strong>[First Last]</strong> &middot; connected [connected_on]</p>
+    <p>Primary company: [Primary Company, or "none"] &middot; Secondary company: [Secondary Company, or "none"]</p>
     <p>On your list: [position] at [company].</p>
     <p>Public check: [one or two sentences with what was confirmed, e.g. a new role, retirement,
     or move, with the source linked; or "No public update found."]</p>
