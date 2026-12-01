@@ -110,6 +110,7 @@ def overhead_press(sections):
     for d, lines in sections:
         vals = []; cur = False; warm = False; hdb = False; swiss = False
         for l in lines:
+            if l.lstrip().startswith('<!--'): continue   # Docs list-break marker, not a new exercise
             if re.match(r'(?i)^[#\W]*warm', l): warm = True; cur = False; continue
             if re.match(r'^[#\W]*\d+[A-Z]?\.\s', l) or (re.match(r'^#{2,3}\s', l) and not re.match(r'(?i)^#+\s*\**\s*warm', l)): warm = False
             if _OH_NAME.search(l) and not _OH_BAD.search(l) and not re.match(r'(?i)^\W*(last|your|target)', l):
