@@ -1,4 +1,4 @@
-<!-- build: 2026-12-01T081021Z -->
+<!-- build: 2026-12-02T080835Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,9 +35,38 @@
 <header><div class="wrap">
 <a class="back" href="/">&larr; Back to dashboard</a>
 <h1>AI Developments</h1>
-<div class="sub">Latest: December 1, 2026 &middot; tools &middot; releases &middot; breakthroughs &middot; what it means for you</div>
+<div class="sub">Latest: December 2, 2026 &middot; tools &middot; releases &middot; breakthroughs &middot; what it means for you</div>
 </div></header>
 <main class="wrap">
+<article class="edition" data-date="2026-12-02">
+<div class="ed-head">AI Developments &mdash; Wednesday, December 2, 2026</div>
+<section>
+<span class="tool-chip">DeepSeek</span>
+<h2>This Week in DeepSeek</h2>
+<p>DeepSeek is the Chinese AI lab that keeps surprising everyone by building very smart models that are very cheap to use. Last week it was taking a breather. This week it came roaring back, and not with a shiny new model. Instead, it showed off how many people already use the one it has, and then it gave away the engine room.</p>
+<p>First, the crowd numbers. OpenRouter is a website that acts like a switchboard, sending developers&rsquo; requests to whichever AI model they choose. During the week of November 23 to 29, DeepSeek&rsquo;s V4.1 Flash 1017 model handled about 100 trillion tokens there, according to <a href="https://dataconomy.com/2026/12/01/deepseek-model-sets-openrouter-record-with-100-trillion/">Dataconomy</a>. A token is a chunk of a word, so picture every book in a giant library being read over and over. That was a platform record. It was up 54% from the week before, more than the next nine most popular models put together, and the model&rsquo;s sixth straight week at number one. The big reason is price. Heavy reuse of saved prompts, called caching, plus more than 40 companies competing to host it, pushed the average cost to about a penny per million input tokens. There is a catch, though. That leaderboard only counts traffic passing through OpenRouter, and it says nothing about which model is actually smartest. On the capability rankings, American labs still hold the top ten spots.</p>
+<p>Then came the giveaway. On December 1, DeepSeek shared a two-hour snapshot of its own service. Requests averaged about 98,000 tokens of input, the first word of a reply usually appeared in about a quarter of a second, and text then streamed out at roughly 138 tokens per second. A day later, <a href="https://technode.com/2026/12/02/deepseek-opens-production-inference-code-for-huawei-ascend-chips/">TechNode reported</a> that DeepSeek had open-sourced the actual code it uses to run that model on Huawei&rsquo;s Ascend chips. It is called DeepInfer and uses the Apache 2.0 license, which lets almost anyone reuse it. It is a bit like a famous restaurant publishing not just the recipe but the whole kitchen layout. It also runs on Nvidia&rsquo;s Blackwell chips, so it is not tied to Chinese hardware.</p>
+<p>So what? DeepSeek is proving that &ldquo;good enough and dirt cheap&rdquo; is a winning formula, and that top AI does not have to run on American chips. Expect rivals to feel the pressure on price, and expect Washington to keep a close eye on Chinese models. More on that in today&rsquo;s spotlight.</p>
+</section>
+<section>
+<span class="tool-chip">Eleven Labs</span>
+<h2>This Week in Eleven Labs</h2>
+<p>Eleven Labs makes AI voices that sound remarkably human, plus voice agents that can answer phones and chat with customers. The past seven days were light on big announcements. No new blog posts appeared after the company said on November 16 that it is <a href="https://elevenlabs.io/blog/kotoba">buying Kotoba</a>, a Japanese voice AI lab. Still, a few quiet changes are worth knowing about, so we looked back two weeks.</p>
+<p>The friendliest one is about languages. Around November 29, Eleven Labs&rsquo; pricing page raised its count of supported languages from 74 to 90 on every plan, free included, as <a href="https://pricingsaas.com/companies/elevenlabs/diffs/2026W49">PricingSaaS tracked</a>. That matches the 90-plus languages its v4 voice model has offered since September. A week earlier the company also rolled out Black Friday deals of up to 55% off yearly Creator and Pro plans. For builders, the November 23 <a href="https://elevenlabs.io/docs/changelog">developer changelog</a> brought a bigger change. The v4 and v4 Turbo voices can now read up to 100,000 characters in one request, up from 10,000. That is roughly the jump from a short essay to a long chapter of a novel in a single go. The same update added newer brain models for its voice agents and a way to manage agents as code. It also shipped the first stable version of its Swift kit for building Apple apps.</p>
+<p>One change kicked in during the week itself. Starting November 26, agent requests can time out with an error when traffic spikes, so apps need to be ready to simply try again. The big picture: Eleven Labs is in a steady stretch of polishing, getting cheaper, longer and more global, while that Japan deal quietly works its way to closing.</p>
+</section>
+<section>
+<span class="tool-chip">Adobe Firefly</span>
+<h2>This Week in Adobe Firefly</h2>
+<p class="quiet">Quiet week for Adobe Firefly &mdash; no major announcements in the past seven days, the second calm week since Adobe MAX. The last notable move was MAX itself on November 10. There Adobe gave its Creative Agent a &ldquo;Plan Mode&rdquo; that shows you its plan before it starts, plus a picker that chooses the best AI model for each job from Adobe and partners like Google, OpenAI and Kling, as <a href="https://thenextweb.com/news/adobe-firefly-creative-agent-plan-mode-model-selector">The Next Web reported</a>. One thing to watch if you are tempted: Adobe&rsquo;s <a href="https://www.adobe.com/offer-terms/ff-special-offer.html">first-time subscriber deal</a>, about half off Firefly Pro for six months ($8.49 a month on the annual plan), ends December 6.</p>
+</section>
+<section class="spotlight">
+<span class="tool-chip spotlight-chip">🔍 Tool Spotlight</span>
+<h2>Amazon Ergo</h2>
+<p>Ergo is a new AI model from Amazon Web Services, the company that rents out the computers behind a huge chunk of the internet. Amazon announced it on December 1 at its re:Invent conference in Las Vegas, and the surprising part is that it is open-weight. That means anyone can download the model&rsquo;s &ldquo;brain&rdquo; from Hugging Face, tweak it and even use it in products they sell, for free. You can also rent it through Amazon&rsquo;s Bedrock service for $1 per million input tokens and $3 per million output tokens. Why now? Many businesses love cheap Chinese open models like DeepSeek. But they worry those models could get caught up in U.S. rules, since Washington has discussed restricting Chinese AI labs. Amazon executive Peter DeSantis said customers keep asking whether they will &ldquo;even have access&rdquo; to a non-U.S. model in three or six months. Ergo is Amazon&rsquo;s answer: an American option you can keep on your own machines. It is built to run fast on Amazon&rsquo;s new Trainium3SR chip. DeSantis calls it frontier-leading for most business work, but Amazon has not published benchmark scores to prove it yet. It is aimed at developers and companies, not casual chatters.</p>
+<p class="muted">Source: <a href="https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html">CNBC, December 2026</a></p>
+</section>
+</article>
 <article class="edition" data-date="2026-12-01">
 <div class="ed-head">AI Developments &mdash; Tuesday, December 1, 2026</div>
 <section>
@@ -200,30 +229,6 @@
 <h2>MiniMax H3-Image</h2>
 <p>MiniMax H3-Image is a new image model from MiniMax, a Chinese AI company, and its weights appeared on <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3-Image">Hugging Face</a> around November 12. One model does two jobs. It can create pictures from a text prompt, and it can edit pictures using up to 16 reference images, like handing an artist a stack of photos and saying &ldquo;combine these.&rdquo; The headline trick is size. It makes images of about 16 megapixels, sharp enough to print as a poster, without a separate upscaler to blow them up. It is also fast for its size, needing just six drawing steps where many models take dozens. You can type a short prompt in almost any language, and a helper model rewrites it into a detailed English description first. The catch is that it is enormous: the main model alone is a 68 GB download, plus another big file for the text reader. And it uses MiniMax&rsquo;s own community license, not a standard open-source one, so it suits hobbyists, researchers and developers more than casual users. MiniMax calls it the best open model at following instructions, but the page shows no test scores to back that up.</p>
 <p class="muted">Source: MiniMax on Hugging Face and ThursdAI, November 2026</p>
-</section>
-</article>
-<article class="edition" data-date="2026-11-24">
-<div class="ed-head">AI Developments &mdash; Tuesday, November 24, 2026</div>
-<section>
-<span class="tool-chip">Anthropic Claude</span>
-<h2>This Week in Anthropic Claude</h2>
-<p>Claude is Anthropic&rsquo;s AI assistant, the one that chats, writes, codes and now does whole jobs on its own. Last week we said the company was about to sell shares on the stock market for the first time. This week it actually happened, and it happened in a very big way.</p>
-<p>On November 18, Anthropic set the price at $83 a share. That was higher than the $70 to $78 it had been hoping for, and it sold 980 million shares instead of the 825 million it planned. Think of a bake sale where the line is so long you raise the price and bake extra trays. The next day the stock started trading on the Nasdaq under the ticker ANT. It opened at $111.50, then cooled off and closed its first day at $97.17, still about 17% above the starting price. News outlets called it the largest stock market debut in history, with about $81.3 billion raised. By the time the deal officially closed on November 20, the banks had bought their full extra allotment too, taking the total to 1.127 billion shares. But the company did not stop shipping just because it was busy ringing the opening bell. On November 23 it introduced Claude Ship, a helper for software teams. It reviews code changes, fixes failing tests and merge clashes, and can even approve routine changes if the team writes down rules saying it may. The review part is ready for everyone on Team and Enterprise plans, while the fixing and approving parts are in beta. Anthropic says its own Claude Code team more than doubled the code changes it merged from June to September, while the share it had to undo fell by over 40%.</p>
-<p>The same day brought a quieter but important update for big companies, called Enterprise Frontier Safeguards. It is in beta, and it is built for places like hospitals, banks and law firms that cannot let their data be stored anywhere else. It watches for sneaky misuse that gets split into lots of small, harmless-looking requests, like a puzzle where no single piece looks like the picture. The so what? Claude now belongs to a public company, so every launch will be watched by investors as well as users. And for anyone who writes code, a robot that tidies up your work before a human ever looks at it is about to feel pretty normal.</p>
-</section>
-<section>
-<span class="tool-chip">Perplexity AI</span>
-<h2>This Week in Perplexity AI</h2>
-<p>Perplexity is the AI answer engine that searches the web for you and hands back a summary with sources, instead of a page of links. After a busy run of launches earlier in the month, the past seven days were quiet on the product side. We could not find any new features or changelog entries after November 17. The big Perplexity story this week was about money and the future, not new buttons to press.</p>
-<p>Around November 16, at a live event with the news site Semafor, CEO Aravind Srinivas said Perplexity had passed a $1 billion annual revenue run rate. That means that if its current monthly sales kept going for a full year, they would add up to more than a billion dollars. According to The Information, that number was under $250 million at the start of the year. Imagine a lemonade stand that quadruples its sales in eleven months. Srinivas also told CNBC he &ldquo;wouldn&rsquo;t rule out&rdquo; filing to go public in the first quarter of 2027. Back in June he had been talking about 2028. He was careful to say an early filing is possible, not promised.</p>
-<p>Why does this matter? With Anthropic&rsquo;s giant stock market debut grabbing headlines, Perplexity is signaling that it might want a turn on that stage sooner than expected. For everyday users nothing changes yet. But a company that is growing this fast and talking about going public is very likely to keep the new features coming.</p>
-</section>
-<section>
-<span class="tool-chip">NotebookLM</span>
-<h2>This Week in NotebookLM</h2>
-<p>NotebookLM is Google&rsquo;s research buddy. You feed it your own sources, like notes, PDFs and articles, and it helps you understand them. Since July it has gone by a new name, Gemini Notebook. The past seven days brought no brand-new announcements, so we looked back fourteen days. And the most recent move turned out to be a fun one that landed on November 16, just before this week&rsquo;s window.</p>
-<p>Gemini Notebook can now turn your sources into interactive websites. You type &ldquo;make me a site&rdquo; in the chat, describe what you want, then open the result in a new tab or share it. Google&rsquo;s examples include a clickable periodic table, a history timeline, a dashboard for exploring sales numbers and a project tracker with deadlines. It is like handing your messy class notes to a friend who comes back with a website instead of a summary. It is rolling out worldwide on the web for users 18 and older, including Google Workspace subscribers, with the mobile app coming soon. Google&rsquo;s Workspace recap on November 20 pointed to the feature again and added a smaller extra: you can now add files from Gemini Notebook to your skills in the Gemini app.</p>
-<p>The so what: study tools are moving from &ldquo;read this summary&rdquo; to &ldquo;play with this thing I built for you.&rdquo; If you have a big test coming up, turning your notes into a timeline you can click through might be the most useful thing to try this week.</p>
 </section>
 </article>
 </main>
