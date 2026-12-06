@@ -10,14 +10,38 @@ None. Runs every Tuesday.
 Read jobs/rosters/music.csv from the clone and use exactly the artist names in it when
 searching. No fallback list. A missing or unreadable CSV is a FAILED page.
 
-## 2 — Per-artist research
+## 2 — Apple Music release check — run FIRST, mandatory
+Web searches miss releases that get no press: featured spots on another artist's single,
+soundtrack cuts, quiet singles. Apple's catalog lists them, so check it directly:
+
+    python3 jobs/tools/apple_music.py 14
+
+It reads music.csv and prints, per artist, every release in the last 14 days (plus
+future-dated pre-release tracks) where the artist is in Apple's credit, as main or featured
+artist. It uses no WebSearch calls. Takes about two minutes.
+
+- APPLE_RELEASE → a New Music item. Say what it is: single, EP or album, the release name,
+  the date, and the credit when the artist is featured or collaborating ("Antje Duvekot's
+  single 'Fairweather Friend', featuring Dar Williams, out Dec. 4"). A future date means
+  pre-release tracks from an announced album: say so and give the album's date if the
+  web searches found it.
+- Skip a release the previous edition already carried, and skip a "Various Artists"
+  compilation that only repackages an older song.
+- APPLE_QUIET → no new release on Apple. The web searches below can still find announced or
+  upcoming music.
+- APPLE_FAILED → the web searches below are the only release check for that artist.
+
+New Music items do NOT need a link. Apple-sourced items are written without one.
+
+## 2b — Per-artist web research
 Two WebSearches per artist:
 - "[Artist] new album song 2026"
 - "[Artist] tour dates 2026"
 
 ### Links to music media
-Every item (release, video, tour date, announcement) carries an inline link to the article or
+Every tour date, music video and announcement item carries an inline link to the article or
 listing, with the link on the source name, e.g. <a href="URL">(Rolling Stone, Oct. 5, 2026)</a>.
+New Music items are the exception: a link is optional.
 Besides the two searches above, actively look for articles from music media. Where the plain
 searches surface little, add "[Artist]" site-restricted searches (WebSearch allowed_domains) across:
 Rolling Stone, Billboard, Pitchfork, Consequence, Stereogum, NPR Music, American Songwriter,
@@ -44,7 +68,8 @@ These exist specifically to catch tour dates that do not surface in the per-arti
 Run all eight every time.
 
 ## 4 — What to include
-1. Upcoming or newly released songs, albums or EPs
+1. Upcoming or newly released songs, albums or EPs, including featured spots and soundtrack
+   cuts from the Apple Music check (section 2)
 2. New music videos
 3. Tour and concert status and upcoming dates — FUTURE DATES ONLY, relative to today's run
    date. Never list a show that has already happened.
@@ -54,7 +79,8 @@ Run all eight every time.
 Badge labels: 📍 NC · 📍 PHILLY · 📍 HOUSTON · 📍 GALWAY · 📍 RED ROCKS — combine when several apply, e.g.
 "📍 NC & PHILLY".
 
-Items are 1–2 sentences with a linked source and date (see Links to music media). Artists with no recent news go in the "No notable
+Items are 1–2 sentences with a date; every item except New Music also carries a linked source
+(see Links to music media). Artists with no recent news go in the "No notable
 news this week" list rather than getting their own heading.
 
 ## 5 — Page shell
@@ -113,7 +139,7 @@ Build stamp first line, above the doctype. Do not alter CSS variables or class n
 <div class="ed-head">Music News &mdash; Week of [Month D, YYYY]</div>
 <section>
 <h2>&#127925; New Music &amp; Releases</h2>
-[per artist with new music news: <h3>[Artist]</h3><ul><li>...</li></ul>]
+[per artist with new music news: <h3>[Artist]</h3><ul><li>... (no link needed)</li></ul>]
 </section>
 <section>
 <h2>&#128198; Tour &amp; Concert News</h2>

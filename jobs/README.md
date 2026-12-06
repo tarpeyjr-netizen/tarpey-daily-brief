@@ -18,7 +18,8 @@ read and edit them.
     <page>.md                one per published page
     rosters/*.csv            data the specs read at run time
     tools/*.py               scripts the specs run: people_feeds.py (people page feeds),
-                             quotes.py (stock-analysis prices)
+                             quotes.py (stock-analysis prices),
+                             apple_music.py (music page releases)
 
 ## Rosters
 
