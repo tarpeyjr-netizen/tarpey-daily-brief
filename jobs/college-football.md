@@ -4,6 +4,10 @@ Cadence: every day in season, Mondays only in the off-season. History: today + u
 editions (7 total). Roster: jobs/rosters/college-football.csv (group,school).
 
 ## Gate
+PAUSE (check this FIRST, before the season check or any research): if today (ET) is before
+2026-12-17, SKIP with the reason "Paused until 2026-12-17". Do not build, research or touch
+college-football.html. From 2026-12-17 on, ignore this paragraph and apply the gate below.
+
 IN-SEASON = today is between Aug 20 and the CFP National Championship (mid-January), inclusive.
 Build every day.
 OFF-SEASON = any other date. Build on Mondays only. If it is the off-season and today is NOT a
