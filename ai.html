@@ -1,4 +1,4 @@
-<!-- build: 2026-12-09T081034Z -->
+<!-- build: 2026-12-10T080921Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,9 +35,33 @@
 <header><div class="wrap">
 <a class="back" href="/">&larr; Back to dashboard</a>
 <h1>AI Developments</h1>
-<div class="sub">Latest: December 9, 2026 &middot; tools &middot; releases &middot; breakthroughs &middot; what it means for you</div>
+<div class="sub">Latest: December 10, 2026 &middot; tools &middot; releases &middot; breakthroughs &middot; what it means for you</div>
 </div></header>
 <main class="wrap">
+<article class="edition" data-date="2026-12-10">
+<div class="ed-head">AI Developments &mdash; Thursday, December 10, 2026</div>
+<section>
+<span class="tool-chip">Anthropic Claude Code</span>
+<h2>This Week in Anthropic Claude Code</h2>
+<p>Claude Code is Anthropic&rsquo;s coding helper. You describe what you want in plain English, and it reads your project, writes the code and runs the commands for you. Last week it shipped three versions in three days. This week it kept the same pace. Five more versions came out between December 3 and December 9: 2.1.336, 2.1.337, 2.1.339, 2.1.340 and 2.1.341, according to the <a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">official changelog</a> and the npm release records. There was no 2.1.338 at all.</p>
+<p>The fun stuff first. Version 2.1.337 on December 4 lets you install a plug-in just by pasting its address, like a GitHub link, after <code>/plugin install</code>. It works right away. Skills can now run in the background in the desktop app, in cloud sessions and in Remote Control, so a long job doesn&rsquo;t take over your chat. Most warnings and notices now start with a little &ldquo;&#8759;&rdquo; mark, so you can tell them apart from Claude&rsquo;s own replies. On December 7, version 2.1.339 added Haiku 5.5, Anthropic&rsquo;s small and speedy model, to the model menu for people who use Claude through Amazon Bedrock, Google Vertex or Microsoft Foundry. Code Mode picked up Remote Control, <code>/background</code> and <code>/fork</code>. Then on December 8, version 2.1.340 let computer use on macOS 15 or later work in the background. Claude can click around its allowed apps while you keep using your Mac, a bit like a helper working quietly in the next room.</p>
+<p>Plenty of this week&rsquo;s changes were about safety and about companies. Version 2.1.339 started warning that auto mode&rsquo;s built-in safety check is ending, with a server-side check replacing it. Claude now also asks before continuing a conversation on a different account than the one it started on, and Remote Control asks first before it switches on by default. On December 8, accept edits mode began asking before every <code>mv</code> command, which moves or renames files. The next day, version 2.1.341 stopped sandboxed commands from reading saved SSH and cloud logins by default. Think of it as locking the key drawer before letting a helper into the house. For bosses, there&rsquo;s a new <code>lockedEffortLevel</code> setting, so a company can fix how hard Claude thinks, and organizations managed in Anthropic&rsquo;s Enterprise Admin Console can now push hooks and a status line to everyone&rsquo;s Claude Code.</p>
+<p>So what does it add up to? Claude Code is growing up in two directions at once. For solo builders it keeps getting handier, with one-paste plug-ins and background skills. For big companies it&rsquo;s adding the locks, switches and warnings they need before they let an AI loose on real projects. Five releases in a week shows the tool is still changing almost every day.</p>
+</section>
+<section>
+<span class="tool-chip">Xai Grok</span>
+<h2>This Week in Xai Grok</h2>
+<p>Grok is the AI from SpaceXSI, the AI company that used to be called xAI and now sits inside SpaceX. Everyone is still waiting for Grok 4.8. This week the wait got a little teasing. On December 4, an X account called @birdabo, which is not an official company account, posted a teaser showing the Grok 4.8 name and logo with a faint &ldquo;9,&rdquo; according to <a href="https://news.sulat.com/2026/12/07/grok-4-8/">Sulat</a>. Some people read that as a December 9 launch. But neither SpaceXSI nor Elon Musk confirmed a date. As of this morning, the <a href="https://docs.grok.com/models">official models page</a> still lists Grok 4.7 as the flagship, and Grok 4.8 isn&rsquo;t on it.</p>
+<p>While the big model stayed in the oven, Grok Bot was busy. Grok Bot is the version of Grok that can do jobs for you, not just chat. According to its <a href="https://grok.com/product/bot/changelog">official changelog</a>, it got four updates in nine days. Version 1.7.0 on December 3 lets you leave comments on a Page Grok made, and Grok edits the Page to match. Pages can also show live data from your connected apps and have buttons that run routines. Version 1.9.0 on December 8 added a shopping cart right inside the chat, with checkout. Flight searches now show what your ticket includes, like bag rules and change rules. Then version 1.10.0 on December 9 added animated Bot pictures, a &ldquo;Hidden Bots&rdquo; drawer you can drag bots into, and Do Not Call list checks. That last one matters, because Grok Bot can now make phone calls for you.</p>
+<p>Grok Build, the coding tool that used to be called Cursor, kept polishing too. Four versions landed between December 1 and December 5, according to the <a href="https://grok.com/product/build/changelog">Grok Build changelog</a>. Version 2.0.13 on December 5 makes tables copied from Grok paste neatly into Outlook and Teams. It also loads old Cursor rule files automatically, which is a nice welcome for people moving over. Earlier releases added a <code>grok about</code> command that shows your version, account and system details, plus quicker ways to jump back into recent sessions.</p>
+<p>So Grok is turning into an AI assistant that runs errands for you. It can shop, book flights, make calls and fix up web pages, even before its next big brain arrives. When Grok 4.8 does show up, it will have a lot of jobs waiting for it.</p>
+</section>
+<section>
+<span class="tool-chip">Artlist AI</span>
+<h2>This Week in Artlist AI</h2>
+<p class="quiet">Quiet week for Artlist AI &mdash; no major announcements in the past seven days. The only new post on <a href="https://artlist.io/blog/">Artlist&rsquo;s blog</a> was a December 8 guide that compares its MCP connector, the plug that lets chatbots use Artlist&rsquo;s tools, with rivals Higgsfield, Pollo.ai and Invideo. Its Holiday Sale, 40% off yearly plans plus double credits, has been running since November 23. The last notable product move was the November batch we covered last week: a Creative Agent that brainstorms with you and then makes images, video, audio and more from one chat, plus a Relight tool for moving virtual lights around a picture. Sometimes a company needs a breather after a big month.</p>
+</section>
+</article>
 <article class="edition" data-date="2026-12-09">
 <div class="ed-head">AI Developments &mdash; Wednesday, December 9, 2026</div>
 <section>
@@ -211,35 +235,6 @@
 <span class="tool-chip">Artlist AI</span>
 <h2>This Week in Artlist AI</h2>
 <p class="quiet">Quiet week for Artlist AI &mdash; no major announcements in the past seven days, and its Holiday Sale (40% off yearly plans plus double credits) is still running. The last notable move was its November feature batch, listed on Artlist&rsquo;s own blog: a new Creative Agent that brainstorms with you and then makes images, video, audio, 3D and stock picks from a single chat, a Relight tool that lets you place up to four lights on a picture and move them around in 3D, and Projects and Folders to keep campaigns tidy. Before that, on November 19, it hooked chatbots into Adobe After Effects through its MCP tool. Not a bad month for a company that started out selling stock music.</p>
-</section>
-</article>
-<article class="edition" data-date="2026-12-02">
-<div class="ed-head">AI Developments &mdash; Wednesday, December 2, 2026</div>
-<section>
-<span class="tool-chip">DeepSeek</span>
-<h2>This Week in DeepSeek</h2>
-<p>DeepSeek is the Chinese AI lab that keeps surprising everyone by building very smart models that are very cheap to use. Last week it was taking a breather. This week it came roaring back, and not with a shiny new model. Instead, it showed off how many people already use the one it has, and then it gave away the engine room.</p>
-<p>First, the crowd numbers. OpenRouter is a website that acts like a switchboard, sending developers&rsquo; requests to whichever AI model they choose. During the week of November 23 to 29, DeepSeek&rsquo;s V4.1 Flash 1017 model handled about 100 trillion tokens there, according to <a href="https://dataconomy.com/2026/12/01/deepseek-model-sets-openrouter-record-with-100-trillion/">Dataconomy</a>. A token is a chunk of a word, so picture every book in a giant library being read over and over. That was a platform record. It was up 54% from the week before, more than the next nine most popular models put together, and the model&rsquo;s sixth straight week at number one. The big reason is price. Heavy reuse of saved prompts, called caching, plus more than 40 companies competing to host it, pushed the average cost to about a penny per million input tokens. There is a catch, though. That leaderboard only counts traffic passing through OpenRouter, and it says nothing about which model is actually smartest. On the capability rankings, American labs still hold the top ten spots.</p>
-<p>Then came the giveaway. On December 1, DeepSeek shared a two-hour snapshot of its own service. Requests averaged about 98,000 tokens of input, the first word of a reply usually appeared in about a quarter of a second, and text then streamed out at roughly 138 tokens per second. A day later, <a href="https://technode.com/2026/12/02/deepseek-opens-production-inference-code-for-huawei-ascend-chips/">TechNode reported</a> that DeepSeek had open-sourced the actual code it uses to run that model on Huawei&rsquo;s Ascend chips. It is called DeepInfer and uses the Apache 2.0 license, which lets almost anyone reuse it. It is a bit like a famous restaurant publishing not just the recipe but the whole kitchen layout. It also runs on Nvidia&rsquo;s Blackwell chips, so it is not tied to Chinese hardware.</p>
-<p>So what? DeepSeek is proving that &ldquo;good enough and dirt cheap&rdquo; is a winning formula, and that top AI does not have to run on American chips. Expect rivals to feel the pressure on price, and expect Washington to keep a close eye on Chinese models. More on that in today&rsquo;s spotlight.</p>
-</section>
-<section>
-<span class="tool-chip">Eleven Labs</span>
-<h2>This Week in Eleven Labs</h2>
-<p>Eleven Labs makes AI voices that sound remarkably human, plus voice agents that can answer phones and chat with customers. The past seven days were light on big announcements. No new blog posts appeared after the company said on November 16 that it is <a href="https://elevenlabs.io/blog/kotoba">buying Kotoba</a>, a Japanese voice AI lab. Still, a few quiet changes are worth knowing about, so we looked back two weeks.</p>
-<p>The friendliest one is about languages. Around November 29, Eleven Labs&rsquo; pricing page raised its count of supported languages from 74 to 90 on every plan, free included, as <a href="https://pricingsaas.com/companies/elevenlabs/diffs/2026W49">PricingSaaS tracked</a>. That matches the 90-plus languages its v4 voice model has offered since September. A week earlier the company also rolled out Black Friday deals of up to 55% off yearly Creator and Pro plans. For builders, the November 23 <a href="https://elevenlabs.io/docs/changelog">developer changelog</a> brought a bigger change. The v4 and v4 Turbo voices can now read up to 100,000 characters in one request, up from 10,000. That is roughly the jump from a short essay to a long chapter of a novel in a single go. The same update added newer brain models for its voice agents and a way to manage agents as code. It also shipped the first stable version of its Swift kit for building Apple apps.</p>
-<p>One change kicked in during the week itself. Starting November 26, agent requests can time out with an error when traffic spikes, so apps need to be ready to simply try again. The big picture: Eleven Labs is in a steady stretch of polishing, getting cheaper, longer and more global, while that Japan deal quietly works its way to closing.</p>
-</section>
-<section>
-<span class="tool-chip">Adobe Firefly</span>
-<h2>This Week in Adobe Firefly</h2>
-<p class="quiet">Quiet week for Adobe Firefly &mdash; no major announcements in the past seven days, the second calm week since Adobe MAX. The last notable move was MAX itself on November 10. There Adobe gave its Creative Agent a &ldquo;Plan Mode&rdquo; that shows you its plan before it starts, plus a picker that chooses the best AI model for each job from Adobe and partners like Google, OpenAI and Kling, as <a href="https://thenextweb.com/news/adobe-firefly-creative-agent-plan-mode-model-selector">The Next Web reported</a>. One thing to watch if you are tempted: Adobe&rsquo;s <a href="https://www.adobe.com/offer-terms/ff-special-offer.html">first-time subscriber deal</a>, about half off Firefly Pro for six months ($8.49 a month on the annual plan), ends December 6.</p>
-</section>
-<section class="spotlight">
-<span class="tool-chip spotlight-chip">🔍 Tool Spotlight</span>
-<h2>Amazon Ergo</h2>
-<p>Ergo is a new AI model from Amazon Web Services, the company that rents out the computers behind a huge chunk of the internet. Amazon announced it on December 1 at its re:Invent conference in Las Vegas, and the surprising part is that it is open-weight. That means anyone can download the model&rsquo;s &ldquo;brain&rdquo; from Hugging Face, tweak it and even use it in products they sell, for free. You can also rent it through Amazon&rsquo;s Bedrock service for $1 per million input tokens and $3 per million output tokens. Why now? Many businesses love cheap Chinese open models like DeepSeek. But they worry those models could get caught up in U.S. rules, since Washington has discussed restricting Chinese AI labs. Amazon executive Peter DeSantis said customers keep asking whether they will &ldquo;even have access&rdquo; to a non-U.S. model in three or six months. Ergo is Amazon&rsquo;s answer: an American option you can keep on your own machines. It is built to run fast on Amazon&rsquo;s new Trainium3SR chip. DeSantis calls it frontier-leading for most business work, but Amazon has not published benchmark scores to prove it yet. It is aimed at developers and companies, not casual chatters.</p>
-<p class="muted">Source: <a href="https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html">CNBC, December 2026</a></p>
 </section>
 </article>
 </main>
