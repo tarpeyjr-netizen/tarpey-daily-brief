@@ -10,10 +10,11 @@ None. Runs every day.
 Read jobs/rosters/cities.csv from the clone and match on today's day of month (1–31).
 No fallback table, no roster warning banner. A missing or unreadable CSV is a FAILED page.
 
-## 2 — Primary city — 1–2 substantive stories, last 30 days
+## 2 — Primary city — ONE story, told as a narrative
 Topics: Government & Politics (council, mayor, elections, policy) · Crime & Justice ·
 Economics & Business (employers, development, real estate) · Science & Environment
 (research institutions, environmental issues, infrastructure) · Collegiate or amateur sports.
+The news must be from the last 30 days. Background may be any age.
 
 EXCLUDE professional sports scores, standings and transactions — those belong to other pages.
 A pro team may appear in a stadium-deal, economic or community-impact story, but never as a
@@ -28,13 +29,38 @@ Source preference, in order:
 6. NYTimes.com and WashingtonPost.com — subscriber access assumed, fine to use
 Avoid WSJ, Bloomberg, Politico, The Atlantic and other national outlets unless the story is
 specifically local.
+If a site refuses a fetch, use another source.
 
-Per story: a prose paragraph of 3–6 sentences — what happened, who is involved, what it means
-for the city — as narrative, not a headline list. Weave 1–2 inline hyperlinks into the prose
-(link key phrases, never "click here"). Then a "Read more" line with the 2–3 most useful URLs
-under short labels.
-
+### 2a — Choose the story
 Run 2–3 searches: "[City] local news [month year]", "[City] government OR crime OR business [month year]".
+Gather at least five candidate stories, then pick the one that best meets these tests:
+1. It affects many residents (money, housing, safety, or how the city is run).
+2. Something is still undecided.
+3. There is a history that explains it.
+4. It says something particular about this city.
+
+Coverage is a signal, not the decider. Favor a story that at least two newsrooms have reported
+independently, or have returned to over several weeks. A wire story or press release reprinted
+by several sites counts once. Crime and weather draw heavy pickup, so weigh that against the
+tests above. A single-source story can still lead if it clearly passes the tests.
+
+### 2b — Research the history
+Run at least one more search for how the story began (earlier coverage, the law, vote, lawsuit
+or decision behind it). Every background fact must come from a source found in this run, never
+from memory. If the history cannot be sourced, leave it out or pick another candidate.
+
+### 2c — Write it
+A headline that states the tension, then about 300 words (250–350) in 3–5 short paragraphs.
+No subheads, labels or bullets inside the story. It should read as a story, in this order:
+1. Open on what is at stake, in plain terms a newcomer to the city would follow.
+2. How the city got here.
+3. What is happening now, including who is on each side.
+4. What comes next: the date or decision to watch.
+Explain local names and terms on first use. Keep it factual: no invented scenes, quotes or
+motives, and attribute opinion or interpretation to whoever holds it.
+Weave 2–4 inline hyperlinks into the prose (link key phrases, never "click here"), including
+at least one for the history. Then a "Read more" line with the 2–3 most useful URLs under
+short labels.
 
 ## 3 — Secondary city — 3–5 links, last 30 days
 Run 1–2 searches: "[City] news [month year]", "[City] local [topic] [year]". Mix topics
@@ -72,6 +98,7 @@ Build stamp first line, above the doctype. Do not alter CSS variables or class n
   .story { margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid var(--line); }
   .story:last-of-type { border-bottom:none; margin-bottom:0; padding-bottom:0; }
   h3.story-topic { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); border-left:3px solid var(--navy); padding-left:8px; margin-bottom:10px; }
+  h3.story-headline { font-size:18px; font-weight:700; line-height:1.35; color:var(--ink); margin-bottom:12px; }
   p.story-body { font-size:14.5px; line-height:1.75; color:var(--ink); margin-bottom:10px; }
   p.story-body a { color:#1f5fae; font-weight:600; text-decoration:none; border-bottom:1px solid #c5d8f5; }
   p.story-body a:hover { border-bottom-color:#1f5fae; }
@@ -111,11 +138,11 @@ Build stamp first line, above the doctype. Do not alter CSS variables or class n
   <div class="city-label">&#x1F3D9; Primary</div>
   <h2 class="city-name">[Primary City]</h2>
   <div class="story">
-    <h3 class="story-topic">[Government / Crime / Business / Science / Collegiate Sports]</h3>
-    <p class="story-body">[3–6 sentences, inline links]</p>
+    <h3 class="story-headline">[Headline]</h3>
+    <p class="story-body">[Paragraph, inline links]</p>
+    [3–5 .story-body paragraphs in all]
     <div class="read-more">Read more: <a href="[URL1]">[Label]</a> <a href="[URL2]">[Label]</a></div>
   </div>
-  [repeat .story for the second story if there is one]
 </div>
 <div class="secondary-card">
   <div class="city-label">&#x1F4CD; Secondary</div>
