@@ -186,6 +186,25 @@ function marketNote(ms) {
   return notes.length ? `<p class="note">${notes.slice(0, 2).join("; ")}.</p>` : "";
 }
 
+// ---------- this week's fix ----------
+// jobs/rosters/today-fixes.csv: one row per Monday. A row shows every day of its week; no row, no section.
+function weeklyFix() {
+  try {
+    const text = fs.readFileSync(path.join(HERE, "..", "rosters", "today-fixes.csv"), "utf8");
+    const rows = text.trim().split(/\r?\n/).slice(1).map((l) =>
+      [...l.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g)].map((m) => m[1].replace(/^"|"$/g, "").replace(/""/g, '"')));
+    const i = rows.findIndex(([start]) => TODAY >= start && TODAY <= addDays(start, 6));
+    if (i < 0) return "";
+    const [, fix, note] = rows[i];
+    return `<section>
+<h2>This week&rsquo;s tiny fix</h2>
+<p><strong>${esc(fix)}</strong> ${esc(note)}</p>
+<p class="muted">Week ${i + 1} of ${rows.length} &middot; from <a href="https://x.com/itsgaganrai/status/2137517252970975357">@ItsGaganRai</a></p>
+</section>
+`;
+  } catch (e) { gaps.push(`Weekly fix: ${e.message}`); return ""; }
+}
+
 // ---------- teams ----------
 const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
 function inWindow(season, iso) {
@@ -241,6 +260,7 @@ async function main() {
     ? `<tr><td>${esc(c.label)}</td><td class="muted" colspan="2">Unavailable</td></tr>`
     : `<tr><td>${esc(c.label)}</td><td><strong>${esc(c.title)}</strong></td><td>${esc(c.artist)}</td></tr>`);
 
+  const fixSection = weeklyFix();
   const yRows = [], tRows = [], offSeason = [], noResult = [];
   for (const t of readRoster()) {
     if (!inWindow(t.season, TODAY)) { offSeason.push(t.team); continue; }
@@ -327,7 +347,7 @@ async function main() {
 <article class="edition" data-date="${TODAY}">
 <div class="ed-head">${longDate(TODAY)}</div>
 
-<section>
+${fixSection}<section>
 <h2>Weather</h2>
 <div class="tiles">
 ${wx.join("\n")}

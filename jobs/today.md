@@ -35,6 +35,11 @@ Rules the tool already applies, for reference:
 If the tool exits non-zero, record the page as FAILED with its stderr. Do not hand-build the
 data sections.
 
+## 2b — This week's tiny fix (built by the tool)
+Source: jobs/rosters/today-fixes.csv (week_start, fix, note), 52 Mondays from 2027-01-04.
+The tool puts that week's row at the top of the page every day, Monday to Sunday. Outside
+those weeks there is no section. Nothing for the routine to fill in.
+
 ## 3 — Headlines
 Replace the line `<!-- HEADLINES -->` with three top stories from the Associated Press,
 published in the last 24 hours. Pick major national or world stories. Skip sports and celebrity items.
