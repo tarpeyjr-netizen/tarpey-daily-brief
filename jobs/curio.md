@@ -4,7 +4,7 @@ Cadence: every day (Daily routine). History: rolling 8-day window (today + prior
 Rosters (read from the clone):
   jobs/rosters/curio-team-questions.csv   bucket,question   — 150 team-building questions
   jobs/rosters/curio-writing-prompts.csv  prompt            — style examples for written prompts
-  jobs/rosters/curio-rabbit-holes.csv     site,description — 50 sites, one featured per day
+  jobs/rosters/curio-rabbit-holes.csv     site,description — one featured per day
   jobs/rosters/curio-prompt-log.csv       date,source,prompt — every prompt used (this page appends)
 
 Replaced the original Morning Curio format on 2026-10-13 with the "On This Date" format.
