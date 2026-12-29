@@ -4,6 +4,7 @@ Cadence: every day (Daily routine). History: rolling 8-day window (today + prior
 Rosters (read from the clone):
   jobs/rosters/curio-team-questions.csv   bucket,question   — 150 team-building questions
   jobs/rosters/curio-writing-prompts.csv  prompt            — style examples for written prompts
+  jobs/rosters/curio-rabbit-holes.csv     site,description — 50 sites, one featured per day
   jobs/rosters/curio-prompt-log.csv       date,source,prompt — every prompt used (this page appends)
 
 Replaced the original Morning Curio format on 2026-10-13 with the "On This Date" format.
@@ -25,6 +26,13 @@ FETCH RULE for every API below: try it from the shell first (curl, `--max-time 1
 shell call fails for any reason — HTTP 403, `host_not_allowed`, timeout, non-JSON — fetch the
 SAME URL with the WebFetch tool and ask it to return the named fields verbatim. Only when both
 fail does a section use its stated fallback. Never invent content to fill a section.
+
+## 0b — Rabbit Hole of the Day (top of page)
+No network. jobs/rosters/curio-rabbit-holes.csv — row index = (ORD − 739979) mod (row count),
+counting data rows from 0 (row 0 ran 2026-12-29; the list repeats after the last row).
+Link = https://{site}; link text = site; description verbatim. One site per edition, always the
+first block under the date heading. Do not fetch or check the site. Never skipped.
+A missing or unreadable CSV is a FAILED page.
 
 ## 1 — On This Date (WebSearch)
 Run 2–3 WebSearches: "$MD this day in history", "$MD notable births", "$MD notable deaths".
@@ -169,6 +177,9 @@ Sections in this order; an omitted section leaves no heading behind.
 
 <article class="edition" data-date="[TODAY]">
 <div class="ed-head">[LONG]</div>
+<section><h2>Rabbit Hole of the Day</h2>
+  <p><a href="https://[SITE]">[SITE]</a> &mdash; [DESCRIPTION]</p>
+</section>
 <section><h2>On This Date</h2>
   <h3>Notable Events</h3><ul>[items]</ul>
   <h3>Notable Births</h3><ul>[items]</ul>
