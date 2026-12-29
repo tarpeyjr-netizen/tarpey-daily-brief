@@ -188,21 +188,37 @@ function marketNote(ms) {
 
 // ---------- this week's fix ----------
 // jobs/rosters/today-fixes.csv: one row per Monday. A row shows every day of its week; no row, no section.
+function weekRow(file) {
+  const text = fs.readFileSync(path.join(HERE, "..", "rosters", file), "utf8");
+  const rows = text.trim().split(/\r?\n/).slice(1).map((l) =>
+    [...l.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g)].map((m) => m[1].replace(/^"|"$/g, "").replace(/""/g, '"')));
+  const i = rows.findIndex(([start]) => TODAY >= start && TODAY <= addDays(start, 6));
+  return i < 0 ? null : { row: rows[i], week: i + 1, of: rows.length };
+}
 function weeklyFix() {
   try {
-    const text = fs.readFileSync(path.join(HERE, "..", "rosters", "today-fixes.csv"), "utf8");
-    const rows = text.trim().split(/\r?\n/).slice(1).map((l) =>
-      [...l.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g)].map((m) => m[1].replace(/^"|"$/g, "").replace(/""/g, '"')));
-    const i = rows.findIndex(([start]) => TODAY >= start && TODAY <= addDays(start, 6));
-    if (i < 0) return "";
-    const [, fix, note] = rows[i];
+    const w = weekRow("today-fixes.csv");
+    if (!w) return "";
+    const [, fix, note] = w.row;
     return `<section>
 <h2>This week&rsquo;s tiny fix</h2>
 <p><strong>${esc(fix)}</strong> ${esc(note)}</p>
-<p class="muted">Week ${i + 1} of ${rows.length} &middot; from <a href="https://x.com/itsgaganrai/status/2137517252970975357">@ItsGaganRai</a></p>
+<p class="muted">Week ${w.week} of ${w.of} &middot; from <a href="https://x.com/itsgaganrai/status/2137517252970975357">@ItsGaganRai</a></p>
 </section>
 `;
   } catch (e) { gaps.push(`Weekly fix: ${e.message}`); return ""; }
+}
+function sideQuest() {
+  try {
+    const w = weekRow("today-quests.csv");
+    if (!w) return "";
+    return `<section>
+<h2>Side quest</h2>
+<p><strong>${esc(w.row[1])}</strong></p>
+<p class="muted">Week ${w.week} of ${w.of}</p>
+</section>
+`;
+  } catch (e) { gaps.push(`Side quest: ${e.message}`); return ""; }
 }
 
 // ---------- teams ----------
@@ -260,7 +276,7 @@ async function main() {
     ? `<tr><td>${esc(c.label)}</td><td class="muted" colspan="2">Unavailable</td></tr>`
     : `<tr><td>${esc(c.label)}</td><td><strong>${esc(c.title)}</strong></td><td>${esc(c.artist)}</td></tr>`);
 
-  const fixSection = weeklyFix();
+  const fixSection = weeklyFix() + sideQuest();
   const yRows = [], tRows = [], offSeason = [], noResult = [];
   for (const t of readRoster()) {
     if (!inWindow(t.season, TODAY)) { offSeason.push(t.team); continue; }

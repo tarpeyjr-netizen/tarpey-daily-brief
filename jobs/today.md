@@ -40,6 +40,11 @@ Source: jobs/rosters/today-fixes.csv (week_start, fix, note), 52 Mondays from 20
 The tool puts that week's row at the top of the page every day, Monday to Sunday. Outside
 those weeks there is no section. Nothing for the routine to fill in.
 
+## 2c — Side quest (built by the tool)
+Source: jobs/rosters/today-quests.csv (week_start, quest), 52 Mondays from 2027-01-04, already
+picked and worded in the singular. Shown under the tiny fix, same quest Monday to Sunday.
+Nothing for the routine to fill in.
+
 ## 3 — Headlines
 Replace the line `<!-- HEADLINES -->` with three top stories from the Associated Press,
 published in the last 24 hours. Pick major national or world stories. Skip sports and celebrity items.
