@@ -392,6 +392,10 @@ ${table(["Team", "Opponent", "Time / Final", "Site"], tRows, "None of your in-se
 ${offSeason.length ? `<p class="muted" style="margin-top:10px">Off-season: ${offSeason.map(esc).join(", ")}.</p>` : ""}
 </section>
 
+<!-- HEADLINES -->
+
+<!-- NUDGE -->
+
 <section>
 <h2>Entertainment</h2>
 <p class="muted">Box office: US weekend${movie.error ? "" : `, ${esc(movie.dates)}`}. Billboard charts: week of ${chartWeek ? esc(shortWeek(chartWeek)) : "the latest chart"}.</p>
@@ -405,10 +409,6 @@ ${podcastTile(podcast)}
 ${genreRows.join("\n")}
 </tbody></table></div>
 </section>
-
-<!-- HEADLINES -->
-
-<!-- NUDGE -->
 
 <section>
 <h2>Sources</h2>
