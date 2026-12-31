@@ -1,4 +1,4 @@
-<!-- build: 2026-12-24T081500Z -->
+<!-- build: 2026-12-31T081751Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,43 +7,149 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Enterprise Software Intel &mdash; The Daily Brief</title>
 <style>
-  :root { --navy:#1f3a5f; --ink:#1c2330; --muted:#6a7280; --line:#e3e6ec; --bg:#f4f6fa; --monthly-bg:#eef3fb; }
+  :root { --ink:#37352F; --muted:#787774; --line:#E9E9E7; --bg:#F7F6F3; --callout:#F1F1EF; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:900px; margin:0 auto; }
-  header { background:var(--navy); color:#fff; padding:30px 24px 26px; }
-  .back { display:inline-block; font-size:13px; color:#b9c6da; text-decoration:none; margin-bottom:14px; }
-  header h1 { font-size:25px; font-weight:700; }
-  header .sub { margin-top:6px; font-size:13.5px; color:#b9c6da; }
-  main { padding:28px 24px 56px; }
-  article.edition { margin-bottom:32px; }
-  article.edition + article.edition { border-top:3px solid var(--navy); padding-top:20px; }
-  .ed-head { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); margin-bottom:14px; }
-  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:20px; }
-  section.monthly { background:var(--monthly-bg); border-color:#c3d4ed; }
-  .monthly-rule { border:none; border-top:2px solid var(--navy); margin:8px 0 20px; opacity:.25; }
-  h2 { font-size:17px; color:var(--navy); margin-bottom:12px; }
-  h3 { font-size:15px; color:var(--ink); margin:14px 0 4px; }
-  h3:first-child { margin-top:0; }
-  p { font-size:14px; line-height:1.6; margin-bottom:8px; }
-  ul { padding-left:20px; }
-  li { font-size:14px; line-height:1.6; margin-bottom:6px; }
-  a { color:#1f5fae; }
-  .monthly-label { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; background:var(--navy); color:#fff; border-radius:4px; padding:2px 7px; margin-bottom:12px; }
-  footer { text-align:center; font-size:12px; color:var(--muted); padding:24px; border-top:1px solid var(--line); }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; line-height:1.6; }
+  .wrap { max-width:780px; margin:28px auto; background:#FFFFFF; border:1px solid var(--line); border-radius:6px; padding:32px 52px 44px; }
+  .back { display:inline-block; font-size:14px; color:var(--muted); text-decoration:none; margin-bottom:26px; }
+  .back:hover { text-decoration:underline; }
+  .page-icon { font-size:46px; line-height:1; margin-bottom:12px; }
+  h1 { font-size:34px; font-weight:700; line-height:1.2; letter-spacing:-.01em; margin-bottom:16px; }
+  .props { display:grid; grid-template-columns:120px 1fr; gap:6px 14px; font-size:14px; padding-bottom:20px; margin:0 0 22px; border-bottom:1px solid var(--line); }
+  .props dt { color:var(--muted); }
+  .callout { background:var(--callout); border-radius:4px; padding:14px 18px; font-size:15px; margin-bottom:24px; }
+  .ed-head { font-size:14px; font-weight:600; color:var(--muted); margin-bottom:12px; }
+  section { padding:6px 0 18px; margin-bottom:16px; border-bottom:1px solid var(--line); }
+  h2 { font-size:22px; font-weight:700; line-height:1.3; margin:20px 0 10px; }
+  h3 { font-size:16px; font-weight:700; margin:18px 0 4px; }
+  p { font-size:15px; margin-bottom:8px; }
+  ul { padding-left:22px; }
+  li { font-size:15px; margin-bottom:8px; }
+  a { color:inherit; text-decoration:underline; text-decoration-color:#B4B2AC; text-underline-offset:2px; overflow-wrap:anywhere; }
+  a:hover { text-decoration-color:var(--ink); }
+  ul.checklist { list-style:none; padding:0; }
+  ul.checklist label { display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
+  ul.checklist input { flex:none; width:16px; height:16px; margin-top:4px; accent-color:#787774; }
+  .table-scroll { overflow-x:auto; margin:6px 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  td:first-child { white-space:nowrap; }
+  article.edition { margin-top:26px; }
+  th { color:var(--muted); font-weight:500; background:#FBFBFA; }
+  .tag, .group-label { display:inline-block; font-size:12px; line-height:1.5; padding:0 7px; border-radius:3px; margin-right:4px; white-space:nowrap; }
+  .t-red { background:#FBE4E4; color:#6E3630; } .t-orange { background:#FAEBDD; color:#6B4420; }
+  .t-yellow { background:#FBF3DB; color:#5F4A1E; } .t-green, .g-secondary { background:#DDEDEA; color:#2B4F44; }
+  .t-blue, .g-primary { background:#DDEBF1; color:#28495C; } .t-purple { background:#EAE4F2; color:#4B3866; }
+  .g-tertiary { background:#FBF3DB; color:#5F4A1E; }
+  .muted { color:var(--muted); font-size:14px; }
+  details { border-bottom:1px solid var(--line); padding:10px 0; }
+  summary { cursor:pointer; font-size:15px; font-weight:600; }
+  details > *:not(summary) { margin-top:12px; }
+  details section:last-child { border-bottom:0; }
+  .cover-frame { margin:4px 0 26px; }
+  .cover-frame img { display:block; width:220px; max-width:100%; border:1px solid var(--line); border-radius:4px; }
+  footer { font-size:13px; color:var(--muted); margin-top:26px; }
+  @media (max-width:640px) { .wrap { margin:0; border:0; border-radius:0; padding:22px 18px 36px; } h1 { font-size:28px; } .props { grid-template-columns:96px 1fr; } }
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<div class="wrap">
+<header>
 <a class="back" href="/">&larr; Back to dashboard</a>
+<div class="page-icon" aria-hidden="true">🏢</div>
 <h1>Enterprise Software Intel</h1>
-<div class="sub">Latest: December 24, 2026 &middot; showing the last 8 days</div>
-</div></header>
-<main class="wrap">
+<dl class="props">
+<dt>Date</dt><dd>Thursday, December 31, 2026</dd>
+<dt>Page type</dt><dd><span class="tag t-blue">Weekly digest</span></dd>
+<dt>Coverage</dt><dd>December 24&ndash;31, 2026</dd>
+</dl>
+</header>
+<main>
+<div class="callout"><strong>Main takeaway:</strong> SAP&rsquo;s AI is reaching customers more slowly than they planned. A year-end SAPinsider survey found 16% running Joule or embedded AI, against 38% who expected to. SAP has also extended free use of custom Joule agents to March 31, 2027, so there is still time to test before paying.</div>
+<h2>To read or act on</h2>
+<ul class="checklist"><li><label><input type="checkbox"><span><strong>Today:</strong> claim the <a href="https://learning.sap.com/joule-studio-certification">free Joule Studio certification voucher</a>. You then have until Jan 31 to finish the exam.</span></label></li>
+<li><label><input type="checkbox"><span><strong>Today:</strong> if you hold a ServiceNow CIS certification, check whether the <a href="https://www.servicenow.com/community/training-and-certifications/cis-data-foundations-exam-first-attempt-free-until-december-31/ba-p/3566102">CIS-Data Foundations requirement</a> applies to you.</span></label></li>
+<li><label><input type="checkbox"><span>If you use Citrix Endpoint Management cloud, <a href="https://cyberscoop.com/citrix-endpoint-management-cloud-breach-cve-2026-90436-apache-axis/">replace every credential and key stored there</a>.</span></label></li>
+<li><label><input type="checkbox"><span>If outside tools pull SAP data over ODP-RFC, <a href="https://erp.today/sap-odp-rfc-opt-out-end-2027/">install the June patch and run SAP&rsquo;s self-assessment</a>.</span></label></li>
+<li><label><input type="checkbox"><span>Find Salesforce integrations that use the <a href="https://achieva.ai/blogs/salesforce-spring-27-release/">OAuth username-password or user-agent flow</a>. Both stop working on Feb 20.</span></label></li></ul>
+<h2>Dates ahead</h2>
+<div class="table-scroll"><table><thead><tr><th>Date</th><th>What changes</th></tr></thead><tbody><tr><td>Dec 31</td><td>S/4HANA 2021 maintenance, the Joule Studio voucher offer and the ServiceNow CIS-DF window all end</td></tr>
+<tr><td>Jan 1</td><td>Copilot Credit packs rise to $250; JD Edwards application updates become 64-bit only</td></tr>
+<tr><td>Jan 4</td><td>Dynamics 365 agents start moving to task-based credit billing</td></tr>
+<tr><td>Feb 1</td><td>Most generative AI features that now need SAP AI Units move into Base AI</td></tr>
+<tr><td>Feb 20</td><td>Two Salesforce OAuth flows retire</td></tr>
+<tr><td>Mar 31</td><td>Free runtime for custom Joule Studio agents ends</td></tr></tbody></table></div>
+<article class="edition" data-date="2026-12-31">
+<div class="ed-head">Enterprise Software Intel &mdash; Week of December 31, 2026</div>
+<section>
+<h2>Platform News</h2>
+<h3>S/4HANA <span class="tag t-orange">Deadline</span> <span class="tag t-red">Security</span></h3>
+<p>SAP extended the <a href="https://erp.today/sap-odp-rfc-opt-out-end-2027/">opt-out for third-party ODP-RFC data extraction</a> by a year, to Dec 31, 2027. You need the June 9 security patch to use it, and future support packages will enforce the block automatically. Separately, <a href="https://itaa.com/insights/sap-s-4hana-2026-deadlines-credits-and-customer-risk/">S/4HANA 2021 support ends today</a>, with no extended maintenance.</p>
+<h3>Joule <span class="tag t-purple">Pricing</span></h3>
+<p><strong>Correction to last week:</strong> we said the free Joule Studio runtime ends this month. SAP&rsquo;s <a href="https://d.dam.sap.com/x/bpKWpah/SAP_Business_AI_Commercial_Model_2026-12-16.pdf">Dec 16 commercial model paper</a> now says custom agents run free in production through March 31, 2027, as do Joule Work and Joule&rsquo;s own assistants and agents. SAP&rsquo;s October material gave December, so get the date in writing.</p>
+<h3>SAP Analytics Cloud </h3>
+<p>No product news found. SAC remains a core product under the planned Pigment deal. Customers on the older BPC planning tool should check their version, because <a href="https://erp.today/sap-pigment-acquisition-bpc-maintenance-deadlines/">maintenance dates differ</a>: BPC 10.1 for NetWeaver runs to the end of 2027, while the Microsoft version ended in June.</p>
+<h3>SAP Integration Suite </h3>
+<p>No release found this week. SAP plans to add <a href="https://www.sap.com/topics/events/teched/innovation-news-guide-2026">generation of integrations from sample payload files</a> in Q1 2027.</p>
+<h3>SAP Build </h3>
+<p>No news found. Watch SAP Community for the February move of AI features into Base AI, which may change what Build customers pay for.</p>
+<h3>WalkMe <span class="tag t-blue">Release</span></h3>
+<p>On Dec 28 WalkMe <a href="https://megachangelog.com/changes/walkme/q4-2026-enhancements-for-sap-d2e620e">redesigned the Smart Walk-Thru map</a> with grouped steps and less clutter. Legacy Funnel custom reports reach end of life in Q1 2027, so move them to Flow Report by User ID.</p>
+<h3>Signavio </h3>
+<p>No release found. We still can&rsquo;t confirm that the redesigned Process Modeler, planned for December, has shipped.</p>
+<h3>LeanIX </h3>
+<p>No news found. Watch the <a href="https://roadmap.leanix.net/">public roadmap</a>.</p>
+<h3>BTP </h3>
+<p>From Feb 1, <a href="https://d.dam.sap.com/x/bpKWpah/SAP_Business_AI_Commercial_Model_2026-12-16.pdf">most generative AI features that now need AI Units move into Base AI</a>, which comes with every SAP cloud subscription. Hold off on buying AI Units until you know which features you would still pay for.</p>
+<h3>IBP </h3>
+<p>No news found. Release 2702 is due in February.</p>
+<h3>BRIM </h3>
+<p>No news found. Monitor the <a href="https://support.sap.com/en/product/onboarding-resource-center/brim.html">BRIM resource center</a>.</p>
+<h3>Cloud ALM </h3>
+<p>No news found. The <a href="https://news.sap.com/2026/12/whats-new-in-sap-services-and-support-ai/">Dec 9 services update</a> is still the latest.</p>
+<h3>Salesforce <span class="tag t-orange">Deadline</span></h3>
+<p>Spring &rsquo;27 starts with <a href="https://achieva.ai/blogs/salesforce-spring-27-release/">preview sandboxes around Jan 9</a>. Production upgrades follow in January and February, depending on your instance. Two things break: the OAuth username-password and user-agent flows retire on Feb 20, and Salesforce to Salesforce sharing stops when your org upgrades. Older integrations are the most likely to be affected.</p>
+<h3>ServiceNow <span class="tag t-yellow">Legal</span></h3>
+<p>Law firms are recruiting investors for a <a href="https://www.globenewswire.com/news-release/2026/12/29/3428306/1087/en/investor-alert-pomerantz-law-firm-reminds-investors-with-losses-on-their-investment-in-servicenow-inc-of-class-action-lawsuit-and-upcoming-deadlines-now.html">securities class action</a>. It alleges ServiceNow hid that renewals had been pulled forward from Q4 into Q3. Shares fell 27% on Oct 29 after earnings. The claims are unproven. We found no product news this week.</p>
+<h3>Workday </h3>
+<p>No news found since the Dec 9 Stellantis announcement. Watch the <a href="https://newsroom.workday.com/press-releases">newsroom</a> for the Honeydew deal, expected to close by Jan 31.</p>
+<h3>Microsoft 365 <span class="tag t-purple">Pricing</span></h3>
+<p>The <a href="https://opusmeum.net/news/copilot-credits-purchasing-changes-2027/">Copilot Credit pack increase</a> from $200 to $250 a month takes effect tomorrow for new purchases and renewals. Existing commitments keep their terms. For compliance teams, Microsoft clarified that <a href="https://kbworks.eu/microsoft-roadmap-messagecenter-and-blogs-updates-from-22-12-2026/">Purview eDiscovery direct exports expire after 14 days</a>, including older ones, so download anything you need.</p>
+<h3>Databricks <span class="tag t-blue">Release</span></h3>
+<p>The <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december.md">release notes</a> add two items now generally available: cross-workspace access rules (Dec 28) and the Outlook connector for Lakeflow Connect (Dec 27). A new account-wide setting also limits what workspace admins can do (Dec 22). Two DeepSeek V4.1 Flash models retire on Jan 22 and Feb 19.</p>
+</section>
+<section><h2>AI in the Enterprise</h2>
+<ul><li><strong>SAP customers:</strong> AI of any kind is in production at <a href="https://erp.today/sap-strategy-confidence-falls-ai-plans-slip/">46% of surveyed organizations, up from 30%</a> in March, even though Joule fell well short of plan.</li>
+<li><strong>Dynamics 365:</strong> agents move to <a href="https://erp.today/dynamics-365-agent-budgeting-copilot-credits/">credits based on task complexity</a> from Jan 4. Microsoft estimates 70 to 75 credits for the Payables Agent to handle a one- or two-line invoice. Prepaid credits don&rsquo;t cap spending, so set monthly limits.</li>
+<li><strong>Copilot:</strong> a Microsoft-built model, <a href="https://kbworks.eu/microsoft-roadmap-messagecenter-and-blogs-updates-from-22-12-2026/">MAI Work Flash</a>, is appearing in the Copilot Chat model picker for North American Frontier users. Admins can&rsquo;t turn it off.</li>
+<li><strong>Hype vs. reality:</strong> SAP counts more than 200 agents as generally available, but only <a href="https://erp.today/sap-strategy-confidence-falls-ai-plans-slip/">13% of respondents are very confident</a> in their SAP strategy, down from 38% in March. More agents have not meant more adoption. Several vendors sponsored the survey, but its results don&rsquo;t flatter them.</li></ul></section>
+<section><h2>Implementation Wins &amp; Losses</h2>
+<p class="muted">A quiet holiday week. We found no newly reported major failure or lawsuit over a rollout.</p>
+<ul><li><strong>S/4HANA adoption:</strong> <a href="https://erp.today/sap-strategy-confidence-falls-ai-plans-slip/">71% of surveyed organizations have adopted it, up from 59%</a> in March. Private Edition accounts for almost all of the gain.</li>
+<li><strong>CRMA Aero Repair / IFS:</strong> the Air France-KLM engine repair unit <a href="https://erp.today/crma-plans-ifs-intelligence-for-aircraft-engine-repair-operations/">plans to add IFS Intelligence</a> to flag engines at risk of missing contract dates. There is no trial date or result yet.</li>
+<li><strong>Precision Polymer Engineering / Aptean:</strong> reports <a href="https://erp.today/precision-polymer-reports-95-to-97-availability-after-maintenance-relaunch/">95% to 97% asset availability</a> after relaunching maintenance software that had sat partly set up for about two and a half years. It gave no earlier figure to compare.</li></ul></section>
+<section><h2>Threats &amp; Risks</h2>
+<ul><li><strong>Citrix Endpoint Management:</strong> an attacker used an Apache Axis 1.x flaw (CVE-2026-90436) on Dec 24 to <a href="https://cyberscoop.com/citrix-endpoint-management-cloud-breach-cve-2026-90436-apache-axis/">copy customer databases, backups and credentials</a>. Axis 1.x is no longer maintained, so <a href="https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261230">check any older product that embeds it</a>.</li>
+<li><strong>Exchange Server:</strong> we found <a href="https://www.truesec.com/hub/blog/microsoft-exchange-server-vulnerability-actively-exploited-cve-2026-145693">no permanent patch yet</a> for the exploited CVE-2026-145693. Confirm that Microsoft&rsquo;s mitigation is actually in place.</li>
+<li><strong>New exploited flaws:</strong> CISA <a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html">added four on Dec 29</a>, including two in the GLPI IT service desk and its plugins, and the one behind the W3C breach. Federal agencies have until Jan 1.</li>
+<li><strong>JD Edwards:</strong> 32-bit systems keep running but <a href="https://erp.today/oracle-moves-jd-edwards-application-updates-to-64-bit-only/">get no new application updates after today</a>. Moving the Deployment Server to 64-bit first is a workable interim step.</li>
+<li><strong>SAP &ldquo;Project Granite&rdquo;:</strong> we found <a href="https://securitybridge.com/blog/sap-project-granite-incident/">no new SAP disclosure</a> this week about the November GitHub incident.</li></ul></section>
+<section><h2>YouTube Picks</h2>
+<h3><a href="https://www.youtube.com/watch?v=svkULFJDUgc">CMDB success advisor for SAM (Software Asset Management)</a></h3><p><strong>ServiceNow Community</strong> &mdash; Shows how to find the data quality problems that undermine software asset management (Dec 23).</p>
+<h3><a href="https://www.youtube.com/watch?v=gt58dZM2kcU">Microsoft Execution Containers | Security and Controls</a></h3><p><strong>Microsoft Mechanics</strong> &mdash; Explains how to limit which files and networks a local AI agent can reach on Windows PCs (Dec 14).</p>
+<h3><a href="https://www.youtube.com/watch?v=bjIykKnYyhk">Unity Gateway Insights: How to find hidden AI costs</a></h3><p><strong>Databricks</strong> &mdash; Uses Databricks&rsquo; own AI usage to show where the money goes, which is timely given January&rsquo;s pricing changes (Dec 11).</p>
+</section>
+<section><h2>Training &amp; Certification Finds</h2>
+<ul><li><strong>SAP:</strong> <a href="https://learning.sap.com/joule-studio-certification">free Joule Studio vouchers</a> must be claimed today and used by Jan 31.</li>
+<li><strong>ServiceNow:</strong> community posts say holders of affected CIS certifications must pass CIS-Data Foundations by today or those certifications expire. The <a href="https://www.servicenow.com/community/training-and-certifications/cis-data-foundations-exam-first-attempt-free-until-december-31/ba-p/3566102">free first attempt</a> also ends today. Sources disagree on whether registering in time is enough, so check your own record.</li>
+<li><strong>Microsoft:</strong> <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-for-sap-workloads-specialty/">AZ-120 (Azure for SAP Workloads)</a> updates on Jan 12. A third-party tracker also lists <a href="https://www.certmonster.net/certification-changes/">January updates to DP-900, DP-800 and SC-200</a>.</li></ul></section>
+</article>
+<h2>Older editions</h2>
+<details><summary>Week of, December 24, 2026</summary>
 <article class="edition" data-date="2026-12-24">
 <div class="ed-head">Enterprise Software Intel &mdash; Week of December 24, 2026</div>
 <section>
-<h2>🏢 Platform News</h2>
+<h2>Platform News</h2>
 <h3>S/4HANA</h3>
 <p>SAP will <a href="https://erp.today/sap-retires-over-50-services-offerings/">retire more than 50 legacy services offerings in January 2027</a> and replace them with 28 scoped engagements under six journeys, including New Implementation, Conversion and Migration. If you have a statement of work in draft, check that its service still exists.</p>
 <h3>Joule</h3>
@@ -79,119 +185,42 @@
 <h3>Databricks</h3>
 <p>Databricks raised <a href="https://techfundingnews.com/databricks-lands-4b-at-236b-valuation-to-build-the-ai-agent-layer-for-enterprise-data/">$4 billion at a $236 billion valuation</a> (Dec 17), reported a run-rate above $8 billion, and is open-sourcing Unity Ontology. The <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december.md">release notes</a> add default-on detection and revocation of leaked tokens (Dec 19) and GA of the Oracle CDC connector for Lakeflow Connect (Dec 22).</p>
 </section>
-<section><h2>🤖 AI in the Enterprise</h2><ul>
+<section><h2>AI in the Enterprise</h2><ul>
 <li><strong>Kyndryl</strong> is <a href="https://erp.today/kyndryl-evaluates-sap-in-application-ai-agents/">evaluating SAP&rsquo;s in-application agents on its own operations</a>, judged on measurable business value. It has not named the agents or given a timeline.</li>
 <li>SAP&rsquo;s Advanced Success Plan now lists <a href="https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/">17 AI services, up from 12</a>. One activates agents on on-premise ECC, but only for RISE customers with an eligible contract.</li>
 <li>AI metering is spreading: SAP AI Units for custom agents, higher Copilot Credit prices, and Databricks&rsquo; <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december.md">request-level AI cost tracking</a> (Beta).</li>
 <li><strong>Hype vs. reality:</strong> In a <a href="https://techstrong.ai/ai-governance/survey-surfaces-lots-more-focus-on-reining-in-ai-costs/">Broadcom-sponsored survey of 409 finance and tech leaders</a> (Dec 21), 60% have agents in production, but only 54% track AI ROI and 49% feel confident explaining AI spend to their board. It is a vendor survey, but the gap is believable.</li>
 </ul></section>
-<section><h2>✅ Implementation Wins &amp; Losses</h2><ul>
+<section><h2>Implementation Wins &amp; Losses</h2><ul>
 <li><strong>Kyndryl / SAP Cloud ERP Private</strong>: Completed <a href="https://erp.today/kyndryl-evaluates-sap-in-application-ai-agents/">upgrades of S/4HANA and Master Data Governance to 2025 releases</a> and BW to 2023.</li>
 <li><strong>State of Illinois / SAP</strong>: The <a href="https://erp.today/build-for-the-audit-before-you-build-the-system-lessons-from-adapting-a-certified-sap-child-support-system-for-illinois/">EPIC child support system went live Oct 7</a>, adapted from Florida&rsquo;s certified SAP system. Federal certification is still ahead.</li>
 <li><strong>Philips / S/4HANA / J.P. Morgan</strong>: Connecting the ERP to bank reporting APIs <a href="https://sapinsider.org/articles/philips-jp-morgan-sap-cash-pooling/">saves about 700 hours a year</a> of manual treasury work, according to the bank&rsquo;s own case study.</li>
 <li><strong>Thomas Cavanagh Construction / Palantir</strong>: The Ottawa contractor plans to <a href="https://erp.today/construction-firm-plans-erp-exit-as-it-builds-on-palantir/">shut down its ERP by the end of 2027</a> and run procurement, payroll and job costing on Foundry. The general ledger stays separate.</li>
 <li><strong>Zimmer Biomet v. Deloitte / S/4HANA</strong> (ongoing): The suit seeks at least $172 million. <a href="https://reflektlab.ai/blog/erp-implementation-failure/">No ruling had been found as of November</a>, and the claims are unproven.</li>
 </ul></section>
-<section><h2>⚠️ Threats &amp; Risks</h2><ul>
+<section><h2>Threats &amp; Risks</h2><ul>
 <li><strong>ServiceNow zero-day</strong>: CISA added <a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html">CVE-2026-138442</a> to its exploited list on Dec 22 and gave federal agencies until Dec 25 to patch. Self-hosted customers should not wait until after the holidays.</li>
 <li><strong>SAP &ldquo;Project Granite&rdquo;</strong>: Four weeks on, we found no public list of affected repositories or products. Experts advise customers to <a href="https://erp.today/after-saps-github-incident-security-experts-outline-practical-steps-customers-can-take/">inventory components, verify updates through official sources and keep patching</a>.</li>
 <li><strong>Microsoft Exchange</strong>: An exploited flaw, CVE-2026-145693, <a href="https://www.computerworld.com/article/4260390/december-2026-patch-tuesday-1513-cves-1-exploited-1-on-cisas-list.html">had no patch in December&rsquo;s Patch Tuesday</a>. Apply Microsoft&rsquo;s interim mitigation.</li>
 <li><strong>Oracle</strong>: Its restructuring may now cost <a href="https://erp.today/oracle-now-expects-restructuring-to-cost-up-to-2-8-billion-cites-ai-adoption/">up to $2.8 billion</a>, and headcount was down about 21,000 in the year to May. Customers should watch support quality and account-team turnover.</li>
 <li><strong>Planning market consolidation</strong>: ServiceNow, Snowflake and Uber are <a href="https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/">Pigment customers</a>. Non-SAP shops should ask for neutrality commitments before renewing.</li>
 </ul></section>
-<section><h2>▶️ YouTube Picks</h2>
+<section><h2>YouTube Picks</h2>
 <h3><a href="https://www.youtube.com/watch?v=8nKFYzB_1qE">Joule: Your AI Layer Across SAP</a></h3><p><strong>SAP Community</strong> &mdash; Explains the difference between Joule Base, Joule Work and Joule Studio, and which one fits which customer (Dec 16).</p>
 <h3><a href="https://www.youtube.com/watch?v=sYR5W5O7dDg">AIforce AMA: Connect Your Coding Agent to Salesforce with MCP</a></h3><p><strong>Salesforce Developers</strong> &mdash; Shows how to connect a coding agent to your org through the now-GA Salesforce MCP Server (Dec 18).</p>
 <h3><a href="https://www.youtube.com/watch?v=NU3Q7jD7X7E">How Autopilot Runs: Agent 365 Identity and Cloud Compute</a></h3><p><strong>Microsoft Mechanics</strong> &mdash; Covers how an always-on Copilot agent gets its own identity, which matters for access reviews (Dec 18).</p>
 </section>
-<section><h2>🎓 Training &amp; Certification Finds</h2><ul>
+<section><h2>Training &amp; Certification Finds</h2><ul>
 <li><strong>SAP:</strong> Last week to claim the <a href="https://learning.sap.com/joule-studio-certification">free Joule Studio certification voucher</a>. Claim it by Dec 31 and finish the exam by Jan 31, 2027. Free <a href="https://learning.sap.com/live-sessions/quick-start-to-the-new-joule-studio-certification">quick-start prep sessions</a> are also available.</li>
 <li><strong>Microsoft:</strong> The English <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-for-sap-workloads-specialty/">Azure for SAP Workloads (AZ-120)</a> certification updates on Jan 12, 2027. If you are nearly ready, sit the exam before then.</li>
 <li><strong>Salesforce:</strong> 24 certifications retire on Feb 1, 2027. They stay on your profile, but <a href="https://dailydebian.com/blogs/it-certification-news/it-certification-deadlines-january-march-2027">certificates can&rsquo;t be downloaded after that date</a>, so save yours now.</li>
 <li><strong>ServiceNow:</strong> Third-party guides disagree on the Dec 31 <a href="https://nowben.com/servicenow-certification-updates-crma-data-foundations-and-archx/">CIS-Data Foundations deadline</a> we listed last week, and we found no official confirmation. If you hold a CIS certification, check with ServiceNow University before Dec 31.</li>
 </ul></section>
 </article>
-<article class="edition" data-date="2026-12-17">
-<div class="ed-head">Enterprise Software Intel &mdash; Week of December 17, 2026</div>
-<section>
-<h2>🏢 Platform News</h2>
-<h3>S/4HANA</h3>
-<p>Two more RISE and Cloud ERP wins landed this week. <a href="https://news.sap.com/2026/12/meyer-turku-sets-course-for-sap-cloud-erp/">Meyer Turku</a> (Dec 15) will move on-premise SAP ERP to SAP Cloud ERP Private in 2027, with IBM leading. <a href="https://news.sap.com/2026/12/ceec-moves-to-sap-cloud-erp-sap-grow-fast/">CEEC Brazil</a> (Dec 14) became Brazil&rsquo;s first GROW Fast customer. ERP Today <a href="https://erp.today/sap-maps-ai-tools-across-s-4hana-migration-phases/">maps SAP&rsquo;s AI tools to each migration phase</a> (Dec 11). The ABAP Custom Code Migration Agent is already in Joule for Developers, but the Process Consulting Agent was only previewed at TechEd. ERP Today also says to confirm availability with SAP before counting on the savings.</p>
-<h3>Joule</h3>
-<p>SAP&rsquo;s <a href="https://www.sap.com/topics/events/sapphire/innovation-news-guide-2026">Sapphire innovation guide</a> still plans general availability of Joule Work and Joule A2A for Q4 2026. We found no GA announcement as of Dec 17, so check news.sap.com and SAP for Me before year-end. Joule is also turning up in customer projects: CEEC uses it alongside an invoice agent, and <a href="https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/">Enercon</a> is adding it to SuccessFactors ESM ticket routing.</p>
-<h3>SAP Analytics Cloud</h3>
-<p>No news this week. The next item to watch is the Q1 2027 wave on the <a href="https://www.sap.com/canada/products/data-cloud/cloud-analytics/release-highlights.html">release highlights page</a>.</p>
-<h3>SAP Integration Suite</h3>
-<p>No news this week, and the PI/PO migration agent planned for Q4 has still not been confirmed. The <a href="https://assets.dm.ux.sap.com/sap-user-groups/pdfs/260728_sap_integration_suite_monthly_update.pdf">SAP user-group monthly updates</a> are the best place to track it.</p>
-<h3>SAP Build</h3>
-<p>Quiet this week. The free Joule Studio certification offer (below) expires Dec 31. Watch SAP Community for Joule Studio agent-builder updates.</p>
-<h3>WalkMe</h3>
-<p>No news this week. Phase one of the Learning Arc&ndash;SuccessFactors integration is still due in Q4. Check WalkMe&rsquo;s <a href="https://support.walkme.com/?p=137465">2026 release notes</a> for it.</p>
-<h3>Signavio</h3>
-<p>No product release this week. In SAP&rsquo;s migration tool map, <a href="https://erp.today/sap-maps-ai-tools-across-s-4hana-migration-phases/">Signavio Process Intelligence is the discovery step</a>: it maps order-to-cash and procure-to-pay processes in ECC before the move. SAP gives no current availability for the AI features in that map.</p>
-<h3>LeanIX</h3>
-<p>No news this week. Watch the signavio.com and LeanIX release blogs for a year-end drop on AI agent inventory and governance.</p>
-<h3>BTP</h3>
-<p>The open question for BTP is the GitHub source-code incident (&ldquo;Project Granite,&rdquo; see Threats). ERP Today&rsquo;s Patch Day analysis says Kyma Runtime customers must <a href="https://erp.today/sap-december-2026-patch-day-github-incident/">rebuild or upgrade per the notes</a> and should not hold patches back over the unconfirmed risk.</p>
-<h3>IBP</h3>
-<p><a href="https://leverx.com/de/blog/was-ist-sap-ibp">Release 2611</a> is the current version, shipped at the end of October. It is a good time to check whether your time-series integration still relies on CI-DS, which is no longer offered to new IBP customers. Expect the 2702 notes on the SAP Help Portal in February.</p>
-<h3>BRIM</h3>
-<p>No news this week. Monitor the <a href="https://support.sap.com/en/product/onboarding-resource-center/brim.html">BRIM onboarding resource center</a>.</p>
-<h3>Cloud ALM</h3>
-<p>SAP counts <a href="https://erp.today/sap-maps-ai-tools-across-s-4hana-migration-phases/">seven Joule migration assistants in Cloud ALM</a>. Four are in early-adopter access: Business Configuration, Custom Code, Data Management and Test Management. Three are still planned: System Analysis, Project Management and Rollout.</p>
-<h3>Salesforce</h3>
-<p><a href="https://www.salesforce.com/news/stories/salesforce-in-claude-ga-announcement/">Salesforce in Claude is now generally available</a> (Dec 15) and now covers Marketing, Revenue and Commerce as well as Sales. It adds Agent Identity and a beta of Agent Tracing, and it runs on Claude Team and Enterprise plans. Each skill set requires a Salesforce license, and Salesforce says pricing &ldquo;may change.&rdquo; That makes three assistant-native front ends in three weeks, after ChatGPTforce and Geminiforce. Separately, SharkNinja began a <a href="https://www.salesforce.com/news/stories/sharkninja-agentforce-live-video-voice-guidance/">limited pilot of live video and voice guidance on Agentforce</a> (Dec 14).</p>
-<h3>ServiceNow</h3>
-<p>On Dec 9 ServiceNow released the <a href="https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-releases-open-source-Craft-Sharing-Protocol-that-enables-enterprises-to-get-smarter-as-their-people-and-AI-agents-solve-problems/default.aspx">open-source Craft Sharing Protocol</a>. It captures human-approved fixes worked out with AI agents so other people and agents can reuse them. The spec is at an early v0.19, with 29 pilot partners including Accenture, Google Cloud and IBM. A day earlier it announced a <a href="https://finviz.com/news/431474/cryptographic-resilience-becomes-a-governed-enterprise-workflow-with-the-servicenow-super-intelligence-control-tower">post-quantum cryptography workflow</a>, which is not due until Q1 2027.</p>
-<h3>Workday</h3>
-<p>Nothing new since the Stellantis go-live (Dec 9, covered last week). Next to watch are the Honeydew deal closing and the GA of Workday GO for Financials. Track both in the <a href="https://newsroom.workday.com/press-releases?l=10">newsroom</a>.</p>
-<h3>Microsoft 365</h3>
-<p>The <a href="https://learn.microsoft.com/en-us/microsoft-365-copilot/release-notes">Dec 15 release notes</a> add these changes:</p>
-<ul>
-<li>A Dynamics 365 Sales plugin is installed by default in Copilot Cowork.</li>
-<li>Researcher can export reports to PowerPoint and PDF.</li>
-<li>Copilot Studio workflows support MCP-compliant tools.</li>
-<li>A SharePoint heatmap shows which sites agents access.</li>
-<li>The Salesforce CRM connector supports custom fields, and new connectors cover Trello and Zendesk.</li>
-</ul>
-<p>Frontier public previews now cover Outlook, OneDrive, SharePoint and Teams under one enrollment.</p>
-<h3>Databricks</h3>
-<p>The <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december.md">December release notes</a> show steady progress. Genie Ontology has been renamed Unity Ontology and is now exposed to outside agents through MCP (Dec 15). Lakehouse Real-Time entered Public Preview and Ontology Manager reached GA (Dec 16). Search optimization reached GA, and request-level AI cost tracking entered Beta (Dec 17). ServiceNow notification destinations are also GA.</p>
-</section>
-<section><h2>🤖 AI in the Enterprise</h2><ul>
-<li>Salesforce&rsquo;s <a href="https://www.salesforce.com/news/stories/salesforce-in-claude-ga-announcement/">CRM inside Claude</a> is now GA, and Microsoft is putting <a href="https://learn.microsoft.com/en-us/microsoft-365-copilot/release-notes">Dynamics CRM context into Copilot Cowork</a> by default. Vendors are competing to supply business context to AI assistants, not to own the interface.</li>
-<li>Databricks and Microsoft both shipped MCP support this week, through <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december.md">Unity Ontology</a> and Copilot Studio workflows. MCP is quickly becoming the standard way agents connect to business tools and data.</li>
-<li>Agent governance is now built into the products: Salesforce&rsquo;s Agent Identity, Microsoft&rsquo;s agent-access heatmap, and ServiceNow&rsquo;s human-approved <a href="https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-releases-open-source-Craft-Sharing-Protocol-that-enables-enterprises-to-get-smarter-as-their-people-and-AI-agents-solve-problems/default.aspx">CSP</a>.</li>
-<li><strong>Hype vs. reality:</strong> In the <a href="https://sapinsider.org/press-releases/cloud-erp-2026-report-press-release/">SAPinsider Cloud ERP 2026 report</a> (Dec 3), 83% say clean core matters for the Autonomous Enterprise, but only 19% use it in a current project. The share calling Cloud ERP core to strategy fell from 34% to 16%. SharkNinja&rsquo;s much-promoted video agent is a <a href="https://www.salesforce.com/news/stories/sharkninja-agentforce-live-video-voice-guidance/">pilot with no metrics yet</a>.</li>
-</ul></section>
-<section><h2>✅ Implementation Wins &amp; Losses</h2><ul>
-<li><strong>Enercon / SAP SuccessFactors ESM</strong>: <a href="https://news.sap.com/2026/12/hr-service-delivery-enercon-enterprise-service-management-journey/">Employee Central and ESM went live at the same time in 35 countries</a>. Before the project, only about 12% of Enercon&rsquo;s countries had any HR ticketing.</li>
-<li><strong>CEEC Brazil / SAP Cloud ERP</strong>: <a href="https://news.sap.com/2026/12/ceec-moves-to-sap-cloud-erp-sap-grow-fast/">Seven legal entities went live in 12 weeks</a> (on Aug 3) with partner Exed. An invoice agent handles Brazil&rsquo;s tax reform.</li>
-<li><strong>Meyer Turku / RISE with SAP / IBM</strong>: The project is a <a href="https://news.sap.com/2026/12/meyer-turku-sets-course-for-sap-cloud-erp/">carve-out from Meyer Werft</a> with migration planned for 2027. Carve-outs combined with ERP moves are a common source of schedule slips.</li>
-<li><strong>Australian Department of Infrastructure</strong> is <a href="https://erp.today/australian-department-replaces-sap-ecc6-workday-servicenow/">replacing SAP ECC6 with Workday and ServiceNow</a> under a $38.8M Accenture deal (August, older). It is a reminder that the 2027 deadline also drives some customers away from SAP.</li>
-<li><strong>Deployment-model paralysis</strong>: Choosing between greenfield, brownfield and selective is now the <a href="https://sapinsider.org/press-releases/cloud-erp-2026-report-press-release/">top Cloud ERP challenge (41%, up from 20%)</a>.</li>
-</ul></section>
-<section><h2>⚠️ Threats &amp; Risks</h2><ul>
-<li><strong>SAP &ldquo;Project Granite&rdquo;</strong>: SAP confirmed a security incident on Nov 27. Press reports say stolen employee GitHub tokens were used to copy and alter source code. As of <a href="https://erp.today/sap-december-2026-patch-day-github-incident/">ERP Today&rsquo;s Dec 11 update</a>, SAP had not said whether any code shipped to customers was affected. Recommended steps are to pin versions, verify the integrity of updates, and log recent installs. Read the <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-sap-source-code-token-compromise-20261129/">CSA research note</a> as well.</li>
-<li><strong>SAP customer frustration</strong>: German trade press reports <a href="https://www.channelpartner.de/article/4258991/sap-kunden-beklagen-nach-cybervorfall-storungen-und-mangelhafte-kommunikation.html">disruptions and poor communication</a> after the incident. DSAG is asking when SAP knew about it and which software shipped in that window.</li>
-<li><strong>Wider OAuth exposure</strong>: Salesforce in Claude, ChatGPTforce and Geminiforce all connect CRM data to outside AI tools. The 2026 Salesforce breaches <a href="https://salesforceben.com/salesforce-hacks-2026-everything-we-know-so-far">came through third-party connections and misconfiguration</a>, so review connected-app scopes before you enable these.</li>
-<li><strong>Model and API churn</strong>: Databricks <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december.md">retired GPT-5, GPT-5 mini and nano</a> (Dec 11) and dropped the <code>all-apis</code> OAuth scope from its UI (Dec 17). Agents pinned to specific models need a replacement plan.</li>
-<li><strong>Consumption-pricing lock-in</strong>: Forrester argues that <a href="https://www.forrester.com/blogs/2026-h1-enterprise-software-earnings-reveal-a-new-vendor-power-play/">consumption pricing is becoming the new floor for renewals</a>. Budget for it before 2027 renewals.</li>
-</ul></section>
-<section><h2>▶️ YouTube Picks</h2>
-<h3><a href="https://www.youtube.com/watch?v=lbMCBJsaERk">Build, Deploy, and Debug Agentforce Agents with Claude Code</a></h3><p><strong>Salesforce Developers</strong> &mdash; Builds a complete Agentforce agent from Claude Code, a practical companion to this week&rsquo;s Salesforce-in-Claude GA.</p>
-<h3><a href="https://www.youtube.com/watch?v=_0vlTquuTrs">Agentforce NOW codeLive: Connect Claude to Headless 360 with Salesforce Hosted MCP Servers</a></h3><p><strong>Salesforce Developers</strong> &mdash; Shows how the hosted MCP servers work, so you can see exactly what data and actions the integration exposes.</p>
-<h3><a href="https://www.youtube.com/watch?v=SVeyLS4kjZg">Microsoft 365 Copilot December 2026 Updates: Everything New</a></h3><p><strong>M365 Copilot Connection</strong> &mdash; A quick tour of the December Copilot drop, useful alongside the official release notes.</p>
-</section>
-<section><h2>🎓 Training &amp; Certification Finds</h2><ul>
-<li><strong>SAP:</strong> Two weeks remain to claim the <a href="https://learning.sap.com/helpcenter/certification-support/free-joule-studio">free Joule Studio certification attempt</a>, which ends Dec 31. SAP is also replacing multiple-choice exams with <a href="https://learning.sap.com/helpcenter/certification-support/certification-practical-exam">practical, performance-based exams</a>, so prepare with hands-on practice.</li>
-<li><strong>Microsoft:</strong> The new <a href="https://techcommunity.microsoft.com/blog/skills-hub-blog/x/4528356">Agentic DevOps Engineer Expert</a> certification uses exam AZ-401, with GA expected in December. AZ-400 and DevOps Engineer Expert retire on Feb 1, 2027.</li>
-<li><strong>ServiceNow:</strong> The <a href="https://s2-labs.com/blog/servicenow-certifications/">CIS-Data Foundation deadline</a> to keep seven CIS certifications active is Dec 31.</li>
-<li><strong>Salesforce:</strong> Before Feb 1, 2027, map the <a href="https://trailhead.salesforce.com/trailblazer-community/feed/0D5KX00000jAK0j">24 retiring credentials</a> to their replacements.</li>
-</ul></section>
-</article>
+</details>
 </main>
 <footer>The Daily Brief &middot; Enterprise Software Intel</footer>
+</div>
 <script>document.querySelectorAll('main a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});</script>
 </body>
 </html>
