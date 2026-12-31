@@ -1,64 +1,91 @@
-<!-- build: 2026-12-24T081502Z -->
+<!-- build: 2026-12-31T081752Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Book of the Week — The Daily Brief</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #0f0f0f; color: #f0ede8; font-family: 'Georgia', 'Times New Roman', serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
-    header { width: 100%; padding: 28px 32px 20px; text-align: center; border-bottom: 1px solid #222; }
-    .header-label { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #777; margin-bottom: 6px; }
-    header h1 { font-size: clamp(22px, 4vw, 34px); font-weight: normal; letter-spacing: 0.02em; }
-    .header-date { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; color: #555; margin-top: 8px; letter-spacing: 1px; }
-    .back { display: inline-block; font-size: 13px; color: #555; text-decoration: none; margin-top: 10px; }
-    .back:hover { color: #999; }
-    main { max-width: 760px; width: 100%; padding: 52px 24px 64px; }
-    .cover-frame { text-align: center; margin-bottom: 44px; }
-    .cover-frame img { max-width: 340px; width: 100%; max-height: 520px; object-fit: contain; border: 1px solid #2a2a2a; box-shadow: 0 0 0 8px #141414, 0 0 0 9px #272727, 0 32px 90px rgba(0,0,0,0.8); display: block; margin: 0 auto; }
-    .meta h2 { font-size: clamp(22px, 3.5vw, 30px); font-weight: normal; line-height: 1.25; margin-bottom: 16px; }
-    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 18px 28px; border-top: 1px solid #1e1e1e; padding-top: 20px; margin-bottom: 32px; }
-    .meta-item { display: flex; flex-direction: column; gap: 5px; }
-    .meta-label { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #5a5a5a; }
-    .meta-value { font-size: 15px; color: #ccc9c2; line-height: 1.4; }
-    .section-block { background: #141414; border-left: 2px solid #3a3a3a; border-radius: 2px; padding: 20px 24px; margin-bottom: 18px; }
-    .section-label { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #555; margin-bottom: 10px; }
-    .section-block p { font-size: 16px; line-height: 1.78; color: #b0aca6; }
-    footer { margin-top: auto; padding: 28px; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; color: #333; letter-spacing: 1px; text-align: center; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Book of the Week &mdash; The Daily Brief</title>
+<style>
+  :root { --ink:#37352F; --muted:#787774; --line:#E9E9E7; --bg:#F7F6F3; --callout:#F1F1EF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; line-height:1.6; }
+  .wrap { max-width:780px; margin:28px auto; background:#FFFFFF; border:1px solid var(--line); border-radius:6px; padding:32px 52px 44px; }
+  .back { display:inline-block; font-size:14px; color:var(--muted); text-decoration:none; margin-bottom:26px; }
+  .back:hover { text-decoration:underline; }
+  .page-icon { font-size:46px; line-height:1; margin-bottom:12px; }
+  h1 { font-size:34px; font-weight:700; line-height:1.2; letter-spacing:-.01em; margin-bottom:16px; }
+  .props { display:grid; grid-template-columns:120px 1fr; gap:6px 14px; font-size:14px; padding-bottom:20px; margin:0 0 22px; border-bottom:1px solid var(--line); }
+  .props dt { color:var(--muted); }
+  .callout { background:var(--callout); border-radius:4px; padding:14px 18px; font-size:15px; margin-bottom:24px; }
+  .ed-head { font-size:14px; font-weight:600; color:var(--muted); margin-bottom:12px; }
+  section { padding:6px 0 18px; margin-bottom:16px; border-bottom:1px solid var(--line); }
+  h2 { font-size:22px; font-weight:700; line-height:1.3; margin:20px 0 10px; }
+  h3 { font-size:16px; font-weight:700; margin:18px 0 4px; }
+  p { font-size:15px; margin-bottom:8px; }
+  ul { padding-left:22px; }
+  li { font-size:15px; margin-bottom:8px; }
+  a { color:inherit; text-decoration:underline; text-decoration-color:#B4B2AC; text-underline-offset:2px; overflow-wrap:anywhere; }
+  a:hover { text-decoration-color:var(--ink); }
+  ul.checklist { list-style:none; padding:0; }
+  ul.checklist label { display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
+  ul.checklist input { flex:none; width:16px; height:16px; margin-top:4px; accent-color:#787774; }
+  .table-scroll { overflow-x:auto; margin:6px 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  td:first-child { white-space:nowrap; }
+  article.edition { margin-top:26px; }
+  th { color:var(--muted); font-weight:500; background:#FBFBFA; }
+  .tag, .group-label { display:inline-block; font-size:12px; line-height:1.5; padding:0 7px; border-radius:3px; margin-right:4px; white-space:nowrap; }
+  .t-red { background:#FBE4E4; color:#6E3630; } .t-orange { background:#FAEBDD; color:#6B4420; }
+  .t-yellow { background:#FBF3DB; color:#5F4A1E; } .t-green, .g-secondary { background:#DDEDEA; color:#2B4F44; }
+  .t-blue, .g-primary { background:#DDEBF1; color:#28495C; } .t-purple { background:#EAE4F2; color:#4B3866; }
+  .g-tertiary { background:#FBF3DB; color:#5F4A1E; }
+  .muted { color:var(--muted); font-size:14px; }
+  details { border-bottom:1px solid var(--line); padding:10px 0; }
+  summary { cursor:pointer; font-size:15px; font-weight:600; }
+  details > *:not(summary) { margin-top:12px; }
+  details section:last-child { border-bottom:0; }
+  .cover-frame { margin:4px 0 26px; }
+  .cover-frame img { display:block; width:220px; max-width:100%; border:1px solid var(--line); border-radius:4px; }
+  footer { font-size:13px; color:var(--muted); margin-top:26px; }
+  @media (max-width:640px) { .wrap { margin:0; border:0; border-radius:0; padding:22px 18px 36px; } h1 { font-size:28px; } .props { grid-template-columns:96px 1fr; } }
+</style>
 </head>
 <body>
+<div class="wrap">
 <header>
-  <div class="header-label">Tarpey Daily Brief</div>
-  <h1>Book of the Week</h1>
-  <div class="header-date">Thursday, December 24, 2026</div>
-  <a class='back' href='/'>&larr; Back to dashboard</a>
+<a class="back" href="/">&larr; Back to dashboard</a>
+<div class="page-icon" aria-hidden="true">📖</div>
+<h1>Book of the Week</h1>
+<dl class="props">
+<dt>Date</dt><dd>Thursday, December 31, 2026</dd>
+<dt>Page type</dt><dd><span class="tag t-purple">Weekly pick</span></dd>
+<dt>Title</dt><dd>Beloved</dd>
+<dt>Author</dt><dd>Toni Morrison</dd>
+<dt>Style</dt><dd>Southern Gothic / Magical Realism</dd>
+<dt>Year</dt><dd>1987</dd>
+<dt>Pages</dt><dd>About 320</dd>
+</dl>
 </header>
 <main>
-  <div class="cover-frame">
-    <img src="https://covers.openlibrary.org/b/isbn/9780679732259-L.jpg" alt="As I Lay Dying" onerror="this.style.opacity=0.3">
-  </div>
-  <div class="meta">
-    <h2>As I Lay Dying</h2>
-    <div class="meta-grid">
-      <div class="meta-item"><span class="meta-label">Author</span><span class="meta-value">William Faulkner</span></div>
-      <div class="meta-item"><span class="meta-label">Style</span><span class="meta-value">Southern Gothic / Modernist Stream of Consciousness</span></div>
-      <div class="meta-item"><span class="meta-label">Year</span><span class="meta-value">1930</span></div>
-      <div class="meta-item"><span class="meta-label">Pages</span><span class="meta-value">267</span></div>
-    </div>
-    <div class="section-block">
-      <div class="section-label">Plot Synopsis</div>
-      <p>Addie Bundren lies dying in a Mississippi farmhouse while, outside her window, her eldest son saws and planes the boards for her coffin. She has made her husband Anse promise to bury her with her own people in Jefferson, so the family loads her body onto a mule wagon and sets out in the summer heat, through a flooded river, a fire and a gathering flock of buzzards. Fifteen voices tell the story in turn, including one chapter from Addie herself, and several of the travelers turn out to have private reasons for making the trip. What begins as an act of devotion becomes something stranger: part odyssey, part black comedy, and a hard look at how alone people can be inside a family.</p>
-    </div>
-    <div class="section-block">
-      <div class="section-label">Why You Should Read It</div>
-      <p>Jim, if Faulkner has ever felt like homework, this is the one to start with: it is short, it moves, and the journey gives you a road to follow even when the voices get strange. The pleasure is in the assembly, because nobody tells you the whole truth and you work out the family&rsquo;s secrets by noticing what each narrator avoids. It is also much funnier than its title suggests, right up to a last line that lands like a punchline and a slap. Give the first thirty pages some patience and let the confusion ride, and Darl, Cash and Vardaman will stay with you long after the wagon reaches town.</p>
-    </div>
-  </div>
+<div class="cover-frame"><img src="https://covers.openlibrary.org/b/isbn/9781400033416-L.jpg" alt="Cover of Beloved by Toni Morrison" onerror="this.style.opacity=0.3"></div>
+<div class="callout"><strong>Main takeaway:</strong> A ghost story in which the haunting is slavery itself, and one of the great American novels about what memory costs.</div>
+<h2>Before you start</h2>
+<ul class="checklist"><li><label><input type="checkbox"><span>Go in knowing the story moves back and forth in time, and that gaps get filled in later.</span></label></li>
+<li><label><input type="checkbox"><span>Be ready for hard material: the violence of slavery, sexual assault and the death of a child.</span></label></li>
+<li><label><input type="checkbox"><span>Read about <a href="https://en.wikipedia.org/wiki/Beloved_(novel)">Margaret Garner</a> afterward, not before. Her 1856 escape inspired the novel, and it gives away a central event.</span></label></li></ul>
+<section>
+<h2>Plot synopsis</h2>
+<p>In 1873, Sethe lives with her daughter Denver at 124 Bluestone Road, a house outside Cincinnati where mirrors shatter and small handprints appear in the cake. She escaped a Kentucky plantation called Sweet Home eighteen years earlier, and she works hard every day at not remembering it. Then Paul D, another Sweet Home survivor, arrives and drives the ghost out. Soon after, a strange young woman turns up who calls herself Beloved, the one word carved on the headstone of Sethe&rsquo;s dead child. As Beloved&rsquo;s hunger for Sethe grows, the past pushes its way into the house, and Sethe has to face what she once did out of love.</p>
+</section>
+<section>
+<h2>Why you should read it</h2>
+<p>Jim, if last week&rsquo;s <em>As I Lay Dying</em> got you used to piecing together a family&rsquo;s secrets from several voices, this is the ideal next book. Morrison holds back the central event, circles it, and lets you understand it before anyone says it plainly. The sentences are gorgeous and the ghost is frightening, but what stays with you is the question of whether love can go too far when the world gives you no good choices. It asks for patience in the first fifty pages and repays it. Read it slowly, and read the last two pages twice.</p>
+</section>
 </main>
 <footer>Updated Thursdays &middot; Tarpey Daily Brief</footer>
+</div>
 <script>document.querySelectorAll('main a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});</script>
 </body>
 </html>
