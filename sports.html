@@ -1,4 +1,4 @@
-<!-- build: 2026-12-28T071238Z -->
+<!-- build: 2026-12-31T081752Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,40 +7,130 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Sports News Digest &mdash; The Daily Brief</title>
 <style>
-  :root { --navy:#1f3a5f; --ink:#1c2330; --muted:#6a7280; --line:#e3e6ec; --bg:#f4f6fa; }
+  :root { --ink:#37352F; --muted:#787774; --line:#E9E9E7; --bg:#F7F6F3; --callout:#F1F1EF; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:900px; margin:0 auto; }
-  header { background:var(--navy); color:#fff; padding:30px 24px 26px; }
-  .back { display:inline-block; font-size:13px; color:#b9c6da; text-decoration:none; margin-bottom:14px; }
-  header h1 { font-size:25px; font-weight:700; }
-  header .sub { margin-top:6px; font-size:13.5px; color:#b9c6da; }
-  main { padding:28px 24px 56px; }
-  article.edition { margin-bottom:32px; }
-  article.edition + article.edition { border-top:3px solid var(--navy); padding-top:20px; }
-  .ed-head { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); margin-bottom:14px; }
-  .group-label { display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.7px; padding:2px 8px; border-radius:4px; margin-bottom:12px; }
-  .g-primary   { background:#dbeafe; color:#1e40af; }
-  .g-secondary { background:#dcfce7; color:#166534; }
-  .g-tertiary  { background:#fef9c3; color:#854d0e; }
-  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:20px; }
-  h2 { font-size:17px; color:var(--navy); margin-bottom:12px; }
-  h3 { font-size:15px; font-weight:600; margin:16px 0 4px; }
-  h3:first-of-type { margin-top:0; }
-  p { font-size:14px; line-height:1.6; margin-bottom:8px; }
-  ul { padding-left:20px; }
-  li { font-size:14px; line-height:1.6; margin-bottom:5px; }
-  .muted { color:var(--muted); font-size:13px; }
-  footer { text-align:center; font-size:12px; color:var(--muted); padding:24px; border-top:1px solid var(--line); }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; line-height:1.6; }
+  .wrap { max-width:780px; margin:28px auto; background:#FFFFFF; border:1px solid var(--line); border-radius:6px; padding:32px 52px 44px; }
+  .back { display:inline-block; font-size:14px; color:var(--muted); text-decoration:none; margin-bottom:26px; }
+  .back:hover { text-decoration:underline; }
+  .page-icon { font-size:46px; line-height:1; margin-bottom:12px; }
+  h1 { font-size:34px; font-weight:700; line-height:1.2; letter-spacing:-.01em; margin-bottom:16px; }
+  .props { display:grid; grid-template-columns:120px 1fr; gap:6px 14px; font-size:14px; padding-bottom:20px; margin:0 0 22px; border-bottom:1px solid var(--line); }
+  .props dt { color:var(--muted); }
+  .callout { background:var(--callout); border-radius:4px; padding:14px 18px; font-size:15px; margin-bottom:24px; }
+  .ed-head { font-size:14px; font-weight:600; color:var(--muted); margin-bottom:12px; }
+  section { padding:6px 0 18px; margin-bottom:16px; border-bottom:1px solid var(--line); }
+  h2 { font-size:22px; font-weight:700; line-height:1.3; margin:20px 0 10px; }
+  h3 { font-size:16px; font-weight:700; margin:18px 0 4px; }
+  p { font-size:15px; margin-bottom:8px; }
+  ul { padding-left:22px; }
+  li { font-size:15px; margin-bottom:8px; }
+  a { color:inherit; text-decoration:underline; text-decoration-color:#B4B2AC; text-underline-offset:2px; overflow-wrap:anywhere; }
+  a:hover { text-decoration-color:var(--ink); }
+  ul.checklist { list-style:none; padding:0; }
+  ul.checklist label { display:flex; gap:10px; align-items:flex-start; cursor:pointer; }
+  ul.checklist input { flex:none; width:16px; height:16px; margin-top:4px; accent-color:#787774; }
+  .table-scroll { overflow-x:auto; margin:6px 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  td:first-child { white-space:nowrap; }
+  article.edition { margin-top:26px; }
+  th { color:var(--muted); font-weight:500; background:#FBFBFA; }
+  .tag, .group-label { display:inline-block; font-size:12px; line-height:1.5; padding:0 7px; border-radius:3px; margin-right:4px; white-space:nowrap; }
+  .t-red { background:#FBE4E4; color:#6E3630; } .t-orange { background:#FAEBDD; color:#6B4420; }
+  .t-yellow { background:#FBF3DB; color:#5F4A1E; } .t-green, .g-secondary { background:#DDEDEA; color:#2B4F44; }
+  .t-blue, .g-primary { background:#DDEBF1; color:#28495C; } .t-purple { background:#EAE4F2; color:#4B3866; }
+  .g-tertiary { background:#FBF3DB; color:#5F4A1E; }
+  .muted { color:var(--muted); font-size:14px; }
+  details { border-bottom:1px solid var(--line); padding:10px 0; }
+  summary { cursor:pointer; font-size:15px; font-weight:600; }
+  details > *:not(summary) { margin-top:12px; }
+  details section:last-child { border-bottom:0; }
+  .cover-frame { margin:4px 0 26px; }
+  .cover-frame img { display:block; width:220px; max-width:100%; border:1px solid var(--line); border-radius:4px; }
+  footer { font-size:13px; color:var(--muted); margin-top:26px; }
+  @media (max-width:640px) { .wrap { margin:0; border:0; border-radius:0; padding:22px 18px 36px; } h1 { font-size:28px; } .props { grid-template-columns:96px 1fr; } }
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<div class="wrap">
+<header>
 <a class="back" href="/">&larr; Back to dashboard</a>
+<div class="page-icon" aria-hidden="true">🏟️</div>
 <h1>Sports News Digest</h1>
-<div class="sub">Latest: December 28, 2026 &middot; injuries &middot; trades &middot; strategies &middot; profiles</div>
-</div></header>
-<main class="wrap">
+<dl class="props">
+<dt>Date</dt><dd>Thursday, December 31, 2026</dd>
+<dt>Page type</dt><dd><span class="tag t-green">Twice-weekly digest</span></dd>
+<dt>Coverage</dt><dd>December 21&ndash;31, 2026</dd>
+<dt>Teams</dt><dd>6 searched today</dd>
+</dl>
+</header>
+<main>
+<div class="callout"><strong>Main takeaway:</strong> The Eagles are badly short-handed for Sunday in San Francisco. Eight players missed Wednesday&rsquo;s practice, including DeVonta Smith, Jalen Carter, Jordan Mailata and Quinyon Mitchell.</div>
+<h2>To read or watch for</h2>
+<ul class="checklist"><li><label><input type="checkbox"><span>Look for the Eagles&rsquo; next injury report, starting from <a href="https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/eagles-injury-update-key-players-missing-start-of-49ers-week/777618/">Wednesday&rsquo;s long list</a>.</span></label></li>
+<li><label><input type="checkbox"><span>See whether <a href="https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/cole-payton-playing-time-vs-49ers-tanner-mckee-sean-mannion-nick-sirianni/777382/">rookie QB Cole Payton gets his first snaps</a> on Sunday.</span></label></li>
+<li><label><input type="checkbox"><span>Watch for <a href="https://www.inquirer.com/college-sports/villanova/score-fairleigh-dickinson-devin-royal-suspension-kevin-willard-tyler-perkins-20261230.html">Matt Hodge&rsquo;s return</a> at Villanova now that he is practicing.</span></label></li>
+<li><label><input type="checkbox"><span>Check that <a href="https://www.panthers.com/news/four-takeaways-from-wednesday-including-jaycee-horn-being-back-in-some-way-shape-or-form">the Panthers activate CB Jaycee Horn</a> this week.</span></label></li></ul>
+<h2>Who&rsquo;s hurt</h2>
+<div class="table-scroll"><table><thead><tr><th>Team</th><th>Player</th><th>Issue</th><th>Latest status</th></tr></thead><tbody><tr><td>Eagles</td><td>WR DeVonta Smith</td><td>Calf</td><td>Did not practice Wednesday</td></tr>
+<tr><td>Eagles</td><td>DT Jalen Carter</td><td>Hand/neck</td><td>Did not practice Wednesday</td></tr>
+<tr><td>Eagles</td><td>T Jordan Mailata</td><td>Knee</td><td>Did not practice Wednesday</td></tr>
+<tr><td>Eagles</td><td>LB Jeremiah Trotter Jr.</td><td>Knee</td><td>Injured reserve</td></tr>
+<tr><td>Villanova</td><td>F Matt Hodge</td><td>ACL recovery</td><td>Practicing; no return date found</td></tr>
+<tr><td>76ers</td><td>G VJ Edgecombe</td><td>Back</td><td>X-rays negative</td></tr>
+<tr><td>76ers</td><td>C Joel Embiid</td><td>Left ankle</td><td>Sat out Wednesday</td></tr>
+<tr><td>76ers</td><td>F LeBron James</td><td>Lower back/sciatica</td><td>Sat out Wednesday</td></tr>
+<tr><td>Panthers</td><td>LG Damien Lewis</td><td>Knee</td><td>Week to week</td></tr></tbody></table></div>
+<article class="edition" data-date="2026-12-31">
+<div class="ed-head">Sports Digest &mdash; December 31, 2026</div>
+<section>
+<span class="group-label g-primary">Primary</span>
+<h3>Philadelphia Eagles</h3><ul>
+<li><span class="tag t-red">Injury</span> Smith (calf), Carter (hand/neck), Mailata (knee), Mitchell (shoulder), Moro Ojomo (groin), Marcus Epps, Darius Cooper and Will Shipley all missed practice Wednesday. Mailata had played nearly every snap this season. (<a href="https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/eagles-injury-update-key-players-missing-start-of-49ers-week/777618/">NBC Sports Philadelphia</a>, December 2026)</li>
+<li><span class="tag t-blue">Roster</span> Trotter went on injured reserve and LB Junior Colson, a former Chargers third-rounder, joined the roster. QB Adrian Martinez and WR Beaux Collins signed to the practice squad. (<a href="https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/eagles-place-jeremiah-trotter-on-ir-and-add-lb-to-53-in-flurry-of-roster-moves/777378/">NBC Sports Philadelphia</a>, December 2026)</li>
+<li><span class="tag t-purple">Strategy</span> Tanner McKee starts Sunday, but Nick Sirianni says there are &ldquo;some things and some packages here for Cole.&rdquo; Payton has not played an offensive snap and is signed through 2029. (<a href="https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/cole-payton-playing-time-vs-49ers-tanner-mckee-sean-mannion-nick-sirianni/777382/">NBC Sports Philadelphia</a>, December 2026)</li>
+<li><span class="tag t-purple">Strategy</span> Landon Dickerson says he urged coaches to put Zach Ertz in for the catch record and was brushed off. Sirianni later apologized to the whole team. (<a href="https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/landon-dickerson-gives-behind-the-scenes-of-zach-ertz-situation-nick-sirianni/777318/">NBC Sports Philadelphia</a>, December 2026)</li>
+<li><span class="tag t-green">Profile</span> Carter and Mitchell are the only Eagles named to the Pro Bowl, the team&rsquo;s fewest since 2012. Carter has a career-high eight sacks and leads the NFL in forced fumbles. (<a href="https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/jalen-carter-quinyon-mitchel-nfl-pro-bowl/777570/">NBC Sports Philadelphia</a>, December 2026)</li>
+</ul>
+<h3>Villanova Wildcats Basketball</h3><ul>
+<li><span class="tag t-yellow">Discipline</span> Villanova suspended forward Devin Royal indefinitely on Monday after his Dec. 23 arrest in Ohio. (<a href="https://www.inquirer.com/college-sports/villanova/devin-royal-suspended-indefinitely-arrest-20261228.html">The Philadelphia Inquirer</a>, December 2026)</li>
+<li><span class="tag t-yellow">Discipline</span> Kevin Willard said Royal&rsquo;s decisions will have &ldquo;major consequences.&rdquo; A prosecutor plans to take the case to a grand jury in the coming weeks. (<a href="https://www.inquirer.com/college-sports/villanova/score-fairleigh-dickinson-devin-royal-suspension-kevin-willard-tyler-perkins-20261230.html">The Philadelphia Inquirer</a>, December 2026)</li>
+<li><span class="tag t-red">Injury</span> Hodge, recovering from ACL surgery, practiced this week. Willard says Royal&rsquo;s absence hasn&rsquo;t changed his timeline. (<a href="https://www.inquirer.com/college-sports/villanova/score-fairleigh-dickinson-devin-royal-suspension-kevin-willard-tyler-perkins-20261230.html">The Philadelphia Inquirer</a>, December 2026)</li>
+<li><span class="tag t-purple">Strategy</span> Willard is reworking his rotation. Freshman Adam Oumiddoch was first off the bench, and point guards Buddy Simmons and Elijah Crawford shared the floor. (<a href="https://www.inquirer.com/college-sports/villanova/score-fairleigh-dickinson-devin-royal-suspension-kevin-willard-tyler-perkins-20261230.html">The Philadelphia Inquirer</a>, December 2026)</li>
+<li><span class="tag t-red">Injury</span> Kwame Evans Jr. is back to form on defense but not yet scoring, after more than four months in a boot for a stress fracture. (<a href="https://www.inquirer.com/college-sports/villanova/score-fairleigh-dickinson-devin-royal-suspension-kevin-willard-tyler-perkins-20261230.html">The Philadelphia Inquirer</a>, December 2026)</li>
+</ul>
+<h3>Philadelphia Flyers</h3><ul>
+<li><span class="tag t-orange">Trade talk</span> The Flyers reportedly want a first-round pick for defenseman Rasmus Ristolainen, a pending free agent. The deadline is March 1. (<a href="https://broadstreetbuzz.com/breaking-down-the-latest-trade-rumours-surrounding-the-flyers-01mb01gjwzhw">Broad Street Buzz</a>, December 2026)</li>
+<li><span class="tag t-orange">Trade talk</span> Goalie Joseph Woll and defenseman Nick Seeler could also be available if the Flyers become aggressive sellers, according to a Dec. 9 ranking by The Athletic&rsquo;s Kevin Kurz. (<a href="https://broadstreetbuzz.com/reports-suggest-flyers-may-be-willing-to-move-woll-seeler-01mb5294ca3a">Broad Street Buzz</a>, December 2026)</li>
+<li><span class="tag t-red">Injury</span> Goalie Dan Vladar made his first start in almost a month Tuesday in Seattle after a lower-body injury. (<a href="https://www.nbcsportsphiladelphia.com/nhl/philadelphia-flyers/flyers-fall-to-kraken-lose-in-concerning-fashion-again/777397/">NBC Sports Philadelphia</a>, December 2026)</li>
+</ul>
+<h3>Philadelphia 76ers</h3><ul>
+<li><span class="tag t-red">Injury</span> VJ Edgecombe limped off late Wednesday in Phoenix after a hard foul. Nick Nurse said X-rays on his back were negative. (<a href="https://www.nbcsportsphiladelphia.com/nba/philadelphia-76ers/live-updates-sixers-suns-tyrese-maxey-lebron-james-joel-embiid-jaylen-brown/777608/">NBC Sports Philadelphia</a>, December 2026)</li>
+<li><span class="tag t-red">Injury</span> Embiid (left ankle) and James (lower back/sciatica) both sat out Wednesday, the second night of a back-to-back. No longer absence was announced. (<a href="https://www.nbcsportsphiladelphia.com/nba/philadelphia-76ers/live-updates-sixers-suns-tyrese-maxey-lebron-james-joel-embiid-jaylen-brown/777608/">NBC Sports Philadelphia</a>, December 2026)</li>
+<li><span class="tag t-orange">Trade talk</span> Rookie Labaron Philon Jr., who has played limited minutes, could be a key trade piece before the Feb. 11 deadline. (<a href="https://www.hoopsrumors.com/2026/12/sixers-notes-maxey-embiid-philon-james.html">Hoops Rumors</a>, December 2026)</li>
+</ul>
+<h3>Carolina Hurricanes</h3><ul>
+<li><span class="tag t-orange">Trade talk</span> A Penguins writer named defenseman Alexander Nikishin as Pittsburgh&rsquo;s top left-side trade target. Nikishin asked for a trade last summer and is on a one-year, $3 million deal. (<a href="https://sports.yahoo.com/nhl/articles/hurricanes-alexander-nikishin-surfaces-penguins-002807080.html">Yahoo Sports/Heavy</a>, December 2026)</li>
+<li><span class="tag t-red">Injury</span> Carolina has no injuries to report heading into today&rsquo;s game in Detroit. (<a href="https://www.nhl.com/hurricanes/news/preview-december-31-at-detroit">NHL.com</a>, December 2026)</li>
+<li><span class="tag t-green">Profile</span> Seth Jarvis missed the first 11 games after offseason shoulder surgery. He has 28 points in 28 games since. (<a href="https://www.nhl.com/hurricanes/news/preview-december-31-at-detroit">NHL.com</a>, December 2026)</li>
+</ul>
+</section>
+<section>
+<span class="group-label g-secondary">Secondary</span>
+<h3>Carolina Panthers</h3><ul>
+<li><span class="tag t-red">Injury</span> Lewis is week to week with his knee injury. Ikem Ekwonu, who has started all 64 of his NFL games at left tackle, is moving inside to help at left guard. (<a href="https://www.panthers.com/news/ikem-ekwonu-on-move-to-guard-i-ll-do-whatever-i-can-to-help-the-team-panthers-seahawks">Panthers.com</a>, December 2026)</li>
+<li><span class="tag t-red">Injury</span> Horn, out since Week 3 with a quad injury, is expected back. &ldquo;In some way, shape, or form, we plan on getting Jaycee involved,&rdquo; Dave Canales said. (<a href="https://www.panthers.com/news/four-takeaways-from-wednesday-including-jaycee-horn-being-back-in-some-way-shape-or-form">Panthers.com</a>, December 2026)</li>
+<li><span class="tag t-red">Injury</span> TE Darren Waller (knee) returned on a limited basis Wednesday after missing two games. OLB Patrick Jones II (ankle) was also limited. (<a href="https://www.panthers.com/news/week-17-wednesday-injury-report-darren-waller-returns-to-the-field">Panthers.com</a>, December 2026)</li>
+</ul>
+</section>
+<section>
+<h2>No news this period</h2>
+<p class="muted">None. Every team searched today had news.</p>
+</section>
+</article>
+<h2>Older editions</h2>
+<details><summary>Sports Digest, December 28, 2026</summary>
 <article class="edition" data-date="2026-12-28">
 <div class="ed-head">Sports Digest &mdash; December 28, 2026</div>
 <section>
@@ -119,6 +209,8 @@
 <p class="muted">Carolina Blaze, Texas A&amp;M Baseball, Texas A&amp;M Softball, College of Wooster Baseball, Virginia Cavaliers Baseball, Villanova Wildcats Baseball</p>
 </section>
 </article>
+</details>
+<details><summary>Sports Digest, December 24, 2026</summary>
 <article class="edition" data-date="2026-12-24">
 <div class="ed-head">Sports Digest &mdash; December 24, 2026</div>
 <section>
@@ -162,66 +254,10 @@
 <p class="muted">None. Every team searched today had news.</p>
 </section>
 </article>
-<article class="edition" data-date="2026-12-21">
-<div class="ed-head">Sports Digest &mdash; December 21, 2026</div>
-<section>
-<span class="group-label g-primary">Primary</span>
-<h3>Philadelphia Phillies</h3><ul>
-<li>The Phillies restructured player development, promoting Rob Segedin to oversee the minor leagues, naming Michael Taylor director of player development and hiring Matt Tracy as director of pitching development. (<a href="https://www.nbcsportsphiladelphia.com/mlb/philadelphia-phillies/minor-league-staff-rob-segedin-player-development-michael-taylor-matt-tracy/774699/">NBC Sports Philadelphia</a>, December 2026)</li>
-<li>Prospect Aidan Miller, who missed most of 2026 with a back injury and a June procedure, could push the club to trade Torres, Varsho or Laureano before Opening Day. (<a href="https://www.nbcsportsphiladelphia.com/mlb/philadelphia-phillies/aidan-miller-lockout-roster-trade-milb-gleyber-torres/774669/">NBC Sports Philadelphia</a>, December 2026)</li>
-<li>With the MLB lockout on since December 2, about $115 million comes off the books after 2027, giving the Phillies room to chase next winter's free-agent class. (<a href="https://www.nbcsportsphiladelphia.com/mlb/philadelphia-phillies/phillies-2028-free-agency-salary-cap/774977/">NBC Sports Philadelphia</a>, December 2026)</li>
-</ul>
-<h3>Philadelphia Eagles</h3><ul>
-<li>An MRI showed QB Joe Milton has a high ankle sprain that could end his season; Tanner McKee will likely start Thursday against the Texans. (<a href="https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/joe-milton-ankle-injury-update-week-15-nfl-season/775771/">NBC Sports Philadelphia</a>, December 2026)</li>
-<li>Saquon Barkley was ruled out against Seattle with a stinger, an issue he has dealt with for much of the season. (<a href="https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/saquon-barkley-injury-stinger-seahawks/775506/">NBC Sports Philadelphia</a>, December 2026)</li>
-<li>Chief medical officer Dr. Arsh Dhanota took a leave of absence while the NFL and NFLPA review how the team handled Jalen Hurts' blood clot diagnosis. (<a href="https://thegrio.com/2026/12/15/arsh-dhanota-leave-jalen-hurts-medical-investigation/">TheGrio</a>, December 2026)</li>
-</ul>
-<h3>Villanova Wildcats Basketball</h3><ul>
-<li>Kevin Willard is relying on defense-first frontcourt lineups with Luigi Suigo, Kwame Evans Jr. and Devin Royal, while Evans works back from a foot stress fracture that kept him in a boot for months. (<a href="https://phlsportsnow.com/villanova-winning-with-defense-as-big-east-play-looms/">PHL Sports Now</a>, December 2026)</li>
-</ul>
-<h3>Philadelphia Flyers</h3><ul>
-<li>The Flyers acquired goaltender Erik Portillo and a 2027 fifth-round pick from the Kings for forward Riley Thompson and a 2027 fourth-round pick. (<a href="https://www.nbcsportsphiladelphia.com/nhl/philadelphia-flyers/flyers-make-trade-with-kings-acquire-goaltender-erik-portillo/774041/">NBC Sports Philadelphia</a>, December 2026)</li>
-<li>Coach Rick Tocchet scratched defenseman Nick Seeler for the first time this season, saying he has been &ldquo;banged up&rdquo; and needed a reset. (<a href="https://www.nbcsportsphiladelphia.com/nhl/philadelphia-flyers/nick-seeler-pissed-off-with-sitting-but-reiterates-team-values/774230/">NBC Sports Philadelphia</a>, December 2026)</li>
-<li>Joseph Woll has taken over as the starter while Dan Vladar recovers from a lower-body injury. (<a href="https://www.nbcsportsphiladelphia.com/nhl/philadelphia-flyers/flyers-goalie-joseph-woll-playing-well-by-staying-neutral/775332/">NBC Sports Philadelphia</a>, December 2026)</li>
-</ul>
-<h3>Philadelphia 76ers</h3><ul>
-<li>Joel Embiid will miss Monday's game with a left ankle sprain/bone bruise and will be re-evaluated in one week. (<a href="https://www.nbcsportsphiladelphia.com/nba/philadelphia-76ers/joel-embiid-injury-update-sixers-vs-hornets-nba-christmas/775758/">NBC Sports Philadelphia</a>, December 2026)</li>
-<li>Jaylen Brown and Dean Wade returned from injury against Dallas, giving the shorthanded Sixers two rotation pieces back. (<a href="https://www.nbcsportsphiladelphia.com/nba/philadelphia-76ers/sixers-talk-jaylen-brown-dean-wade-mavericks-cooper-flagg/775326/">NBC Sports Philadelphia</a>, December 2026)</li>
-<li>Marc Stein reported the Sixers are a &ldquo;team to watch&rdquo; for Anthony Davis; Embiid responded that he still expects to play his whole career in Philadelphia. (<a href="https://www.nbcsportsphiladelphia.com/nba/philadelphia-76ers/sixers-anthony-davis-joel-embiid-nba-trade-rumors-2026-27/774692/">NBC Sports Philadelphia</a>, December 2026)</li>
-</ul>
-</section>
-<section>
-<span class="group-label g-secondary">Secondary</span>
-<h3>Carolina Panthers</h3><ul>
-<li>Top linebacker Devin Lloyd strained his groin and is week-to-week; Dave Canales does not expect an IR stint. (<a href="https://abc11.com/post/panthers-rule-top-lb-devin-lloyd-groin-sundays-game-bengals/20162301/">ABC11</a>, December 2026)</li>
-<li>Cornerback Jaycee Horn (quad) had his 21-day practice window opened to return from injured reserve. (<a href="https://abc11.com/post/panthers-rule-top-lb-devin-lloyd-groin-sundays-game-bengals/20162301/">ABC11</a>, December 2026)</li>
-</ul>
-</section>
-<section>
-<span class="group-label g-tertiary">Tertiary</span>
-<h3>New York Giants</h3><ul>
-<li>John Harbaugh named Ben Sauls, signed to the practice squad, as kicker over rookie Dominic Zvada; center Bryan Hudson went on injured reserve. (<a href="https://www.giants.com/news/john-harbaugh-announces-ben-sauls-will-kick-in-week-15-dominic-zvada-cleveland-browns">Giants.com</a>, December 2026)</li>
-<li>RB Tyrone Tracy was activated after missing five games with a hamstring injury, and Gregory Desrosiers was waived. (<a href="https://sports.yahoo.com/nfl/articles/ny-giants-roster-moves-rb-215728371.html">Yahoo Sports</a>, December 2026)</li>
-</ul>
-<h3>Washington Commanders</h3><ul>
-<li>Dan Quinn called DL Charles Omenihu (calf) a &ldquo;long shot,&rdquo; said RG Sam Cosmi (ankle) sat out practice and ruled out WR Dyami Brown with a knee sprain. (<a href="https://sports.yahoo.com/nfl/articles/dan-quinn-updates-status-multiple-200959887.html">Yahoo Sports</a>, December 2026)</li>
-<li>Rookie WR Antonio Williams returned to practice after meniscus surgery; Quinn said his recovery is &ldquo;weeks, not months.&rdquo; (<a href="https://sports.yahoo.com/nfl/articles/dan-quinn-updates-status-multiple-200959887.html">Yahoo Sports</a>, December 2026)</li>
-</ul>
-<h3>Dallas Cowboys</h3><ul>
-<li>Dallas must decide whether to activate CB DaRon Bland (high ankle sprain) from IR; Brian Schottenheimer said only &ldquo;Yeah, we'll see.&rdquo; (<a href="https://sports.yahoo.com/nfl/articles/cowboys-facing-major-decision-injured-213256490.html">Yahoo Sports</a>, December 2026)</li>
-<li>Schottenheimer said linebacker Jaishawn Barham, a scratch the previous two weeks, will play a bigger role after the bye. (<a href="https://atozsports.com/nfl/dallas-cowboys-news/brian-schottenheimer-defensive-changes-jaishawn-barham-more/">A to Z Sports</a>, December 2026)</li>
-</ul>
-<h3>New York Knicks</h3><ul>
-<li>Marc Stein reported the Knicks hope to avoid trading Tyler Kolek, with Miles McBride and Pac&ocirc;me Dadiet their likeliest trade candidates as they seek a big man. (<a href="https://bleacherreport.com/articles/25545601-who-knicks-are-reluctant-trade-revealed-new-nba-rumors-amid-struggles-after-winning-title">Bleacher Report</a>, December 2026)</li>
-</ul>
-</section>
-<section>
-<h2>No news this period</h2>
-<p class="muted">Carolina Hurricanes, Carolina Blaze, Texas A&amp;M Baseball, Texas A&amp;M Softball, College of Wooster Baseball, Virginia Cavaliers Baseball, Villanova Wildcats Baseball, Charlotte Hornets, Boston Celtics</p>
-</section>
-</article>
+</details>
 </main>
 <footer>The Daily Brief &middot; Sports News Digest</footer>
+</div>
 <script>document.querySelectorAll('main a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});</script>
 </body>
 </html>
