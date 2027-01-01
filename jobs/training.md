@@ -2,17 +2,19 @@
 
 Cadence: Mondays AND Fridays. History: NONE — the dashboard is regenerated whole each run, no
 <article class="edition"> blocks and no merge step.
-Data source: the 2026 training log, a Google DOC read through the Drive connector.
+Data source: the 2027 training log, a Google DOC read through the Drive connector.
 
 This spec is read by both the Monday and the Friday routine. Same page, same file, both days.
 
 ## Gate
-None. Runs every Monday and Friday.
+Runs every Monday and Friday. If the log reads successfully but has no dated workout entry yet,
+record the page as SKIPPED ("2027 log has no entries yet") and keep the last published page.
+Use only this log: do not carry weights or peaks over from 2026 (archived at 2026-strength.html).
 
 ## 1 — Read the log — THIS PAGE NEEDS THE GOOGLE DRIVE CONNECTOR
 Read the training log with the Drive connector's read_file_content:
 
-  fileId: 1kOu681X9cQD3vYJNJhWiYSriB22qlzVxGyMYNoW8t54
+  fileId: 15EXfFRJaXELLVyIu9UDav4OQ3pDDXBKhZWS0JP3Fam8
 
 This is the ONLY page in the whole system that still needs a connector. It is a living document
 Jim updates after each session, not a roster, so it cannot move into the repository the way the
@@ -121,7 +123,7 @@ Build stamp first line, above the doctype. Do not alter CSS variables or class n
 <header><div class="wrap">
   <a class="back" href="/">&larr; Back to dashboard</a>
   <h1>Training Dashboard</h1>
-  <div class="sub">Updated [DAY, MONTH D YYYY] &nbsp;&middot;&nbsp; Source: 2026 training log &nbsp;&middot;&nbsp; ~60 days ago = [60D DATE]</div>
+  <div class="sub">Updated [DAY, MONTH D YYYY] &nbsp;&middot;&nbsp; Source: 2027 training log &nbsp;&middot;&nbsp; ~60 days ago = [60D DATE]</div>
 </div></header>
 <main class="wrap">
 [STATUS SECTIONS — Active, Stalled, Dormant: section-header with count-active / count-stalled / count-dormant, each with Upper Body then Lower Body subsections (count-upper / count-lower)]
