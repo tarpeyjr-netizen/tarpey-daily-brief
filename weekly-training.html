@@ -1,4 +1,4 @@
-<!-- build: 2027-01-01T135641Z -->
+<!-- build: 2027-01-01T135925Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -60,7 +60,7 @@
 
   <div class="section-header">Running, weekly</div>
   <div class="grid">
-    <div class="card"><h3>Miles per week</h3><div class="chart" data-f="rm" data-k="bar" data-u="mi" data-d="2"></div></div>
+    <div class="card"><h3>Miles per week &middot; dashed line = 2027 goal, 11.55 mi</h3><div class="chart" data-goal="11.55" data-from="2026-12-28" data-to="2027-12-27" data-f="rm" data-k="bar" data-u="mi" data-d="2"></div></div>
     <div class="card"><h3>Minutes per week</h3><div class="chart" data-f="rt" data-k="bar" data-u="min" data-d="1"></div></div>
   </div>
 
@@ -148,7 +148,7 @@ const META = {"today": "2027-01-01", "rowing_as_of": "2027-01-01"};
     if (!pts.length) { el.textContent = 'No data yet.'; return; }
     const W = Math.max(260, el.clientWidth || 320), H = 190, m = { t: 12, r: 12, b: 24, l: 40 };
     const axis = weeks.slice(); // goal charts run on to the end of the goal period
-    if (el.dataset.to) for (let t = Date.parse(axis[axis.length - 1].w) + 7 * 86400000; t <= Date.parse(el.dataset.to); t += 7 * 86400000) axis.push({ w: new Date(t).toISOString().slice(0, 10) });
+    if (el.dataset.to) for (let t = Date.parse(axis[axis.length - 1].w) + 7 * 86400000; t <= Math.min(Date.parse(el.dataset.to), Date.parse(weeks[weeks.length - 1].w) + 28 * 86400000); t += 7 * 86400000) axis.push({ w: new Date(t).toISOString().slice(0, 10) });
     const x0 = m.l, x1 = W - m.r, n = axis.length, step = (x1 - x0) / n, bw = step * 0.75;
     const cx = w => x0 + axis.findIndex(r => r.w === w) * step + step / 2;
     const ext = [Math.min.apply(null, pts.map(p => p.v)), Math.max.apply(null, pts.map(p => p.v))];
