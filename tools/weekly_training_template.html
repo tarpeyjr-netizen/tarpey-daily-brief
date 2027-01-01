@@ -66,7 +66,7 @@
 
   <div class="section-header">Rowing, weekly</div>
   <div class="grid">
-    <div class="card"><h3>Kilometers per week</h3><div class="chart" data-f="wk" data-k="bar" data-u="km" data-d="2"></div></div>
+    <div class="card"><h3>Kilometers per week &middot; dashed line = Jan 2027 goal, 6.65 km (6,650 m)</h3><div class="chart" data-goal="6.65" data-from="2026-12-28" data-to="2027-01-25" data-f="wk" data-k="bar" data-u="km" data-d="2"></div></div>
     <div class="card"><h3>Minutes per week</h3><div class="chart" data-f="wt" data-k="bar" data-u="min" data-d="1"></div></div>
   </div>
   <p class="note" id="rownote"></p>
@@ -147,23 +147,28 @@ const META = __META_JSON__;
     el.innerHTML = '';
     if (!pts.length) { el.textContent = 'No data yet.'; return; }
     const W = Math.max(260, el.clientWidth || 320), H = 190, m = { t: 12, r: 12, b: 24, l: 40 };
-    const x0 = m.l, x1 = W - m.r, n = weeks.length, step = (x1 - x0) / n, bw = step * 0.75;
-    const cx = w => x0 + weeks.findIndex(r => r.w === w) * step + step / 2;
+    const axis = weeks.slice(); // goal charts run on to the end of the goal period
+    if (el.dataset.to) for (let t = Date.parse(axis[axis.length - 1].w) + 7 * 86400000; t <= Date.parse(el.dataset.to); t += 7 * 86400000) axis.push({ w: new Date(t).toISOString().slice(0, 10) });
+    const x0 = m.l, x1 = W - m.r, n = axis.length, step = (x1 - x0) / n, bw = step * 0.75;
+    const cx = w => x0 + axis.findIndex(r => r.w === w) * step + step / 2;
     const ext = [Math.min.apply(null, pts.map(p => p.v)), Math.max.apply(null, pts.map(p => p.v))];
     let lo = kind === 'bar' ? 0 : Math.max(0, ext[0] - (ext[1] - ext[0]) * 0.15 - 1), hi = ext[1] + (ext[1] - ext[0]) * 0.1 + 1;
-    if (kind === 'bar') hi = ext[1] * 1.1 || 1;
+    const goal = +el.dataset.goal || 0;
+    if (kind === 'bar') hi = Math.max(ext[1], goal) * 1.1 || 1;
     const ticks = []; const raw = (hi - lo) / 4, pow = Math.pow(10, Math.floor(Math.log10(raw || 1))); let stepT = pow; [1, 2, 2.5, 5, 10].some(k => { stepT = k * pow; return stepT >= raw; });
     for (let t = Math.ceil(lo / stepT) * stepT; t <= hi + 1e-9; t += stepT) ticks.push(t);
     const y = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
     let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + el.dataset.f + ' by week, latest ' + fx(pts[pts.length - 1].v, dec) + ' ' + unit + '">';
     ticks.forEach(t => { svg += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="#e3e6ec"/><text x="' + (x0 - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + (+t.toFixed(2)) + '</text>'; });
-    weeks.forEach(r => { if (+r.w.split('-')[2] <= 7) svg += '<text x="' + cx(r.w) + '" y="' + (H - 6) + '" text-anchor="middle">' + MON[+r.w.split('-')[1] - 1] + '</text>'; });
+    axis.forEach(r => { if (+r.w.split('-')[2] <= 7) svg += '<text x="' + cx(r.w) + '" y="' + (H - 6) + '" text-anchor="middle">' + MON[+r.w.split('-')[1] - 1] + '</text>'; });
     const prs = kind === 'line' ? (prSet[f] || new Set()) : new Set();
     if (kind === 'bar') { pts.forEach(p => { svg += '<rect x="' + (cx(p.w) - bw / 2) + '" y="' + y(p.v) + '" width="' + bw + '" height="' + Math.max(0, y(0 > lo ? 0 : lo) - y(p.v)) + '" fill="#2f5d9e"/>'; }); }
     else {
       svg += '<polyline fill="none" stroke="#2f5d9e" stroke-width="2" points="' + pts.map(p => cx(p.w) + ',' + y(p.v)).join(' ') + '"/>';
       pts.forEach(p => { svg += '<circle cx="' + cx(p.w) + '" cy="' + y(p.v) + '" r="3" fill="#2f5d9e"/>'; if (prs.has(p.w)) svg += '<circle cx="' + cx(p.w) + '" cy="' + y(p.v) + '" r="6.5" fill="none" stroke="#2f5d9e" stroke-width="2"/>'; });
     }
+    const gw = goal ? axis.filter(r => r.w >= el.dataset.from && r.w <= el.dataset.to) : [];
+    if (gw.length) svg += '<line x1="' + (cx(gw[0].w) - step / 2) + '" x2="' + (cx(gw[gw.length - 1].w) + step / 2) + '" y1="' + y(goal) + '" y2="' + y(goal) + '" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 2"/>';
     const last = pts[pts.length - 1];
     svg += '<text x="' + Math.min(x1, cx(last.w) + 4) + '" y="' + (y(last.v) - 8) + '" text-anchor="end" style="fill:#1c2330;font-weight:700">' + fx(last.v, dec) + '</text>';
     svg += '<g class="hit">' + weeks.map(r => '<rect x="' + (cx(r.w) - step / 2) + '" y="' + m.t + '" width="' + step + '" height="' + (H - m.t - m.b) + '" fill="transparent" data-w="' + r.w + '"/>').join('') + '</g></svg>';
