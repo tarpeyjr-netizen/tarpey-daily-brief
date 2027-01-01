@@ -9,7 +9,7 @@ max for bench, squat, deadlift and overhead press (barbell, Swiss bar and dumbbe
 dumbbells counted as the pair). Tiles, charts, one-row-per-week table with an Average row, and a
 new-high ring on the lift charts.
 
-Everything is computed by `tools/weekly_training.py` from three inputs. Do not hand-write the page,
+Everything is computed by `tools/weekly_training.py` from the inputs below. Do not hand-write the page,
 do not research anything on the web, and do not estimate a missing number.
 
 ## Gate
@@ -24,9 +24,12 @@ a. Running log — Google Sheet "2026 Tracker", fileId `1ejIIxiPzVu6hvUDMDyAiGvC
    (`base64 -d`) into `$WORKDIR/tracker.xlsx`. Do NOT use read_file_content for this sheet: it only
    returns a sample of rows.
 
-b. Lifting log — Google Doc, fileId `1kOu681X9cQD3vYJNJhWiYSriB22qlzVxGyMYNoW8t54` (the same doc
-   training.md reads). Call read_file_content. The result is large and is saved to a file; use that
-   file as-is (the script accepts the raw JSON `{"fileContent": ...}` or plain text). If the result
+b. Lifting logs — TWO Google Docs, each read with read_file_content:
+   - 2026 log, fileId `1kOu681X9cQD3vYJNJhWiYSriB22qlzVxGyMYNoW8t54` -> --doc (finished year, still required)
+   - 2027 log, fileId `15EXfFRJaXELLVyIu9UDav4OQ3pDDXBKhZWS0JP3Fam8` -> --doc-2027 (the same doc
+     training.md reads). An empty 2027 log is normal until the first entry: save it and carry on.
+   For each doc: The result is large and is saved to a file; use that
+   file as-is, or for an inline 2027 result write `$WORKDIR/lifting-2027.txt` (the script accepts the raw JSON `{"fileContent": ...}` or plain text). If the result
    comes back inline, write it unchanged to `$WORKDIR/lifting-doc.txt`.
 
 c. Rowing — Concept2 logbook API.
@@ -43,7 +46,7 @@ c. Rowing — Concept2 logbook API.
    Report "rowing: fallback" in the page's report line so the owner knows to regenerate the token
    (Concept2 > Edit Profile > Applications > Concept2 Logbook API integration).
 
-If a. or b. fails or comes back empty, this is a FAILED page — report the error. Do not publish a
+If a. or b. fails, or the sheet or 2026 log comes back empty, this is a FAILED page — report the error. Do not publish a
 page built from stale or invented data. The page keeps the last good version.
 
 ## 2 — Build
@@ -53,7 +56,7 @@ BUILD_ID=$(date -u +%Y-%m-%dT%H%M%SZ)
 TODAY=$(TZ=America/New_York date +%F)
 # ROWING_CSV=$WORKDIR/rowing.csv, or jobs/data/rowing-weekly.csv when falling back (see 1c)
 python3 tools/weekly_training.py \
-  --xlsx "$WORKDIR/tracker.xlsx" --doc "<path to the doc result file>" \
+  --xlsx "$WORKDIR/tracker.xlsx" --doc "<path to the 2026 doc result file>" --doc-2027 "<path to the 2027 doc result file>" \
   --rowing "$ROWING_CSV" --template tools/weekly_training_template.html \
   --out "$WORKDIR/weekly-training.html" --build-id "$BUILD_ID" --today "$TODAY" \
   --history jobs/data/weekly-training-history.csv --recent-days 30

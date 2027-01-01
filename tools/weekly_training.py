@@ -26,7 +26,7 @@ def load_doc_text(path):
         pass
     return raw
 
-def split_sections(text):
+def split_sections(text, year0=YEAR0):
     lines = [l.strip() for l in text.split('\n') if l.strip()]
     pat = re.compile(r'(?i)^#+\s*\**\s*(\d{1,2})/(\d{1,2})(/(\d{4}))?')
     pat2 = re.compile(r'(?i)^#+\s*\**\s*(sun|mon|tues|wednes|thurs|fri|satur)day\s+(\d{1,2})/(\d{1,2})')
@@ -44,7 +44,7 @@ def split_sections(text):
         elif cur:
             cur['lines'].append(l)
     # The doc is newest-first. Walk oldest-first and roll the year forward when the month wraps.
-    year = YEAR0; prev = None
+    year = year0; prev = None
     for s in reversed(secs):
         if s['y']:
             year = s['y']
@@ -165,6 +165,8 @@ def build(args):
     run = running_by_week(args.xlsx)
     row, row_asof = rowing_by_week(args.rowing)
     secs = split_sections(load_doc_text(args.doc))
+    if args.doc_2027:
+        secs += split_sections(load_doc_text(args.doc_2027), 2027)
     bb = barbell_lifts(secs); oh = overhead_press(secs)
     lift = collections.defaultdict(dict)
     for d, v in bb.items():
@@ -207,6 +209,7 @@ def apply_history(weeks, args, today):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--xlsx', required=True); ap.add_argument('--doc', required=True)
+    ap.add_argument('--doc-2027')
     ap.add_argument('--rowing', required=True); ap.add_argument('--template', required=True)
     ap.add_argument('--out', required=True); ap.add_argument('--build-id', required=True)
     ap.add_argument('--today', required=True); ap.add_argument('--history'); ap.add_argument('--recent-days', type=int, default=30); ap.add_argument('--dump-weekly')

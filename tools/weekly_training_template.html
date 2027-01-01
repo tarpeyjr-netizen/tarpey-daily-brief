@@ -78,7 +78,7 @@
     <div class="card"><h3>Deadlift (lb)</h3><div class="chart" data-f="dead" data-k="line" data-u="lb" data-d="0"></div></div>
     <div class="card"><h3>Overhead press, all types (lb)</h3><div class="chart" data-f="ohp" data-k="line" data-u="lb" data-d="0"></div></div>
   </div>
-  <p class="note">Weeks with no logged set for a lift are skipped, and lines connect the weeks that have one. Axes do not start at zero. Ringed points are new highs for 2026: heavier than every earlier week.</p>
+  <p class="note">Weeks with no logged set for a lift are skipped, and lines connect the weeks that have one. Axes do not start at zero. Ringed points are new highs: heavier than every earlier week since Dec 29, 2025.</p>
 
   <div class="section-header">Week by week</div>
   <div class="tbl-wrap"><table id="wk"><thead><tr>
@@ -124,7 +124,7 @@ const META = __META_JSON__;
 
   // lede
   $('#lede').innerHTML = 'Week of <b>' + fmtWeek(L.w) + '</b>: <b>' + fx(L.rm, 2) + '</b> miles and <b>' + fx(L.rt, 1) + '</b> minutes running, <b>' + fx(L.wk, 2) + '</b> km rowing. ' +
-    (hits.length ? 'New 2026 high: <b>' + hits.join(', ') + '</b>.' : 'No new lift highs this week.');
+    (hits.length ? 'New high since 2026 began: <b>' + hits.join(', ') + '</b>.' : 'No new lift highs this week.');
 
   // tiles
   function tile(label, val, unit, delta, dunit, d) {
