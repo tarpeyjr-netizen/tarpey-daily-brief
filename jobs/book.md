@@ -8,21 +8,18 @@ Rosters: jobs/rosters/books.csv (title,author,year,country,read) — this week's
 ## Gate
 None. Runs every Thursday.
 
-## 1 — Pick this week's book
-Read jobs/rosters/books.csv from the clone. The CSV row ORDER is the rotation order — never
-re-sort it. Pick deterministically:
+## 1 — Pick this week's books
+Books are picked AT RANDOM, never in list order. Run once, from the clone root:
 
-python3 -c "
-import csv, datetime
-books=list(csv.DictReader(open('jobs/rosters/books.csv')))
-epoch=datetime.date(2026,5,22)
-week=(datetime.date.today().toordinal()-epoch.toordinal())//7
-b=books[week % len(books)]
-print(b['title'],'|',b['author'],'|',b['year'],'|',b['country'])
-"
+python3 jobs/tools/pick_book.py
 
-Do NOT pick The Great Gatsby — it was used for the initial deploy. If the rotation lands on it,
-take the next row instead.
+The "week" line is this week's book (title | author | year | country). The "shelf" line is the
+From Your Shelf book (title | author). Use exactly those two; do not swap or re-roll them.
+
+The script records picks in jobs/rosters/books-history.csv so nothing repeats until its list is
+used up. Commit that file together with the page:
+
+git add -- book.html jobs/rosters/books-history.csv
 
 The CSV has columns, so there is no entry string to parse. An earlier version of this job
 parsed a single text column on the " – " separator, which silently skipped every book written
@@ -51,16 +48,7 @@ Search the web for each of the following. Be accurate — do not invent details.
    recommendation, not a blurb.
 
 ## 2b — Second book: From Your Shelf
-A book Jim has already read, from jobs/rosters/books-read.csv, in row order. Never re-sort.
-
-python3 -c "
-import csv, datetime
-books=list(csv.DictReader(open('jobs/rosters/books-read.csv')))
-epoch=datetime.date(2027,1,7)
-week=(datetime.date.today().toordinal()-epoch.toordinal())//7
-b=books[week % len(books)]
-print(b['title'],'|',b['author'])
-"
+A book Jim has already read: the "shelf" line from section 1.
 
 The list was typed by hand: titles may be misspelled or shortened and authors may be blank or
 partial. Identify the real book and show its correct full title and author. Do not edit the
