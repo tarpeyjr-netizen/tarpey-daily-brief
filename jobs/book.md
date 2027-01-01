@@ -71,6 +71,19 @@ Judge each idea separately. If you find no good evidence either way, write "Not 
 rather than guessing. For contested political ideas, say who disputes it and why, without
 taking a side.
 
+## 2c — Host the covers on the site
+Hotlinked covers fail to load for Jim. For each book, download the cover into the clone and
+point the <img> at the local copy:
+
+mkdir -p covers && curl -sSfL --max-time 60 -o covers/{ISBN}.jpg "{COVER_IMAGE_URL}" && file covers/{ISBN}.jpg
+
+Use the src "/covers/{ISBN}.jpg" only if `file` reports an image. Check that it is the front
+cover of the right book, not a title page, another language or a sequel. If there is no good
+cover, leave the cover block out. If the download itself is blocked, use the remote URL and
+say so in the page's STEP E line. Commit the downloaded files with the page:
+
+git add -- covers/<each downloaded file>
+
 ## 3 — Page shell
 Build stamp first line, above the doctype. Long date via `date +"%A, %B %-d, %Y"`.
 Substitute every {PLACEHOLDER}. No edition history — write the page complete each run.
