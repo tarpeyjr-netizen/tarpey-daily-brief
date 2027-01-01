@@ -1,4 +1,4 @@
-<!-- build: 2026-12-25T080605Z -->
+<!-- build: 2027-01-01T080904Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,50 +6,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Retirement Destination Profile &mdash; The Daily Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#1f3a5f; --gold:#b8860b; --ink:#1c2330; --muted:#6a7280; --line:#e3e6ec; --bg:#f4f6fa; }
+  :root { --black:#0A0A0A; --bone:#F5F5F0; --navy:#0A0A0A; --gold:#0A0A0A; --ink:#0A0A0A; --muted:#0A0A0A; --line:#0A0A0A; --bg:#0A0A0A; --green:#0A0A0A; --red:#0A0A0A; --gray:#0A0A0A;
+    --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:900px; margin:0 auto; }
-  header { background:var(--navy); color:#fff; padding:30px 24px 26px; }
-  .back { display:inline-block; font-size:13px; color:#b9c6da; text-decoration:none; margin-bottom:14px; }
-  header h1 { font-size:25px; font-weight:700; }
-  header .sub { margin-top:6px; font-size:13.5px; color:#b9c6da; }
-  main { padding:28px 24px 56px; }
-  article.edition { margin-bottom:32px; }
-  article.edition + article.edition { border-top:3px solid var(--navy); padding-top:20px; }
-  .ed-head { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); margin-bottom:14px; display:flex; align-items:center; gap:10px; }
-  .tag { display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; padding:3px 9px; border-radius:20px; background:#fdf3d9; color:var(--gold); border:1px solid #f0dfa8; }
-  .tag.intl { background:#e6f0fa; color:var(--navy); border-color:#c5d8f5; }
-  section.dest-card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px 26px; margin-bottom:20px; }
-  h2.dest-name { font-size:22px; color:var(--navy); margin-bottom:2px; }
-  .dest-region { font-size:13.5px; color:var(--muted); margin-bottom:18px; }
-  .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px 24px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0; margin-bottom:20px; }
-  .stat-item { display:flex; flex-direction:column; gap:4px; }
-  .stat-label { font-size:10px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); }
-  .stat-value { font-size:15px; color:var(--ink); line-height:1.35; }
-  h3.topic { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); margin-top:20px; margin-bottom:8px; border-left:3px solid var(--gold); padding-left:8px; }
-  h3.topic:first-of-type { margin-top:0; }
-  p.topic-summary { font-size:14.5px; line-height:1.75; color:var(--ink); }
-  p.topic-summary a { color:#1f5fae; font-weight:600; text-decoration:none; border-bottom:1px solid #c5d8f5; }
-  p.topic-summary a:hover { border-bottom-color:#1f5fae; }
-  a { color:#1f5fae; }
-  .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:22px; }
-  .photo-grid figure { margin:0; }
-  .photo-grid img { width:100%; height:170px; object-fit:cover; border-radius:8px; display:block; background:#e9edf3; }
-  .photo-grid figcaption { font-size:11px; color:var(--muted); margin-top:5px; }
-  .photo-grid figcaption a { color:var(--muted); }
-  footer { text-align:center; font-size:12px; color:var(--muted); padding:24px; }
+  html { -webkit-text-size-adjust:100%; }
+  body { font-family:var(--body); font-weight:400; background:var(--black); color:var(--bone); overflow-x:hidden; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  a { color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px; }
+  a:focus-visible { outline:3px solid currentColor; outline-offset:2px; }
+  header { padding:22px 28px 56px; overflow:hidden; }
+  .top { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:14px; }
+  header .sub { font-size:14px; margin-top:34px; max-width:90ch; line-height:1.5; }
+  .hero { display:grid; grid-template-columns:7fr 5fr; column-gap:36px; margin-top:54px; align-items:end; }
+  h1 { grid-column:1 / -1; font-family:var(--head); font-weight:900; font-style:italic; text-transform:uppercase; line-height:.82; letter-spacing:-.02em; font-size:var(--h1,clamp(60px,15vw,190px)); position:relative; z-index:1; }
+  h1 span { display:block; }
+  h1 .in { padding-left:.55em; }
+  .product { position:relative; min-height:360px; }
+  .statblock { background:var(--bone); color:var(--black); padding:22px 24px 20px; margin-top:64px; align-self:end; }
+  .statblock .lab { font-size:15px; line-height:1.35; }
+  .statblock .big { font-family:var(--head); font-weight:900; font-style:italic; font-size:clamp(110px,15vw,184px); line-height:.86; letter-spacing:-.03em; margin:12px 0 10px -4px; white-space:nowrap; }
+  .statblock .big small { font-size:.4em; letter-spacing:0; }
+  .statblock .src { font-size:12.5px; line-height:1.4; border-top:2px solid var(--black); padding-top:9px; margin-top:12px; }
+  main { padding:0 28px 72px; } main.wrap { max-width:1236px; }
+  footer { border-top:2px solid var(--bone); padding:24px 28px 40px; font-size:13px; }
+  @media(max-width:760px) {
+    header { padding:18px 18px 40px; } main { padding:0 0 48px; } footer { padding:22px 18px 36px; }
+    .hero { grid-template-columns:minmax(0,1fr); margin-top:36px; }
+    .product { min-height:280px; } .statblock { margin-top:28px; }
+    .statblock .big { font-size:clamp(104px,34vw,150px); }
+  }
+
+  :root { --h1:clamp(56px,16.4vw,206px); }
+  .sign { position:absolute; left:0; right:10px; top:34px; transform:rotate(7deg); transform-origin:0 0; }
+  .sign .arm { height:14px; background:var(--bone); width:96%; }
+  .sign .post { position:absolute; left:0; top:-40px; width:14px; height:330px; background:var(--bone); }
+  .sign .chains { display:flex; justify-content:space-between; width:62%; margin-left:20%; } .sign .chains i { width:6px; height:40px; background:var(--bone); }
+  .sign .plank { background:var(--bone); color:var(--black); margin-left:10%; width:84%; padding:20px 20px 18px; border-radius:50% 50% 0 0 / 34px 34px 0 0; font-family:var(--head); font-style:italic; font-weight:900; text-transform:uppercase; text-align:center; line-height:.88; }
+  .sign .plank b { display:block; font-size:clamp(66px,9.4vw,118px); letter-spacing:-.02em; } .sign .plank span { display:block; font-size:clamp(23px,2.9vw,36px); border-top:5px solid var(--black); padding-top:10px; margin-top:10px; line-height:1; }
+  article.edition { padding-top:26px; counter-reset:t; }
+  article.edition + article.edition { margin-top:80px; border-top:8px solid var(--bone); }
+  .ed-head { font-size:15px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:22px; }
+  .tag { background:var(--bone); color:var(--black); padding:3px 10px; font-weight:700; } .tag.intl { background:var(--black); color:var(--bone); border:2px solid var(--bone); padding:1px 8px; }
+  h2.dest-name { font-family:var(--head); font-style:italic; font-weight:900; text-transform:uppercase; font-size:clamp(50px,10vw,124px); line-height:.86; letter-spacing:-.02em; }
+  article.edition:first-child h2.dest-name { font-size:clamp(40px,6vw,72px); }
+  .dest-region { font-size:16px; line-height:1.5; margin:14px 0 28px; max-width:60ch; }
+  .photo-grid { display:grid; grid-template-columns:5fr 3fr 4fr; gap:14px; margin-bottom:30px; align-items:start; }
+  .photo-grid figure { min-width:0; } .photo-grid img { width:100%; height:250px; object-fit:cover; display:block; filter:grayscale(1) contrast(1.35); background:var(--black); }
+  .photo-grid figcaption { font-size:13px; line-height:1.4; margin-top:7px; }
+  .stat-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 24px; background:var(--bone); color:var(--black); padding:28px 28px 30px; margin:0 0 40px 150px; }
+  .stat-label { display:block; font-weight:700; font-size:14px; border-top:4px solid var(--black); padding-top:8px; } .stat-value { display:block; font-size:16px; line-height:1.4; margin-top:5px; }
+  h3.topic { counter-increment:t; font-family:var(--head); font-style:italic; font-weight:900; text-transform:uppercase; font-size:clamp(32px,4.6vw,52px); line-height:.92; border-top:2px solid var(--bone); padding:22px 0 0 180px; margin-top:34px; position:relative; }
+  h3.topic::before { content:counter(t,decimal-leading-zero); position:absolute; left:0; top:22px; font-size:30px; line-height:1; }
+  p.topic-summary { font-size:17px; line-height:1.62; max-width:calc(70ch + 180px); padding:16px 0 0 180px; }
+  @media(max-width:900px) { .stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); margin-left:0; } }
+  @media(max-width:760px) {
+    article.edition { padding-left:18px; padding-right:18px; } .photo-grid { grid-template-columns:minmax(0,1fr); } .photo-grid img { height:210px; }
+    .stat-grid { margin:0 -18px 30px; padding:24px 18px; gap:20px 16px; } h3.topic { padding:46px 0 0; } h3.topic::before { top:16px; font-size:22px; } p.topic-summary { padding-left:0; padding-top:12px; }
+    .sign .post { height:250px; }
+  }
 </style>
 </head>
-
 <body>
 <header><div class="wrap">
-<a class='back' href='/'>&larr; Back to dashboard</a>
-<h1>Retirement Destination Profile</h1>
-<div class="sub">Weekly deep-dive on a potential retirement destination &middot; Friday, December 25, 2026 &middot; showing the last 6 editions</div>
+<div class="top"><a class="back" href="/">&larr; Back to dashboard</a><span>Retirement Destination Profile</span></div>
+<div class="hero">
+<h1><span>Williamsburg</span></h1>
+<div class="product" aria-hidden="true"><div class="sign"><div class="post"></div><div class="arm"></div><div class="chains"><i></i><i></i></div><div class="plank"><b>62&cent;</b><span>city tax per $100</span></div></div></div>
+<div class="statblock"><div class="lab">Share of residents aged 65 or older in James City County, which surrounds Williamsburg. Virginia overall is 18.4%</div><div class="big">27.2<small>%</small></div><div class="src">Source: <a href="https://census.gov/quickfacts/fact/table/jamescitycountyvirginia/PST045224">US Census Bureau QuickFacts</a>, 2024 population estimates. Sign: <a href="https://williamsburgva.gov/DocumentCenter/View/8828/F---Budget-Summaries">City of Williamsburg FY27 budget</a></div></div>
+</div>
+<div class="sub">Weekly deep-dive on a potential retirement destination &middot; Friday, January 1, 2027 &middot; showing the last 6 editions</div>
 </div></header>
 <main class="wrap">
+<article class="edition" data-date="2027-01-01">
+<div class="ed-head"><span class="tag">US Destination</span> Friday, January 1, 2027</div>
+<section class="dest-card">
+<h2 class="dest-name">Williamsburg</h2>
+<div class="dest-region">Independent city, Virginia &middot; Colonial-era college town on the Virginia Peninsula, between Richmond and Norfolk</div>
+<div class="photo-grid">
+  <figure><img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Colonial_Williamsburg_Governor%27s_Palace_Main_Building.JPG" alt="The rebuilt Governor&rsquo;s Palace, Colonial Williamsburg" loading="lazy" onerror="this.style.display='none'"><figcaption>The rebuilt Governor&rsquo;s Palace, Colonial Williamsburg &middot; <a href="https://commons.wikimedia.org/wiki/File:Colonial_Williamsburg_Governor%27s_Palace_Main_Building.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+  <figure><img src="https://upload.wikimedia.org/wikipedia/commons/2/28/Colonial_Williamsburg_at_Night_%2825412267772%29.jpg" alt="The reconstructed colonial Capitol at night" loading="lazy" onerror="this.style.display='none'"><figcaption>The reconstructed colonial Capitol at night &middot; <a href="https://commons.wikimedia.org/wiki/File:Colonial_Williamsburg_at_Night_(25412267772).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+  <figure><img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Rear_view_of_the_Wren_Building%2C_College_of_William_%26_Mary_in_Williamsburg%2C_Virginia%2C_USA_%282008-04-23%29.jpg" alt="The Wren Building at William &amp; Mary, seen from the rear" loading="lazy" onerror="this.style.display='none'"><figcaption>The Wren Building at William &amp; Mary, seen from the rear &middot; <a href="https://commons.wikimedia.org/wiki/File:Rear_view_of_the_Wren_Building,_College_of_William_%26_Mary_in_Williamsburg,_Virginia,_USA_(2008-04-23).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+</div>
+<div class="stat-grid">
+  <div class="stat-item"><span class="stat-label">Population</span><span class="stat-value">~15,400 city (2020 census); ~83,300 in surrounding James City County (2025)</span></div>
+  <div class="stat-item"><span class="stat-label">65+ Population</span><span class="stat-value">~17&ndash;18% of the city (many students); 27.2% of James City County</span></div>
+  <div class="stat-item"><span class="stat-label">Climate</span><span class="stat-value">Humid subtropical; Jan highs ~45&ndash;47&deg;F, Jul highs ~88&ndash;92&deg;F</span></div>
+  <div class="stat-item"><span class="stat-label">Nearest Mountains</span><span class="stat-value">Blue Ridge at Rockfish Gap &mdash; ~140 mi / 2.5&ndash;3 hr (estimate)</span></div>
+  <div class="stat-item"><span class="stat-label">Nearest Beach</span><span class="stat-value">Yorktown Beach, York River &mdash; ~16 mi; Virginia Beach oceanfront &mdash; ~59 mi / ~1 hr 25 min</span></div>
+  <div class="stat-item"><span class="stat-label">Nearest Airport</span><span class="stat-value">PHF &mdash; ~20 mi, very few nonstops; ORF Norfolk &mdash; ~45 mi, 45+ nonstops; RIC Richmond &mdash; ~50 min</span></div>
+  <div class="stat-item"><span class="stat-label">Walk Score</span><span class="stat-value">84 near the center; 21&ndash;32 at addresses further out. No citywide score found</span></div>
+  <div class="stat-item"><span class="stat-label">Crime vs. National</span><span class="stat-value">Below average (violent &minus;45%, property about &minus;32%); trend not readily available</span></div>
+</div>
+<h3 class="topic">Cost of Living</h3><p class="topic-summary">Williamsburg costs noticeably more than average, and housing is why. <a href="https://www.areavibes.com/williamsburg-va/cost-of-living/" target="_blank" rel="noopener noreferrer">AreaVibes</a> puts the overall index at 119 (US = 100), with housing at 165. <a href="https://www.homesnacks.com/va/williamsburg-cost-of-living" target="_blank" rel="noopener noreferrer">HomeSnacks</a> lands close by, at 120 overall and 162 for housing, against 110 for Virginia as a whole. Both are estimates, so read them as &ldquo;roughly 20% above average.&rdquo; A reliable all-in monthly budget for a retiree is not readily available.</p>
+<h3 class="topic">Taxes on Retirement Income</h3><p class="topic-summary">Virginia does not tax Social Security, but pensions, 401(k) withdrawals and traditional IRA withdrawals are generally taxable (<a href="https://tax.virginia.gov/news/virginia-taxes-and-your-retirement" target="_blank" rel="noopener noreferrer">Virginia Tax</a>). From age 65 you may deduct up to $12,000, though for anyone born after January 1, 1939 the amount depends on income. State rates run from 2% to 5.75%. Property tax depends on which side of the city line you buy: the City of Williamsburg charges $0.62 per $100 of assessed value (<a href="https://williamsburgva.gov/DocumentCenter/View/8828/F---Budget-Summaries" target="_blank" rel="noopener noreferrer">City FY27 budget</a>), while James City County charges $0.80, with a temporary two-cent credit this year (<a href="https://www.williamsburgwatch.com/p/james-city-county-approves-413-million" target="_blank" rel="noopener noreferrer">Williamsburg Watch</a>). The county also exempts up to $200,000 of home value for residents 65+ with household income under $55,000 and assets under $200,000, not counting the home (<a href="https://www.whro.org/local-government/2026-09-11/james-city-county-approves-more-tax-exemptions-helmets-for-motorized-bikes" target="_blank" rel="noopener noreferrer">WHRO</a>).</p>
+<h3 class="topic">Housing Market</h3><p class="topic-summary">Prices rose through mid-2026, but sellers have started asking for less. Across greater Williamsburg the median sale price was $485,000 in the second quarter, up 7% in a year, and homes sold for an average of 99.9% of asking (<a href="https://waarealtor.com/2026/08/07/greater-williamsburg-area-market-q2-2026/" target="_blank" rel="noopener noreferrer">Williamsburg Area Association of Realtors</a>). In James City County the median listing price was $540,395 in November 2026, down about 5% from $569,000 a year earlier and well above the US figure of $402,500 (<a href="https://fred.stlouisfed.org/series/MEDLISPRI51095" target="_blank" rel="noopener noreferrer">Realtor.com via FRED</a>). Inside the small city itself the numbers swing widely: Redfin shows a November median of $407,205, down 29.7% in a year, which probably reflects few sales rather than a crash (<a href="https://www.redfin.com/city/20946/VA/Williamsburg" target="_blank" rel="noopener noreferrer">Redfin</a>). A price trend specifically for 2&ndash;3 bedroom homes is not readily available.</p>
+<h3 class="topic">Natural Disaster Risk &amp; Insurance</h3><p class="topic-summary">Hurricanes and coastal storms are the main hazard. Hurricane Isabel in 2003 was described as the costliest disaster in Virginia&rsquo;s history (<a href="https://www.wikipedia.org/wiki/Effects_of_Hurricane_Isabel_in_Virginia" target="_blank" rel="noopener noreferrer">Wikipedia</a>), and Isaias in 2020 cut power locally and brought a suspected tornado to Governor&rsquo;s Land (<a href="https://wydaily.com/local-news/2020/08/04/isaias-brings-strong-winds-heavy-rain-to-the-area/" target="_blank" rel="noopener noreferrer">WYDaily</a>). City officials have said Williamsburg is less prone to flooding than other communities in the regional plan (<a href="https://wydaily.com/latest/local/2017/01/13/williamsburg-city-council-adopts-hazard-mitigation-plan/" target="_blank" rel="noopener noreferrer">WYDaily</a>), and James City County&rsquo;s flood program has earned residents a 25% discount on flood insurance (<a href="https://whro.org/news/local-news/14131-james-city-county-gets-flood-insurance-discount-thanks-to-resilience-efforts" target="_blank" rel="noopener noreferrer">WHRO</a>). Home insurance averages about $2,135 a year for $300,000 of dwelling coverage (<a href="https://www.insurance.com/home-and-renters-insurance/homeowners-insurance-in-williamsburg-va" target="_blank" rel="noopener noreferrer">Insurance.com</a>). Costs are climbing: average premiums across Hampton Roads rose 33% between 2021 and 2024 (<a href="https://www.liveinsurancenews.com/from-northern-virginia-cul-de-sacs-to-richmond-rowhouses-virginias-new-roof-age-law-will-land-very-differently/8578763/" target="_blank" rel="noopener noreferrer">Live Insurance News</a>).</p>
+<h3 class="topic">Sports Proximity</h3><p class="topic-summary">College sports are the local draw. William &amp; Mary played its 2026 football season in the Patriot League, with six home games scheduled at Zable Stadium (<a href="https://wydaily.com/sports/2026/01/02/wm-football-announces-2026-schedule/" target="_blank" rel="noopener noreferrer">WYDaily</a>), and its basketball team plays at Kaplan Arena. For professional baseball, the Triple-A Norfolk Tides play at Harbor Park, though they finished last in the International League in 2026 at 58&ndash;89 (<a href="https://www.mlb.com/milb/norfolk/news/a-look-back-at-the-2026-season" target="_blank" rel="noopener noreferrer">MiLB</a>). Virginia has no major-league teams; the nearest big-league city is Washington, about 150 miles north. For playing rather than watching, the $80 million Greater Williamsburg Sports &amp; Events Center opened in June 2026, with 12 basketball courts that convert to 36 pickleball courts (<a href="https://www.wavy.com/news/local-news/williamsburg/80m-greater-williamsburg-sports-center-opens/" target="_blank" rel="noopener noreferrer">WAVY</a>).</p>
+<h3 class="topic">Senior Services &amp; Community</h3><p class="topic-summary">This is one of Williamsburg&rsquo;s strengths, with three continuing-care communities for a small area. Williamsburg Landing is a nonprofit on 137 wooded acres, offering everything from independent living to skilled nursing and memory care. Patriots Colony is a 55+ nonprofit community on 90 acres, part of Riverside Health (<a href="https://riversideonline.com/patriotscolony" target="_blank" rel="noopener noreferrer">Riverside</a>), and WindsorMeade is a gated community with its own range of care (<a href="https://www.caring.com/senior-living/continuing-care-retirement-communities/virginia/williamsburg" target="_blank" rel="noopener noreferrer">Caring.com</a>). William &amp; Mary runs an Osher Lifelong Learning Institute for people 50 and over, with more than 130 courses offered in fall 2026 for a $200 semester fee (<a href="https://education.wm.edu/centers/osher/" target="_blank" rel="noopener noreferrer">William &amp; Mary</a>). WATA buses connect the area from a central hub at the transportation center (<a href="https://en.wikipedia.org/wiki/Transportation_in_Williamsburg,_Virginia" target="_blank" rel="noopener noreferrer">Wikipedia</a>). Entry fees for the three communities were not readily available this week.</p>
+<h3 class="topic">Healthcare &amp; Hospitals</h3><p class="topic-summary">Two hospitals serve the area. Sentara Williamsburg Regional Medical Center has 145 beds and holds the top CMS rating of 5 stars, up from 4 in 2025 (<a href="https://hospitalcompare.io/profile/sentara-williamsburg-regional-medical-center-va" target="_blank" rel="noopener noreferrer">HospitalCompare, CMS data of Dec 23, 2026</a>). Riverside Doctors&rsquo; Hospital Williamsburg earned an &ldquo;A&rdquo; safety grade from Leapfrog in spring 2026 (<a href="https://www.riversideonline.com/en/about/newscenter/system/leapfrog-spring-2026" target="_blank" rel="noopener noreferrer">Riverside Health</a>), but Leapfrog&rsquo;s site lists a &ldquo;B&rdquo; for fall 2026 (<a href="https://www.hospitalsafetygrade.org/h/riverside-doctors-hospital-williamsburg" target="_blank" rel="noopener noreferrer">Hospital Safety Grade</a>). Most recent sources also give Riverside 5 CMS stars, though one still shows 4, so check Medicare&rsquo;s Care Compare. Larger hospitals in Richmond and Norfolk are each about an hour&rsquo;s drive away.</p>
+</section>
+</article>
 <article class="edition" data-date="2026-12-25">
 <div class="ed-head"><span class="tag">US Destination</span> Friday, December 25, 2026</div>
 <section class="dest-card">
@@ -195,37 +254,8 @@
 <h3 class="topic">Healthcare &amp; Hospitals</h3><p class="topic-summary"><a href="https://www.bannerhealth.com/locations/tucson/banner-university-medical-center-tucson">Banner &ndash; University Medical Center Tucson</a>, the University of Arizona's academic medical center, was named a 2026&ndash;2027 U.S. News Best Regional Hospital and ranked No. 1 in Tucson for the <a href="https://tucson.com/news/community/article_609c6023-4e27-5b09-994d-d83b44d19871.html">fourth straight year</a>. Its Arizona rank is reported as both No. 4 and No. 5. In <a href="https://www.bannerhealth.com/newsroom/press-releases/us-news-rankings">2025&ndash;2026</a> it was rated "High Performing" in cancer, urology and geriatrics. <a href="https://en.wikipedia.org/wiki/Tucson_Medical_Center">Tucson Medical Center</a> is a nonprofit, Mayo Clinic Care Network member licensed for 568 beds. It was ranked No. 2 in Tucson and No. 5 in Arizona by U.S. News (2024&ndash;2025) and holds Comprehensive Stroke Center certification. CMS overall star ratings for both hospitals were not readily available; check <a href="https://www.medicare.gov/care-compare/">Medicare Care Compare</a>.</p>
 </section>
 </article>
-<article class="edition" data-date="2026-11-20">
-<div class="ed-head"><span class="tag">US Destination</span> Friday, November 20, 2026</div>
-<section class="dest-card">
-<h2 class="dest-name">Fort Myers</h2>
-<div class="dest-region">Lee County, Florida &middot; Caloosahatchee River city on Southwest Florida&rsquo;s Gulf Coast</div>
-<div class="photo-grid">
-<figure><img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Fort_Myers_Downtown.JPG" alt="Downtown Fort Myers, Florida" loading="lazy" onerror="this.style.display='none'"><figcaption>Downtown Fort Myers &middot; <a href="https://commons.wikimedia.org/wiki/File:Fort_Myers_Downtown.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
-<figure><img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Caloosahatchee.JPG" alt="The Caloosahatchee River at Fort Myers" loading="lazy" onerror="this.style.display='none'"><figcaption>The Caloosahatchee River &middot; <a href="https://commons.wikimedia.org/wiki/File:Caloosahatchee.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
-<figure><img src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Fishing_on_the_Caloosahatchee_River_%288725104215%29.jpg" alt="Anglers fishing on the Caloosahatchee River" loading="lazy" onerror="this.style.display='none'"><figcaption>Fishing on the Caloosahatchee &middot; <a href="https://commons.wikimedia.org/wiki/File:Fishing_on_the_Caloosahatchee_River_(8725104215).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
-</div>
-<div class="stat-grid">
-  <div class="stat-item"><span class="stat-label">Population</span><span class="stat-value">City about 97,000&ndash;100,000 (estimates vary); Lee County metro about 875,600 (2025) <a href="https://usafacts.org/answers/how-many-people-live-in-the-us/county/lee-county-fl/">USAFacts</a></span></div>
-  <div class="stat-item"><span class="stat-label">65+ Population</span><span class="stat-value">Lee County 28.8% vs 18% US (2024); city about 22% <a href="https://www.neighborhoodscout.com/fl/fort-myers/demographics">NeighborhoodScout</a></span></div>
-  <div class="stat-item"><span class="stat-label">Climate</span><span class="stat-value">Subtropical; hot, humid, rainy summers and mild, dry winters; June&ndash;November hurricane season</span></div>
-  <div class="stat-item"><span class="stat-label">Nearest Mountains</span><span class="stat-value">North Georgia Blue Ridge &mdash; a long day&rsquo;s drive (travel guides cite 10&ndash;12 hours from nearby Naples); exact mileage not readily available</span></div>
-  <div class="stat-item"><span class="stat-label">Nearest Beach</span><span class="stat-value">Fort Myers Beach and Sanibel on the Gulf &mdash; exact distance not readily available</span></div>
-  <div class="stat-item"><span class="stat-label">Nearest Airport</span><span class="stat-value">RSW &mdash; distance not readily available; 80+ nonstop destinations on 15 airlines (Sept 2026) <a href="https://www.flylcpa.com/app/uploads/2026/09/ASU-September-2026-Final.pdf">LCPA</a></span></div>
-  <div class="stat-item"><span class="stat-label">Walk Score</span><span class="stat-value">Citywide 35, car-dependent <a href="https://www.walkscore.com/FL/Fort_Myers">Walk Score</a>; downtown score not readily available</span></div>
-  <div class="stat-item"><span class="stat-label">Crime vs. National</span><span class="stat-value">Violent about 16% and property about 54% above US (2026 estimate); sources conflict, trend not readily available</span></div>
-</div>
-<h3 class="topic">Cost of Living</h3><p class="topic-summary">Estimates put Fort Myers near the national average overall: Payscale data cited by <a href="https://www.pulte.com/blog/cost-of-living-in-fort-myers-florida">Pulte</a> shows it about 1% below average as of March 2026, while <a href="https://redfin.com/living-in/FL/Fort-Myers/6/6208">Redfin</a> puts it 5% above and <a href="https://areavibes.com/fort+myers-fl/cost-of-living">AreaVibes</a> scores it a high 111. Housing is usually the bargain, at 12% below average per Payscale and 18% below per Redfin, which lists average rent near $1,897 a month, though AreaVibes again dissents at 28.8% above. Healthcare runs higher, with AreaVibes at 7.5% above average and <a href="https://www.homesnacks.com/fl/fort-myers-cost-of-living">HomeSnacks</a> at a health index of 108. A reliable monthly retiree budget figure is not readily available.</p>
-<h3 class="topic">Taxes on Retirement Income</h3><p class="topic-summary">Florida has no state personal income tax, so Social Security, pensions and 401(k)/IRA withdrawals are not taxed by the state <a href="https://floridarevenue.com/">Florida DOR</a>. Property tax is the main local bill: the Lee County commission&rsquo;s 2025&ndash;26 levy is 3.7623 mills, with school, city and special-district levies stacked on top <a href="https://www.leepa.org/TaxRoll/LeeTaxesLevyData.pdf">Lee County Property Appraiser</a>, and the total rate for a City of Fort Myers address was not confirmed from an official source. Florida&rsquo;s homestead exemption applies to primary residences, and the 2025 TRIM notice lists an added senior homestead exemption of up to $250,000 for owners under a prior-year household income limit of $37,694 <a href="https://www.leepa.org/TaxRoll/TRIM/2025%20TRIM%20Insert.pdf">LeePA</a>. Check the appraiser&rsquo;s <a href="https://www.leepa.org/Exemption/DownloadSeniorExemptionForms.aspx">senior exemption page</a> for which taxing authorities grant it and at what amount.</p>
-<h3 class="topic">Housing Market</h3><p class="topic-summary">The market has softened: <a href="https://www.propertyshark.com/mason/market-trends/residential/fl/lee/fort-myers">PropertyShark</a> put the Q1 2026 city median near $320,000, down 11.1% year over year, with single-family houses around $410,000 (roughly flat) and condos down 6.3% to $239,000. Redfin&rsquo;s January 2026 median sale price was about $341,500 with 75 days on market and 8.5 months of supply, and Zillow&rsquo;s home value index was $310,708 <a href="https://city-stats.com/florida/fort-myers/housing">City-Stats</a>. For the 12 months ending July 2026 the median was $320,000, up 0.8% <a href="https://movewithmomentum.com/market/fort-myers/">Momentum</a>, so prices look flat with buyers holding the leverage. A specific 2&ndash;3 bedroom price-trend percentage was not readily available.</p>
-<h3 class="topic">Natural Disaster Risk &amp; Insurance</h3><p class="topic-summary">Hurricanes and storm surge are the dominant risks: Hurricane Ian came ashore near Fort Myers Beach as a Category 4 storm on September 28, 2022, and Helene and Milton brought more flooding and wind to Southwest Florida in fall 2024. Florida&rsquo;s insurance market is still recovering, but premiums are easing; Citizens, the state insurer of last resort, recommended its first average rate cut since 2015 <a href="https://www.citizensfla.com/-/20251210-citizens-recommends-rate-cuts-for-most-policyholders">Citizens</a>. The average Lee County Citizens policy drops 4.3%, from $2,923 to $2,797, from July 1, 2026 <a href="https://movewithmomentum.com/home-insurance-cost-fort-myers">Momentum</a>, and private carrier Heritage cut Lee County rates about 6.4%, crediting post-Ian lawsuit reforms <a href="https://www.fox4now.com/news/local-news/florida-insurance-company-heritage-property-announces-rate-decrease-for-homeowners">Fox 4</a>. Flood is excluded from standard homeowners policies, so budget for separate flood coverage near the water.</p>
-<h3 class="topic">Sports Proximity</h3><p class="topic-summary">Fort Myers is a spring training town, with the Boston Red Sox at Fenway-replica JetBlue Park and the Minnesota Twins at Hammond Stadium, less than six miles apart <a href="https://www.mlb.com/twins/news/explore-hammond-stadium-home-of-the-fort-myers-mighty-mussels">MLB.com</a>. Hammond also hosts the Twins&rsquo; minor-league Fort Myers Mighty Mussels each summer <a href="https://www.visitfortmyers.com/spring-training">Visit Fort Myers</a>. Florida Gulf Coast University competes in the ASUN Conference and will host the 2027 ASUN baseball tournament <a href="https://fgcuathletics.com/news/2026/7/29/fgcu-to-host-2027-asun-baseball-2026-asun-volleyball-tournaments.aspx">FGCU Athletics</a>. The nearest regular-season NFL, NHL and MLB franchises are in the Tampa Bay area, though a sourced drive time was not readily available.</p>
-<h3 class="topic">Senior Services &amp; Community</h3><p class="topic-summary">The area is rich in retirement options: Shell Point is a nonprofit life care community offering independent living, assisted living, skilled nursing and memory care, plus classes through its Academy of Lifelong Learning <a href="https://www.caring.com/senior-living/florida/fort-myers/shell-point-retirement-community-fort-myers">Caring.com</a>. Cypress Cove at HealthPark is a second continuing-care community <a href="https://secondact.com/2024/08/27/fort-myers-florida-continuing-care-retirement-communities/">SecondAct</a>. Active-adult choices include Del Webb&rsquo;s Oak Creek <a href="https://www.delwebb.com/homes/florida/fort-myers">Del Webb</a>, Pelican Preserve, Heritage Cove and Legends Golf &amp; Country Club <a href="https://www.mysanibelrealestate.com/resources/buyer-resources/fort-myers-55-communities-guide-active-adult-living-in-southwest-florida">Sanibel Real Estate</a>. A total count of 55+ communities and a sourced list of volunteer and civic programs were not readily available.</p>
-<h3 class="topic">Healthcare &amp; Hospitals</h3><p class="topic-summary">Lee Health, the region&rsquo;s public system, anchors local care. In the 2025 U.S. News Florida rankings Lee Memorial Hospital placed No. 12 and Gulf Coast Medical Center No. 18 in the state <a href="https://www.gulfshorebusiness.com/gb_daily/fort-myers-naples-hospitals-earn-top-rankings-in-florida">Gulf Shore Business</a>. In 2026 all of Lee Health&rsquo;s acute care hospitals were named among Healthgrades&rsquo; America&rsquo;s 50 Best, with Gulf Coast making the list for the first time <a href="https://englewoodreview.com/healthgrades-recognizes-lee-health-acute-care-hospitals-as-americas-50-best/">Englewood Review</a>. Current CMS star ratings for each hospital were not confirmed, so check <a href="https://www.medicare.gov/care-compare/">Care Compare</a> before deciding.</p>
-</section>
-</article>
 </main>
-<footer>The Daily Brief &middot; Retirement Destination Profile</footer>
+<footer><div class="wrap">The Daily Brief &middot; Retirement Destination Profile</div></footer>
 <script>document.querySelectorAll('main a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});</script>
 </body>
 </html>
