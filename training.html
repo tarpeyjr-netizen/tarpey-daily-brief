@@ -1,4 +1,4 @@
-<!-- build: 2026-12-28T071238Z -->
+<!-- build: 2027-01-01T080905Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,128 +6,134 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Training Dashboard &mdash; The Daily Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#1f3a5f; --ink:#1c2330; --muted:#6a7280; --line:#e3e6ec; --bg:#f4f6fa; }
+  :root { --black:#0A0A0A; --bone:#F5F5F0; --navy:#0A0A0A; --gold:#0A0A0A; --ink:#0A0A0A; --muted:#0A0A0A; --line:#0A0A0A; --bg:#0A0A0A; --green:#0A0A0A; --red:#0A0A0A; --gray:#0A0A0A;
+    --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:1100px; margin:0 auto; }
-  header { background:var(--navy); color:#fff; padding:30px 24px 26px; }
-  .back { display:inline-block; font-size:13px; color:#b9c6da; text-decoration:none; margin-bottom:14px; }
-  header h1 { font-size:25px; font-weight:700; }
-  header .sub { margin-top:6px; font-size:13.5px; color:#b9c6da; }
-  main { padding:28px 24px 40px; }
-  .section-header { display:flex; align-items:center; gap:10px; margin:36px 0 16px; padding-bottom:10px; border-bottom:2px solid var(--navy); }
-  .section-header:first-of-type { margin-top:0; }
-  .section-title { font-size:16px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:.05em; }
-  .section-count { font-size:12px; font-weight:600; padding:2px 10px; border-radius:99px; }
-  .count-upper { background:#dbeafe; color:#1e40af; }
-  .count-lower { background:#dcfce7; color:#166534; }
-  .subsection-header { display:flex; align-items:center; gap:10px; margin:20px 0 10px; }
-  .subsection-title { font-size:12.5px; font-weight:700; color:var(--ink); text-transform:uppercase; letter-spacing:.04em; }
-  .subsection-count { font-size:11px; font-weight:600; padding:1px 9px; border-radius:99px; }
-  .count-active { background:#dcfce7; color:#166534; }
-  .count-stalled { background:#fef9c3; color:#854d0e; }
-  .count-dormant { background:#fee2e2; color:#991b1b; }
-  .tbl-wrap { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:20px; }
-  table { width:100%; border-collapse:collapse; font-size:13.5px; }
-  thead tr { background:#f0f4f9; }
-  thead th { padding:10px 13px; text-align:left; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; white-space:nowrap; }
-  thead th.r { text-align:right; }
-  tbody tr { border-top:1px solid var(--line); }
-  tbody tr:hover { background:#f8fafc; }
-  tbody td { padding:10px 13px; vertical-align:middle; }
-  tbody td.r { text-align:right; }
-  .ex-name { font-weight:600; color:var(--ink); }
-  .ex-unit { display:block; font-size:11px; color:var(--muted); font-weight:400; margin-top:1px; }
-  .ex-note { display:block; font-size:11px; color:#92400e; background:#fef3c7; border-radius:4px; padding:2px 6px; margin-top:4px; width:fit-content; }
-  .days-ago { font-weight:600; color:var(--ink); }
-  .days-date { display:block; font-size:11px; color:var(--muted); margin-top:1px; }
-  .peak { font-weight:700; color:var(--navy); }
-  .peak-reps { font-size:11px; color:var(--muted); margin-left:2px; }
-  .sixty-w { font-weight:500; }
-  .sixty-d { display:block; font-size:11px; color:var(--muted); margin-top:1px; }
-  .chg-up { color:#16a34a; font-weight:700; }
-  .chg-down { color:#dc2626; font-weight:700; }
-  .chg-same { color:var(--muted); }
-  .chg-na { color:#d1d5db; }
-  .freq { font-variant-numeric:tabular-nums; }
-  .freq-d { display:block; font-size:10px; color:var(--muted); margin-top:1px; }
-  .summary { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 24px; margin-top:32px; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; }
-  .summary-title { grid-column:1/-1; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-bottom:4px; padding-bottom:10px; border-bottom:1px solid var(--line); }
-  .stat-val { font-size:22px; font-weight:800; color:var(--navy); line-height:1.1; }
-  .stat-lbl { font-size:11px; color:var(--muted); margin-top:3px; }
-  .stat-sub { font-size:11px; color:var(--ink); margin-top:2px; font-weight:500; }
-  footer { text-align:center; font-size:12px; color:var(--muted); padding:24px; border-top:1px solid var(--line); }
-  @media(max-width:700px) { table { font-size:12px; } thead th, tbody td { padding:8px 8px; } }
+  html { -webkit-text-size-adjust:100%; }
+  body { font-family:var(--body); font-weight:400; background:var(--black); color:var(--bone); overflow-x:hidden; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  a { color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px; }
+  a:focus-visible { outline:3px solid currentColor; outline-offset:2px; }
+  header { padding:22px 28px 56px; overflow:hidden; }
+  .top { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:14px; }
+  header .sub { font-size:14px; margin-top:34px; max-width:90ch; line-height:1.5; }
+  .hero { display:grid; grid-template-columns:7fr 5fr; column-gap:36px; margin-top:54px; align-items:end; }
+  h1 { grid-column:1 / -1; font-family:var(--head); font-weight:900; font-style:italic; text-transform:uppercase; line-height:.82; letter-spacing:-.02em; font-size:var(--h1,clamp(60px,15vw,190px)); position:relative; z-index:1; }
+  h1 span { display:block; }
+  h1 .in { padding-left:.55em; }
+  .product { position:relative; min-height:360px; }
+  .statblock { background:var(--bone); color:var(--black); padding:22px 24px 20px; margin-top:64px; align-self:end; }
+  .statblock .lab { font-size:15px; line-height:1.35; }
+  .statblock .big { font-family:var(--head); font-weight:900; font-style:italic; font-size:clamp(110px,15vw,184px); line-height:.86; letter-spacing:-.03em; margin:12px 0 10px -4px; white-space:nowrap; }
+  .statblock .big small { font-size:.4em; letter-spacing:0; }
+  .statblock .src { font-size:12.5px; line-height:1.4; border-top:2px solid var(--black); padding-top:9px; margin-top:12px; }
+  main { padding:0 28px 72px; } main.wrap { max-width:1236px; }
+  footer { border-top:2px solid var(--bone); padding:24px 28px 40px; font-size:13px; }
+  @media(max-width:760px) {
+    header { padding:18px 18px 40px; } main { padding:0 0 48px; } footer { padding:22px 18px 36px; }
+    .hero { grid-template-columns:minmax(0,1fr); margin-top:36px; }
+    .product { min-height:280px; } .statblock { margin-top:28px; }
+    .statblock .big { font-size:clamp(104px,34vw,150px); }
+  }
+
+  :root { --h1:clamp(72px,18.6vw,226px); }
+  .bar { position:absolute; left:-20px; right:-20px; top:150px; height:22px; background:var(--bone); transform:rotate(-13deg); }
+  .bar i { position:absolute; top:50%; transform:translateY(-50%); background:var(--bone); border:5px solid var(--black); display:block; }
+  .bar .a { left:10%; width:38px; height:170px; } .bar .b { left:calc(10% + 34px); width:48px; height:250px; } .bar .c { left:calc(10% + 78px); width:26px; height:80px; }
+  .bar .d { right:10%; width:38px; height:170px; } .bar .e { right:calc(10% + 34px); width:48px; height:250px; } .bar .f { right:calc(10% + 78px); width:26px; height:80px; }
+  .bar em { position:absolute; left:50%; top:-64px; transform:translateX(-50%); font-family:var(--head); font-weight:900; font-size:clamp(36px,4.3vw,54px); line-height:1; text-transform:uppercase; white-space:nowrap; }
+  main { counter-reset:s; padding-top:10px; }
+  .section-header { counter-increment:s; display:grid; grid-template-columns:150px minmax(0,1fr) auto; align-items:end; border-top:8px solid var(--bone); padding-top:20px; margin:64px 0 10px; }
+  .section-header:first-of-type { margin-top:20px; }
+  .section-header::before { content:counter(s,decimal-leading-zero); font-family:var(--head); font-style:italic; font-weight:900; font-size:30px; align-self:start; line-height:1; }
+  .section-title { font-family:var(--head); font-style:italic; font-weight:900; text-transform:uppercase; font-size:clamp(56px,10vw,124px); line-height:.84; letter-spacing:-.02em; } .section-count { font-size:16px; font-weight:700; }
+  .subsection-header { display:flex; gap:12px; align-items:baseline; margin:30px 0 12px 150px; font-family:var(--head); font-style:italic; font-weight:900; font-size:34px; text-transform:uppercase; line-height:1; }
+  .tbl-wrap { background:var(--bone); color:var(--black); margin-left:150px; padding:8px 22px 14px; } 
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  thead th { text-align:left; padding:11px 8px 9px; border-bottom:4px solid var(--black); font-size:13.5px; line-height:1.2; vertical-align:bottom; } thead th.r { text-align:right; } 
+  tbody td { padding:11px 8px; border-bottom:1px solid var(--black); vertical-align:top; } tbody tr:last-child td { border-bottom:0; } td.r { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  td:first-child, th:first-child { padding-left:0; } td:last-child, th:last-child { padding-right:0; }
+  .ex-name { font-weight:700; font-size:16px; } .ex-unit, .ex-note, .days-date, .sixty-d, .freq-d { display:block; font-size:13px; line-height:1.4; margin-top:2px; } .ex-note { border-left:3px solid var(--black); padding-left:8px; margin-top:6px; max-width:38ch; }
+  .peak { font-weight:700; } .peak-reps { font-size:13px; margin-left:3px; } .chg-up, .chg-down { font-weight:700; }
+  .summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px 24px; border-top:8px solid var(--bone); margin-top:72px; padding-top:22px; } .summary-title { grid-column:1/-1; font-size:16px; font-weight:700; }
+  .stat-val { font-family:var(--head); font-style:italic; font-weight:900; font-size:clamp(50px,6.4vw,82px); line-height:.9; white-space:nowrap; } .stat-lbl { font-size:14px; margin-top:7px; line-height:1.35; } .stat-sub { font-size:15px; font-weight:700; margin-top:3px; }
+  @media(max-width:960px) { .tbl-wrap, .subsection-header { margin-left:0; } .section-header { grid-template-columns:60px minmax(0,1fr) auto; } }
+  @media(max-width:760px) {
+    .product { min-height:300px; } .bar { left:-40px; right:-40px; }
+    .section-header { margin:48px 18px 8px; grid-template-columns:minmax(0,1fr) auto; } .section-header::before { grid-column:1/-1; font-size:22px; margin-bottom:8px; } .subsection-header { margin:24px 18px 10px; font-size:28px; }
+    .tbl-wrap { padding:2px 18px 6px; } table, tbody { display:block; } thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    tbody tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 10px; padding:16px 0; border-bottom:2px solid var(--black); } tbody tr:last-child { border-bottom:0; }
+    tbody td { display:block; padding:0; border:0; } td.r { text-align:left; white-space:normal; } td:first-child { grid-column:1/-1; } .ex-note { max-width:none; }
+    td.r::before { display:block; font-size:12.5px; margin-bottom:1px; font-weight:400; } td:nth-child(2)::before { content:"Last done"; } td:nth-child(3)::before { content:"Recent"; } td:nth-child(4)::before { content:"Peak"; } td:nth-child(5)::before { content:"~60 days ago"; } td:nth-child(6)::before { content:"Change"; } td:nth-child(7)::before { content:"30d / 60d"; }
+    .summary { grid-template-columns:repeat(2,minmax(0,1fr)); margin:52px 18px 0; }
+  }
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="back" href="/">&larr; Back to dashboard</a>
-  <h1>Training Dashboard</h1>
-  <div class="sub">Updated Monday, December 28 2026 &nbsp;&middot;&nbsp; Source: 2026 training log &nbsp;&middot;&nbsp; ~60 days ago = October 29</div>
+<div class="top"><a class="back" href="/">&larr; Back to dashboard</a><span>Training Dashboard</span></div>
+<div class="hero">
+<h1><span>Hip thrust</span><span class="in">leads</span></h1>
+<div class="product" aria-hidden="true"><div class="bar"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i><em>300 &times; 10</em></div></div>
+<div class="statblock"><div class="lab">Pounds on the bar for 10 reps of barbell hip thrust on Dec 20, the heaviest recent set among active lifts</div><div class="big">300<small>lb</small></div><div class="src">Source: 2026 training log. Its latest entry is Sunday, Dec 27.</div></div>
+</div>
+<div class="sub">Updated Friday, January 1 2027 &nbsp;&middot;&nbsp; Source: 2026 training log &nbsp;&middot;&nbsp; ~60 days ago = November 2</div>
 </div></header>
 <main class="wrap">
-<div class="section-header"><span class="section-title">Active</span><span class="section-count count-active">33 exercises</span></div>
-<div class="subsection-header"><span class="subsection-title">Upper Body</span><span class="subsection-count count-upper">23</span></div>
+<div class="section-header"><span class="section-title">Active</span><span class="section-count count-active">29 exercises</span></div>
+<div class="subsection-header"><span class="subsection-title">Upper Body</span><span class="subsection-count count-upper">19</span></div>
 <div class="tbl-wrap"><table><thead><tr><th>Exercise</th><th class="r">Last Performed</th><th class="r">Recent Weight</th><th class="r">Peak Set</th><th class="r">~60 Days Ago</th><th class="r">Change</th><th class="r">Freq (30d / 60d)</th></tr></thead><tbody>
 <tr>
   <td><span class="ex-name">Seated Cable Row</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">9 days ago</span><span class="days-date">December 19</span></td>
+  <td class="r"><span class="days-ago">13 days ago</span><span class="days-date">December 19</span></td>
   <td class="r"><span class="peak">210 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">210 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="sixty-w">205 lbs × 9</span><span class="sixty-d">October 31</span></td>
   <td class="r chg-up">↑ 2%</td>
-  <td class="r"><span class="freq">3 / 9</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">3 / 8</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Barbell Bench Press</span><span class="ex-unit">bar total · lbs</span><span class="ex-note">ℹ️ Oct 27 (light, 155 × 10) and Oct 31 are equally close to the 60-day mark; the heavier Oct 31 day is used. A 220 attempt on Dec 19 failed about halfway up</span></td>
-  <td class="r"><span class="days-ago">9 days ago</span><span class="days-date">December 19</span></td>
+  <td><span class="ex-name">Barbell Bench Press</span><span class="ex-unit">bar total · lbs</span><span class="ex-note">A 220 attempt on Dec 19 failed about halfway up</span></td>
+  <td class="r"><span class="days-ago">13 days ago</span><span class="days-date">December 19</span></td>
   <td class="r"><span class="peak">200 lbs</span><span class="peak-reps">× 3</span></td>
   <td class="r"><span class="peak">215 lbs</span><span class="peak-reps">× 2</span></td>
   <td class="r"><span class="sixty-w">180 lbs × 8</span><span class="sixty-d">October 31</span></td>
   <td class="r chg-up">↑ 19%</td>
-  <td class="r"><span class="freq">5 / 11</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">4 / 10</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Machine Chest Press</span><span class="ex-unit">stack/machine · lbs</span><span class="ex-note">ℹ️ First logged Dec 26, on a hotel machine</span></td>
-  <td class="r"><span class="days-ago">2 days ago</span><span class="days-date">December 26</span></td>
+  <td><span class="ex-name">Machine Chest Press</span><span class="ex-unit">stack/machine · lbs</span><span class="ex-note">First logged Dec 26, on a hotel machine</span></td>
+  <td class="r"><span class="days-ago">6 days ago</span><span class="days-date">December 26</span></td>
   <td class="r"><span class="peak">165 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">165 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">1 / 1</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Lat Pulldown</span><span class="ex-unit">stack/machine · lbs</span><span class="ex-note">ℹ️ New peak Dec 26 (wide grip, hotel machine). Mixes wide, close and narrow grips</span></td>
-  <td class="r"><span class="days-ago">2 days ago</span><span class="days-date">December 26</span></td>
+  <td><span class="ex-name">Lat Pulldown</span><span class="ex-unit">stack/machine · lbs</span><span class="ex-note">Dec 26 was wide grip on a hotel machine. Mixes wide, close and narrow grips</span></td>
+  <td class="r"><span class="days-ago">6 days ago</span><span class="days-date">December 26</span></td>
   <td class="r"><span class="peak">145 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="peak">145 lbs</span><span class="peak-reps">× 8</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">1 / 1</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Swiss-Bar Overhead Press</span><span class="ex-unit">bar total · lbs</span></td>
-  <td class="r"><span class="days-ago">9 days ago</span><span class="days-date">December 19</span></td>
+  <td class="r"><span class="days-ago">13 days ago</span><span class="days-date">December 19</span></td>
   <td class="r"><span class="peak">100 lbs</span><span class="peak-reps">× 6</span></td>
   <td class="r"><span class="peak">100 lbs</span><span class="peak-reps">× 6</span></td>
   <td class="r"><span class="sixty-w">85 lbs × 10</span><span class="sixty-d">October 31</span></td>
   <td class="r chg-up">↑ 18%</td>
-  <td class="r"><span class="freq">3 / 6</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">3 / 5</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Barbell Overhead Press</span><span class="ex-unit">bar total · lbs</span><span class="ex-note">ℹ️ Includes Jan “seated OH press” and the Oct 3 / Nov 28 “OH Press” entries</span></td>
-  <td class="r"><span class="days-ago">30 days ago</span><span class="days-date">November 28</span></td>
-  <td class="r"><span class="peak">90 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="peak">95 lbs</span><span class="peak-reps">× 8</span></td>
-  <td class="r"><span class="sixty-w">70 lbs × 10</span><span class="sixty-d">October 3</span></td>
-  <td class="r chg-up">↑ 36%</td>
-  <td class="r"><span class="freq">1 / 1</span><span class="freq-d">sessions</span></td>
-</tr>
-<tr>
-  <td><span class="ex-name">Dumbbell Bench Press</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">ℹ️ Nov 8 comparison was a light day (Oct 17 was 70 × 8), so % change overstates progress</span></td>
-  <td class="r"><span class="days-ago">6 days ago</span><span class="days-date">December 22</span></td>
+  <td><span class="ex-name">Dumbbell Bench Press</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">Nov 8 comparison was a light day (Oct 17 was 70 × 8), so % change overstates progress</span></td>
+  <td class="r"><span class="days-ago">10 days ago</span><span class="days-date">December 22</span></td>
   <td class="r"><span class="peak">60 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">70 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="sixty-w">40 lbs × 12</span><span class="sixty-d">November 8</span></td>
@@ -136,7 +142,7 @@
 </tr>
 <tr>
   <td><span class="ex-name">Straight-Arm Pulldown</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">20 days ago</span><span class="days-date">December 8</span></td>
+  <td class="r"><span class="days-ago">24 days ago</span><span class="days-date">December 8</span></td>
   <td class="r"><span class="peak">60 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">70 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="sixty-w">70 lbs × 8</span><span class="sixty-d">October 27</span></td>
@@ -144,107 +150,89 @@
   <td class="r"><span class="freq">1 / 2</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Dumbbell Shrug</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">30 days ago</span><span class="days-date">November 28</span></td>
-  <td class="r"><span class="peak">55 lbs</span><span class="peak-reps">× 15</span></td>
-  <td class="r"><span class="peak">55 lbs</span><span class="peak-reps">× 15</span></td>
-  <td class="r"><span class="sixty-w">45 lbs × 12</span><span class="sixty-d">October 29</span></td>
-  <td class="r chg-up">↑ 22%</td>
-  <td class="r"><span class="freq">1 / 3</span><span class="freq-d">sessions</span></td>
-</tr>
-<tr>
-  <td><span class="ex-name">Single-Arm DB Row</span><span class="ex-unit">single dumbbell · lbs</span><span class="ex-note">ℹ️ Dec 26 kettlebell rows tracked separately</span></td>
-  <td class="r"><span class="days-ago">6 days ago</span><span class="days-date">December 22</span></td>
+  <td><span class="ex-name">Single-Arm DB Row</span><span class="ex-unit">single dumbbell · lbs</span><span class="ex-note">Nov 3 comparison was a light day (Oct 29 was 50 × 10), so % change overstates progress. Dec 26 kettlebell rows tracked separately</span></td>
+  <td class="r"><span class="days-ago">10 days ago</span><span class="days-date">December 22</span></td>
   <td class="r"><span class="peak">55 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">65 lbs</span><span class="peak-reps">× 8</span></td>
-  <td class="r"><span class="sixty-w">50 lbs × 10</span><span class="sixty-d">October 29</span></td>
-  <td class="r chg-up">↑ 30%</td>
-  <td class="r"><span class="freq">3 / 5</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="sixty-w">40 lbs × 12</span><span class="sixty-d">November 3</span></td>
+  <td class="r chg-up">↑ 63%</td>
+  <td class="r"><span class="freq">2 / 4</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Incline DB Press</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">9 days ago</span><span class="days-date">December 19</span></td>
+  <td class="r"><span class="days-ago">13 days ago</span><span class="days-date">December 19</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">55 lbs</span><span class="peak-reps">× 12</span></td>
-  <td class="r"><span class="sixty-w">40 lbs × 12</span><span class="sixty-d">October 31</span></td>
+  <td class="r"><span class="sixty-w">40 lbs × 12</span><span class="sixty-d">November 3</span></td>
   <td class="r chg-up">↑ 38%</td>
-  <td class="r"><span class="freq">6 / 12</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">4 / 11</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Face Pull</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">22 days ago</span><span class="days-date">December 6</span></td>
+  <td class="r"><span class="days-ago">26 days ago</span><span class="days-date">December 6</span></td>
   <td class="r"><span class="peak">45 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="sixty-w">50 lbs × 12</span><span class="sixty-d">November 1</span></td>
   <td class="r chg-same">→ 0%</td>
-  <td class="r"><span class="freq">2 / 5</span><span class="freq-d">sessions</span></td>
-</tr>
-<tr>
-  <td><span class="ex-name">Tricep Pushdown</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">27 days ago</span><span class="days-date">December 1</span></td>
-  <td class="r"><span class="peak">45 lbs</span><span class="peak-reps">× 12</span></td>
-  <td class="r"><span class="peak">45 lbs</span><span class="peak-reps">× 20</span></td>
-  <td class="r"><span class="sixty-w">45 lbs × 12</span><span class="sixty-d">November 21</span></td>
-  <td class="r chg-same">→ 0%</td>
   <td class="r"><span class="freq">1 / 4</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">DB Overhead Press</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">ℹ️ Warm-up primer sets excluded; Dec 26 kettlebell presses tracked separately</span></td>
-  <td class="r"><span class="days-ago">6 days ago</span><span class="days-date">December 22</span></td>
+  <td><span class="ex-name">DB Overhead Press</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">Warm-up primer sets excluded; Dec 26 kettlebell presses tracked separately</span></td>
+  <td class="r"><span class="days-ago">10 days ago</span><span class="days-date">December 22</span></td>
   <td class="r"><span class="peak">44 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="peak">44 lbs</span><span class="peak-reps">× 8</span></td>
-  <td class="r"><span class="sixty-w">40 lbs × 8</span><span class="sixty-d">October 27</span></td>
+  <td class="r"><span class="sixty-w">40 lbs × 8</span><span class="sixty-d">November 3</span></td>
   <td class="r chg-up">↑ 10%</td>
-  <td class="r"><span class="freq">4 / 7</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">3 / 7</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Single-Arm KB Row</span><span class="ex-unit">single kettlebell · lbs</span><span class="ex-note">ℹ️ First logged Dec 26</span></td>
-  <td class="r"><span class="days-ago">2 days ago</span><span class="days-date">December 26</span></td>
+  <td><span class="ex-name">Single-Arm KB Row</span><span class="ex-unit">single kettlebell · lbs</span><span class="ex-note">First logged Dec 26</span></td>
+  <td class="r"><span class="days-ago">6 days ago</span><span class="days-date">December 26</span></td>
   <td class="r"><span class="peak">44 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">44 lbs</span><span class="peak-reps">× 12</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">1 / 1</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Single-Arm KB Overhead Press</span><span class="ex-unit">single kettlebell · lbs</span><span class="ex-note">ℹ️ First logged Dec 26</span></td>
-  <td class="r"><span class="days-ago">2 days ago</span><span class="days-date">December 26</span></td>
+  <td><span class="ex-name">Single-Arm KB Overhead Press</span><span class="ex-unit">single kettlebell · lbs</span><span class="ex-note">First logged Dec 26</span></td>
+  <td class="r"><span class="days-ago">6 days ago</span><span class="days-date">December 26</span></td>
   <td class="r"><span class="peak">35 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">35 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">1 / 1</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">DB Biceps Curl</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">ℹ️ Dec 26 was done on an incline</span></td>
-  <td class="r"><span class="days-ago">2 days ago</span><span class="days-date">December 26</span></td>
+  <td><span class="ex-name">DB Biceps Curl</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">Dec 26 was done on an incline</span></td>
+  <td class="r"><span class="days-ago">6 days ago</span><span class="days-date">December 26</span></td>
   <td class="r"><span class="peak">27.5 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">27.5 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">25 lbs × 10</span><span class="sixty-d">October 27</span></td>
+  <td class="r"><span class="sixty-w">25 lbs × 10</span><span class="sixty-d">November 3</span></td>
   <td class="r chg-up">↑ 10%</td>
-  <td class="r"><span class="freq">5 / 9</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">5 / 8</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">DB Upright Row</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">ℹ️ New peak Dec 26. First logged Nov 22, so the ~60-day comparison is 24 days off the mark</span></td>
-  <td class="r"><span class="days-ago">2 days ago</span><span class="days-date">December 26</span></td>
+  <td><span class="ex-name">DB Upright Row</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">First logged Nov 22, so the ~60-day comparison is 20 days off the mark</span></td>
+  <td class="r"><span class="days-ago">6 days ago</span><span class="days-date">December 26</span></td>
   <td class="r"><span class="peak">27.5 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">27.5 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="sixty-w">12 lbs × 15</span><span class="sixty-d">November 22</span></td>
   <td class="r chg-up">↑ 129%</td>
-  <td class="r"><span class="freq">6 / 7</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">5 / 7</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Reverse Pec Deck</span><span class="ex-unit">stack/machine · lbs</span><span class="ex-note">ℹ️ First logged Dec 22, as 2 × 22 × 15</span></td>
-  <td class="r"><span class="days-ago">6 days ago</span><span class="days-date">December 22</span></td>
+  <td><span class="ex-name">Reverse Pec Deck</span><span class="ex-unit">stack/machine · lbs</span><span class="ex-note">First logged Dec 22, as 2 × 22 × 15</span></td>
+  <td class="r"><span class="days-ago">10 days ago</span><span class="days-date">December 22</span></td>
   <td class="r"><span class="peak">22 lbs</span><span class="peak-reps">× 15</span></td>
   <td class="r"><span class="peak">22 lbs</span><span class="peak-reps">× 15</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">1 / 1</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Weighted Decline Push-up</span><span class="ex-unit">added weight · lbs</span><span class="ex-note">ℹ️ Bodyweight + 20 lbs; bodyweight-only sets not tracked</span></td>
-  <td class="r"><span class="days-ago">13 days ago</span><span class="days-date">December 15</span></td>
+  <td><span class="ex-name">Weighted Decline Push-up</span><span class="ex-unit">added weight · lbs</span><span class="ex-note">Bodyweight + 20 lbs; bodyweight-only sets not tracked</span></td>
+  <td class="r"><span class="days-ago">17 days ago</span><span class="days-date">December 15</span></td>
   <td class="r"><span class="peak">20 lbs</span><span class="peak-reps">× 15</span></td>
   <td class="r"><span class="peak">20 lbs</span><span class="peak-reps">× 15</span></td>
   <td class="r"><span class="sixty-w">20 lbs × 15</span><span class="sixty-d">October 24</span></td>
@@ -252,56 +240,47 @@
   <td class="r"><span class="freq">1 / 1</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Weighted Pull-up</span><span class="ex-unit">added weight · lbs</span><span class="ex-note">ℹ️ Bodyweight + 20 lbs; bodyweight-only pull-up sets not tracked</span></td>
-  <td class="r"><span class="days-ago">27 days ago</span><span class="days-date">December 1</span></td>
-  <td class="r"><span class="peak">20 lbs</span><span class="peak-reps">× 6</span></td>
-  <td class="r"><span class="peak">20 lbs</span><span class="peak-reps">× 6</span></td>
-  <td class="r"><span class="sixty-w">20 lbs × 6</span><span class="sixty-d">October 27</span></td>
-  <td class="r chg-same">→ 0%</td>
-  <td class="r"><span class="freq">1 / 3</span><span class="freq-d">sessions</span></td>
-</tr>
-<tr>
-  <td><span class="ex-name">Lateral Raise</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">ℹ️ Mix of dumbbell and cable sessions. Dec 26 was a light hotel session</span></td>
-  <td class="r"><span class="days-ago">2 days ago</span><span class="days-date">December 26</span></td>
+  <td><span class="ex-name">Lateral Raise</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">Mix of dumbbell and cable sessions. Nov 3 comparison was a light day (Oct 31 was 20 × 12), so % change overstates progress</span></td>
+  <td class="r"><span class="days-ago">6 days ago</span><span class="days-date">December 26</span></td>
   <td class="r"><span class="peak">11 lbs</span><span class="peak-reps">× 16</span></td>
   <td class="r"><span class="peak">22.5 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">20 lbs × 12</span><span class="sixty-d">October 31</span></td>
-  <td class="r chg-up">↑ 13%</td>
-  <td class="r"><span class="freq">8 / 16</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="sixty-w">15 lbs × 12</span><span class="sixty-d">November 3</span></td>
+  <td class="r chg-up">↑ 50%</td>
+  <td class="r"><span class="freq">6 / 15</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Rear Delt Fly</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">ℹ️ Apr 4 “2 × 45 dbs × 15” excluded as a probable typo; Dec 22 reverse pec deck tracked separately</span></td>
-  <td class="r"><span class="days-ago">9 days ago</span><span class="days-date">December 19</span></td>
+  <td><span class="ex-name">Rear Delt Fly</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">Nov 1 and Nov 3 are equally close to the 60-day mark; the heavier Nov 1 is used. Apr 4 “2 × 45 dbs × 15” excluded as a probable typo</span></td>
+  <td class="r"><span class="days-ago">13 days ago</span><span class="days-date">December 19</span></td>
   <td class="r"><span class="peak">10 lbs</span><span class="peak-reps">× 15</span></td>
   <td class="r"><span class="peak">12 lbs</span><span class="peak-reps">× 16</span></td>
   <td class="r"><span class="sixty-w">12 lbs × 14</span><span class="sixty-d">November 1</span></td>
   <td class="r chg-same">→ 0%</td>
-  <td class="r"><span class="freq">5 / 9</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">3 / 8</span><span class="freq-d">sessions</span></td>
 </tr>
 </tbody></table></div>
 <div class="subsection-header"><span class="subsection-title">Lower Body</span><span class="subsection-count count-lower">10</span></div>
 <div class="tbl-wrap"><table><thead><tr><th>Exercise</th><th class="r">Last Performed</th><th class="r">Recent Weight</th><th class="r">Peak Set</th><th class="r">~60 Days Ago</th><th class="r">Change</th><th class="r">Freq (30d / 60d)</th></tr></thead><tbody>
 <tr>
   <td><span class="ex-name">Barbell Hip Thrust</span><span class="ex-unit">bar total · lbs</span></td>
-  <td class="r"><span class="days-ago">8 days ago</span><span class="days-date">December 20</span></td>
+  <td class="r"><span class="days-ago">12 days ago</span><span class="days-date">December 20</span></td>
   <td class="r"><span class="peak">300 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">300 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="sixty-w">290 lbs × 10</span><span class="sixty-d">November 1</span></td>
   <td class="r chg-up">↑ 3%</td>
-  <td class="r"><span class="freq">2 / 4</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">2 / 3</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Hex-Bar Deadlift</span><span class="ex-unit">bar total · lbs</span><span class="ex-note">ℹ️ Dec 20 285 × 6 was cluster style (1 rep every :35; 7th rep failed)</span></td>
-  <td class="r"><span class="days-ago">8 days ago</span><span class="days-date">December 20</span></td>
+  <td><span class="ex-name">Hex-Bar Deadlift</span><span class="ex-unit">bar total · lbs</span><span class="ex-note">Dec 20 285 × 6 was cluster style (1 rep every :35; 7th rep failed)</span></td>
+  <td class="r"><span class="days-ago">12 days ago</span><span class="days-date">December 20</span></td>
   <td class="r"><span class="peak">285 lbs</span><span class="peak-reps">× 6</span></td>
   <td class="r"><span class="peak">285 lbs</span><span class="peak-reps">× 6</span></td>
   <td class="r"><span class="sixty-w">255 lbs × 8</span><span class="sixty-d">November 1</span></td>
   <td class="r chg-up">↑ 12%</td>
-  <td class="r"><span class="freq">3 / 5</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">2 / 4</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Leg Press</span><span class="ex-unit">stack/machine · lbs</span><span class="ex-note">ℹ️ Dec 27 was a hotel machine (low foot 242 × 10, high foot 265 × 12), so weights may not compare. Also mixes Lateral Leg Press (Jun–Nov 15) with plain “Leg Press”</span></td>
-  <td class="r"><span class="days-ago">1 day ago</span><span class="days-date">December 27</span></td>
+  <td><span class="ex-name">Leg Press</span><span class="ex-unit">stack/machine · lbs</span><span class="ex-note">Dec 27 was a hotel machine (low foot 242 × 10, high foot 265 × 12), so weights may not compare. Also mixes Lateral Leg Press (Jun–Nov 15) with plain “Leg Press”</span></td>
+  <td class="r"><span class="days-ago">5 days ago</span><span class="days-date">December 27</span></td>
   <td class="r"><span class="peak">265 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">360 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="sixty-w">360 lbs × 8</span><span class="sixty-d">October 25</span></td>
@@ -309,80 +288,116 @@
   <td class="r"><span class="freq">3 / 5</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Barbell Back Squat</span><span class="ex-unit">bar total · lbs</span><span class="ex-note">ℹ️ Dec 20 top set 250 × 10 was cluster style (1 rep every :35)</span></td>
-  <td class="r"><span class="days-ago">8 days ago</span><span class="days-date">December 20</span></td>
+  <td><span class="ex-name">Barbell Back Squat</span><span class="ex-unit">bar total · lbs</span><span class="ex-note">Dec 20 top set 250 × 10 was cluster style (1 rep every :35)</span></td>
+  <td class="r"><span class="days-ago">12 days ago</span><span class="days-date">December 20</span></td>
   <td class="r"><span class="peak">250 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">250 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="sixty-w">240 lbs × 5</span><span class="sixty-d">November 1</span></td>
   <td class="r chg-up">↑ 4%</td>
-  <td class="r"><span class="freq">3 / 5</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">2 / 4</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">B-Stance KB Hinge (offset)</span><span class="ex-unit">two kettlebells, total · lbs</span><span class="ex-note">ℹ️ First logged Dec 27: 35 on the working side, 44 on the other</span></td>
-  <td class="r"><span class="days-ago">1 day ago</span><span class="days-date">December 27</span></td>
+  <td><span class="ex-name">B-Stance KB Hinge (offset)</span><span class="ex-unit">two kettlebells, total · lbs</span><span class="ex-note">First logged Dec 27: 35 on the working side, 44 on the other</span></td>
+  <td class="r"><span class="days-ago">5 days ago</span><span class="days-date">December 27</span></td>
   <td class="r"><span class="peak">79 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">79 lbs</span><span class="peak-reps">× 12</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">1 / 1</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">B-Stance DB RDL</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">ℹ️ Peak set Dec 24. Dec 27 kettlebell version tracked separately</span></td>
-  <td class="r"><span class="days-ago">4 days ago</span><span class="days-date">December 24</span></td>
+  <td><span class="ex-name">B-Stance DB RDL</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">Nov 5 comparison was lighter than Oct 29 (45 × 10). Dec 27 kettlebell version tracked separately</span></td>
+  <td class="r"><span class="days-ago">8 days ago</span><span class="days-date">December 24</span></td>
   <td class="r"><span class="peak">55 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">55 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">45 lbs × 10</span><span class="sixty-d">October 29</span></td>
-  <td class="r chg-up">↑ 22%</td>
-  <td class="r"><span class="freq">4 / 7</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="sixty-w">40 lbs × 10</span><span class="sixty-d">November 5</span></td>
+  <td class="r chg-up">↑ 38%</td>
+  <td class="r"><span class="freq">4 / 6</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Goblet Squat</span><span class="ex-unit">single dumbbell · lbs</span><span class="ex-note">ℹ️ Mostly a loaded warm-up before squats/deadlifts</span></td>
-  <td class="r"><span class="days-ago">8 days ago</span><span class="days-date">December 20</span></td>
+  <td><span class="ex-name">Goblet Squat</span><span class="ex-unit">single dumbbell · lbs</span><span class="ex-note">Mostly a loaded warm-up before squats/deadlifts</span></td>
+  <td class="r"><span class="days-ago">12 days ago</span><span class="days-date">December 20</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">55 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="sixty-w">50 lbs × 8</span><span class="sixty-d">November 1</span></td>
   <td class="r chg-up">↑ 10%</td>
-  <td class="r"><span class="freq">3 / 4</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="freq">2 / 3</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Kettlebell Swing</span><span class="ex-unit">single kettlebell · lbs</span><span class="ex-note">ℹ️ First logged Dec 27</span></td>
-  <td class="r"><span class="days-ago">1 day ago</span><span class="days-date">December 27</span></td>
+  <td><span class="ex-name">Kettlebell Swing</span><span class="ex-unit">single kettlebell · lbs</span><span class="ex-note">First logged Dec 27</span></td>
+  <td class="r"><span class="days-ago">5 days ago</span><span class="days-date">December 27</span></td>
   <td class="r"><span class="peak">44 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">44 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">1 / 1</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Bulgarian Split Squat</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">ℹ️ Jan–Mar peak (70 lbs) was logged suitcase style, possibly total load; % change likely overstates progress</span></td>
-  <td class="r"><span class="days-ago">4 days ago</span><span class="days-date">December 24</span></td>
+  <td><span class="ex-name">Bulgarian Split Squat</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">Jan–Mar peak (70 lbs) was logged suitcase style, possibly total load; % change likely overstates progress</span></td>
+  <td class="r"><span class="days-ago">8 days ago</span><span class="days-date">December 24</span></td>
   <td class="r"><span class="peak">33 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">70 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">22.5 lbs × 10</span><span class="sixty-d">October 29</span></td>
-  <td class="r chg-up">↑ 211%</td>
-  <td class="r"><span class="freq">4 / 7</span><span class="freq-d">sessions</span></td>
+  <td class="r"><span class="sixty-w">30 lbs × 10</span><span class="sixty-d">November 5</span></td>
+  <td class="r chg-up">↑ 133%</td>
+  <td class="r"><span class="freq">4 / 6</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Front-Foot-Elevated Reverse Lunge</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">ℹ️ New peak Dec 24. Loaded sets started Dec 13 (2 × 5); earlier sessions were bodyweight</span></td>
-  <td class="r"><span class="days-ago">4 days ago</span><span class="days-date">December 24</span></td>
+  <td><span class="ex-name">Front-Foot-Elevated Reverse Lunge</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">New peak Dec 24. Loaded sets started Dec 13 (2 × 5); earlier sessions were bodyweight</span></td>
+  <td class="r"><span class="days-ago">8 days ago</span><span class="days-date">December 24</span></td>
   <td class="r"><span class="peak">15 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">15 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">3 / 3</span><span class="freq-d">sessions</span></td>
 </tr>
 </tbody></table></div>
-<div class="section-header"><span class="section-title">Stalled</span><span class="section-count count-stalled">1 exercise</span></div>
-<div class="subsection-header"><span class="subsection-title">Upper Body</span><span class="subsection-count count-upper">1</span></div>
+<div class="section-header"><span class="section-title">Stalled</span><span class="section-count count-stalled">5 exercises</span></div>
+<div class="subsection-header"><span class="subsection-title">Upper Body</span><span class="subsection-count count-upper">5</span></div>
 <div class="tbl-wrap"><table><thead><tr><th>Exercise</th><th class="r">Last Performed</th><th class="r">Recent Weight</th><th class="r">Peak Set</th><th class="r">~60 Days Ago</th><th class="r">Change</th><th class="r">Freq (30d / 60d)</th></tr></thead><tbody>
 <tr>
+  <td><span class="ex-name">Barbell Overhead Press</span><span class="ex-unit">bar total · lbs</span><span class="ex-note">Includes Jan “seated OH press” and the Oct 3 / Nov 28 “OH Press” entries. Nov 28 is both the latest session and the closest to the 60-day mark</span></td>
+  <td class="r"><span class="days-ago">34 days ago</span><span class="days-date">November 28</span></td>
+  <td class="r"><span class="peak">90 lbs</span><span class="peak-reps">× 10</span></td>
+  <td class="r"><span class="peak">95 lbs</span><span class="peak-reps">× 8</span></td>
+  <td class="r"><span class="sixty-w">90 lbs × 10</span><span class="sixty-d">November 28</span></td>
+  <td class="r chg-up">↑ 6%</td>
+  <td class="r"><span class="freq">0 / 1</span><span class="freq-d">sessions</span></td>
+</tr>
+<tr>
   <td><span class="ex-name">EZ-Bar Curl</span><span class="ex-unit">bar total · lbs</span></td>
-  <td class="r"><span class="days-ago">37 days ago</span><span class="days-date">November 21</span></td>
+  <td class="r"><span class="days-ago">41 days ago</span><span class="days-date">November 21</span></td>
   <td class="r"><span class="peak">60 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">70 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="sixty-w">70 lbs × 8</span><span class="sixty-d">November 14</span></td>
   <td class="r chg-same">→ 0%</td>
   <td class="r"><span class="freq">0 / 2</span><span class="freq-d">sessions</span></td>
+</tr>
+<tr>
+  <td><span class="ex-name">Dumbbell Shrug</span><span class="ex-unit">per dumbbell · lbs</span></td>
+  <td class="r"><span class="days-ago">34 days ago</span><span class="days-date">November 28</span></td>
+  <td class="r"><span class="peak">55 lbs</span><span class="peak-reps">× 15</span></td>
+  <td class="r"><span class="peak">55 lbs</span><span class="peak-reps">× 15</span></td>
+  <td class="r"><span class="sixty-w">45 lbs × 12</span><span class="sixty-d">October 29</span></td>
+  <td class="r chg-up">↑ 22%</td>
+  <td class="r"><span class="freq">0 / 2</span><span class="freq-d">sessions</span></td>
+</tr>
+<tr>
+  <td><span class="ex-name">Tricep Pushdown</span><span class="ex-unit">stack/machine · lbs</span></td>
+  <td class="r"><span class="days-ago">31 days ago</span><span class="days-date">December 1</span></td>
+  <td class="r"><span class="peak">45 lbs</span><span class="peak-reps">× 12</span></td>
+  <td class="r"><span class="peak">45 lbs</span><span class="peak-reps">× 20</span></td>
+  <td class="r"><span class="sixty-w">45 lbs × 12</span><span class="sixty-d">November 21</span></td>
+  <td class="r chg-same">→ 0%</td>
+  <td class="r"><span class="freq">0 / 4</span><span class="freq-d">sessions</span></td>
+</tr>
+<tr>
+  <td><span class="ex-name">Weighted Pull-up</span><span class="ex-unit">added weight · lbs</span><span class="ex-note">Bodyweight + 20 lbs; bodyweight-only pull-up sets not tracked</span></td>
+  <td class="r"><span class="days-ago">31 days ago</span><span class="days-date">December 1</span></td>
+  <td class="r"><span class="peak">20 lbs</span><span class="peak-reps">× 6</span></td>
+  <td class="r"><span class="peak">20 lbs</span><span class="peak-reps">× 6</span></td>
+  <td class="r"><span class="sixty-w">20 lbs × 6</span><span class="sixty-d">October 27</span></td>
+  <td class="r chg-same">→ 0%</td>
+  <td class="r"><span class="freq">0 / 3</span><span class="freq-d">sessions</span></td>
 </tr>
 </tbody></table></div>
 <div class="section-header"><span class="section-title">Dormant</span><span class="section-count count-dormant">34 exercises</span></div>
@@ -390,172 +405,172 @@
 <div class="tbl-wrap"><table><thead><tr><th>Exercise</th><th class="r">Last Performed</th><th class="r">Recent Weight</th><th class="r">Peak Set</th><th class="r">~60 Days Ago</th><th class="r">Change</th><th class="r">Freq (30d / 60d)</th></tr></thead><tbody>
 <tr>
   <td><span class="ex-name">Barbell Incline Press</span><span class="ex-unit">bar total · lbs</span></td>
-  <td class="r"><span class="days-ago">296 days ago</span><span class="days-date">March 7</span></td>
+  <td class="r"><span class="days-ago">300 days ago</span><span class="days-date">March 7</span></td>
   <td class="r"><span class="peak">145 lbs</span><span class="peak-reps">× 7</span></td>
   <td class="r"><span class="peak">145 lbs</span><span class="peak-reps">× 7</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Wide-Grip Seated Cable Row</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">296 days ago</span><span class="days-date">March 7</span></td>
+  <td class="r"><span class="days-ago">300 days ago</span><span class="days-date">March 7</span></td>
   <td class="r"><span class="peak">130 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">130 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Seated Row Machine (Upright)</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">338 days ago</span><span class="days-date">January 24</span></td>
+  <td class="r"><span class="days-ago">342 days ago</span><span class="days-date">January 24</span></td>
   <td class="r"><span class="peak">120 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">125 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Smith Machine Bench Press</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">358 days ago</span><span class="days-date">January 4</span></td>
+  <td class="r"><span class="days-ago">362 days ago</span><span class="days-date">January 4</span></td>
   <td class="r"><span class="peak">120 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="peak">120 lbs</span><span class="peak-reps">× 8</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Smith Machine Incline Press</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">358 days ago</span><span class="days-date">January 4</span></td>
+  <td class="r"><span class="days-ago">362 days ago</span><span class="days-date">January 4</span></td>
   <td class="r"><span class="peak">110 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="peak">110 lbs</span><span class="peak-reps">× 8</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Smith Machine Shoulder Press</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">358 days ago</span><span class="days-date">January 4</span></td>
+  <td class="r"><span class="days-ago">362 days ago</span><span class="days-date">January 4</span></td>
   <td class="r"><span class="peak">90 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">90 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">EZ-Bar Preacher Curl</span><span class="ex-unit">bar total · lbs</span></td>
-  <td class="r"><span class="days-ago">201 days ago</span><span class="days-date">June 10</span></td>
+  <td class="r"><span class="days-ago">205 days ago</span><span class="days-date">June 10</span></td>
   <td class="r"><span class="peak">55 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="peak">55 lbs</span><span class="peak-reps">× 8</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Chest-Supported DB Row</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">93 days ago</span><span class="days-date">September 26</span></td>
+  <td class="r"><span class="days-ago">97 days ago</span><span class="days-date">September 26</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 8</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Dumbbell Floor Press</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">118 days ago</span><span class="days-date">September 1</span></td>
+  <td class="r"><span class="days-ago">122 days ago</span><span class="days-date">September 1</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 15</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Dumbbell Pullover</span><span class="ex-unit">single dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">199 days ago</span><span class="days-date">June 12</span></td>
+  <td class="r"><span class="days-ago">203 days ago</span><span class="days-date">June 12</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 12</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Goblet Overhead Press</span><span class="ex-unit">single dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">116 days ago</span><span class="days-date">September 3</span></td>
+  <td class="r"><span class="days-ago">120 days ago</span><span class="days-date">September 3</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">53 lbs</span><span class="peak-reps">× 12</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Landmine Press</span><span class="ex-unit">bar total · lbs</span></td>
-  <td class="r"><span class="days-ago">114 days ago</span><span class="days-date">September 5</span></td>
+  <td class="r"><span class="days-ago">118 days ago</span><span class="days-date">September 5</span></td>
   <td class="r"><span class="peak">42.5 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="peak">42.5 lbs</span><span class="peak-reps">× 8</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Waiter Curl</span><span class="ex-unit">single dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">119 days ago</span><span class="days-date">August 31</span></td>
+  <td class="r"><span class="days-ago">123 days ago</span><span class="days-date">August 31</span></td>
   <td class="r"><span class="peak">40 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Reverse Curl</span><span class="ex-unit">bar total · lbs</span></td>
-  <td class="r"><span class="days-ago">358 days ago</span><span class="days-date">January 4</span></td>
+  <td class="r"><span class="days-ago">362 days ago</span><span class="days-date">January 4</span></td>
   <td class="r"><span class="peak">35 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">35 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Cable Rope Curl</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">324 days ago</span><span class="days-date">February 7</span></td>
+  <td class="r"><span class="days-ago">328 days ago</span><span class="days-date">February 7</span></td>
   <td class="r"><span class="peak">25 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">25 lbs</span><span class="peak-reps">× 12</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Hammer Curl</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">55 days ago</span><span class="days-date">November 3</span></td>
+  <td class="r"><span class="days-ago">59 days ago</span><span class="days-date">November 3</span></td>
   <td class="r"><span class="peak">25 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">30 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">27.5 lbs × 11</span><span class="sixty-d">October 27</span></td>
-  <td class="r chg-up">↑ 9%</td>
+  <td class="r"><span class="sixty-w">25 lbs × 12</span><span class="sixty-d">November 3</span></td>
+  <td class="r chg-up">↑ 20%</td>
   <td class="r"><span class="freq">0 / 1</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">DB Squeeze Press</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">261 days ago</span><span class="days-date">April 11</span></td>
+  <td class="r"><span class="days-ago">265 days ago</span><span class="days-date">April 11</span></td>
   <td class="r"><span class="peak">22.5 lbs</span><span class="peak-reps">× 15</span></td>
   <td class="r"><span class="peak">25 lbs</span><span class="peak-reps">× 13</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Half-Kneeling Single-Arm Cable Press</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">107 days ago</span><span class="days-date">September 12</span></td>
+  <td class="r"><span class="days-ago">111 days ago</span><span class="days-date">September 12</span></td>
   <td class="r"><span class="peak">19 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">19 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Incline Y Raise</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">170 days ago</span><span class="days-date">July 11</span></td>
+  <td class="r"><span class="days-ago">174 days ago</span><span class="days-date">July 11</span></td>
   <td class="r"><span class="peak">5 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">5 lbs</span><span class="peak-reps">× 15</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
@@ -564,52 +579,52 @@
 <div class="tbl-wrap"><table><thead><tr><th>Exercise</th><th class="r">Last Performed</th><th class="r">Recent Weight</th><th class="r">Peak Set</th><th class="r">~60 Days Ago</th><th class="r">Change</th><th class="r">Freq (30d / 60d)</th></tr></thead><tbody>
 <tr>
   <td><span class="ex-name">Smith Machine Squat</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">351 days ago</span><span class="days-date">January 11</span></td>
+  <td class="r"><span class="days-ago">355 days ago</span><span class="days-date">January 11</span></td>
   <td class="r"><span class="peak">180 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="peak">180 lbs</span><span class="peak-reps">× 8</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Hip Thrust Machine</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">351 days ago</span><span class="days-date">January 11</span></td>
+  <td class="r"><span class="days-ago">355 days ago</span><span class="days-date">January 11</span></td>
   <td class="r"><span class="peak">140 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">140 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Leg Curl</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">164 days ago</span><span class="days-date">July 17</span></td>
+  <td class="r"><span class="days-ago">168 days ago</span><span class="days-date">July 17</span></td>
   <td class="r"><span class="peak">125 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="peak">125 lbs</span><span class="peak-reps">× 12</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Glute Bridge</span><span class="ex-unit">load · lbs</span></td>
-  <td class="r"><span class="days-ago">179 days ago</span><span class="days-date">July 2</span></td>
+  <td class="r"><span class="days-ago">183 days ago</span><span class="days-date">July 2</span></td>
   <td class="r"><span class="peak">110 lbs</span><span class="peak-reps">× 15</span></td>
   <td class="r"><span class="peak">110 lbs</span><span class="peak-reps">× 15</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Leg Extension</span><span class="ex-unit">stack/machine · lbs</span></td>
-  <td class="r"><span class="days-ago">212 days ago</span><span class="days-date">May 30</span></td>
+  <td class="r"><span class="days-ago">216 days ago</span><span class="days-date">May 30</span></td>
   <td class="r"><span class="peak">85 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">115 lbs</span><span class="peak-reps">× 8</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">DB Suitcase Squat</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">71 days ago</span><span class="days-date">October 18</span></td>
+  <td class="r"><span class="days-ago">75 days ago</span><span class="days-date">October 18</span></td>
   <td class="r"><span class="peak">75 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">75 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="sixty-w">75 lbs × 10</span><span class="sixty-d">October 18</span></td>
@@ -618,7 +633,7 @@
 </tr>
 <tr>
   <td><span class="ex-name">DB Front Squat</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">71 days ago</span><span class="days-date">October 18</span></td>
+  <td class="r"><span class="days-ago">75 days ago</span><span class="days-date">October 18</span></td>
   <td class="r"><span class="peak">60 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="peak">60 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="sixty-w">60 lbs × 8</span><span class="sixty-d">October 18</span></td>
@@ -627,16 +642,16 @@
 </tr>
 <tr>
   <td><span class="ex-name">DB Hip Thrust</span><span class="ex-unit">single dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">217 days ago</span><span class="days-date">May 25</span></td>
+  <td class="r"><span class="days-ago">221 days ago</span><span class="days-date">May 25</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 12</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">DB Romanian Deadlift</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">ℹ️ Feb entries (70–80 lbs) may be logged as total load</span></td>
-  <td class="r"><span class="days-ago">64 days ago</span><span class="days-date">October 25</span></td>
+  <td><span class="ex-name">DB Romanian Deadlift</span><span class="ex-unit">per dumbbell · lbs</span><span class="ex-note">Feb entries (70–80 lbs) may be logged as total load</span></td>
+  <td class="r"><span class="days-ago">68 days ago</span><span class="days-date">October 25</span></td>
   <td class="r"><span class="peak">45 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">80 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="sixty-w">45 lbs × 12</span><span class="sixty-d">October 25</span></td>
@@ -645,16 +660,16 @@
 </tr>
 <tr>
   <td><span class="ex-name">Single-Leg Calf Raise</span><span class="ex-unit">load · lbs</span></td>
-  <td class="r"><span class="days-ago">318 days ago</span><span class="days-date">February 13</span></td>
+  <td class="r"><span class="days-ago">322 days ago</span><span class="days-date">February 13</span></td>
   <td class="r"><span class="peak">45 lbs</span><span class="peak-reps">× 15</span></td>
   <td class="r"><span class="peak">50 lbs</span><span class="peak-reps">× 15</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">DB Reverse Lunge</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">53 days ago</span><span class="days-date">November 5</span></td>
+  <td class="r"><span class="days-ago">57 days ago</span><span class="days-date">November 5</span></td>
   <td class="r"><span class="peak">25 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">60 lbs</span><span class="peak-reps">× 8</span></td>
   <td class="r"><span class="sixty-w">25 lbs × 10</span><span class="sixty-d">November 5</span></td>
@@ -663,53 +678,53 @@
 </tr>
 <tr>
   <td><span class="ex-name">Step Up</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">212 days ago</span><span class="days-date">May 30</span></td>
+  <td class="r"><span class="days-ago">216 days ago</span><span class="days-date">May 30</span></td>
   <td class="r"><span class="peak">25 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">40 lbs</span><span class="peak-reps">× 12</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">DB Forward Lunge</span><span class="ex-unit">per dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">280 days ago</span><span class="days-date">March 23</span></td>
+  <td class="r"><span class="days-ago">284 days ago</span><span class="days-date">March 23</span></td>
   <td class="r"><span class="peak">20 lbs</span><span class="peak-reps">× 10</span></td>
   <td class="r"><span class="peak">20 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
-  <td><span class="ex-name">Single-Leg / Offset DB RDL</span><span class="ex-unit">single dumbbell · lbs</span><span class="ex-note">ℹ️ Feb peak (90 lbs/leg) may be logged as total load</span></td>
-  <td class="r"><span class="days-ago">243 days ago</span><span class="days-date">April 29</span></td>
+  <td><span class="ex-name">Single-Leg / Offset DB RDL</span><span class="ex-unit">single dumbbell · lbs</span><span class="ex-note">Feb peak (90 lbs/leg) may be logged as total load</span></td>
+  <td class="r"><span class="days-ago">247 days ago</span><span class="days-date">April 29</span></td>
   <td class="r"><span class="peak">20 lbs</span><span class="peak-reps">× 5</span></td>
   <td class="r"><span class="peak">90 lbs</span><span class="peak-reps">× 10</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 <tr>
   <td><span class="ex-name">Curtsy Lunge</span><span class="ex-unit">single dumbbell · lbs</span></td>
-  <td class="r"><span class="days-ago">318 days ago</span><span class="days-date">February 13</span></td>
+  <td class="r"><span class="days-ago">322 days ago</span><span class="days-date">February 13</span></td>
   <td class="r"><span class="peak">15 lbs</span><span class="peak-reps">× 12</span></td>
   <td class="r"><span class="peak">15 lbs</span><span class="peak-reps">× 12</span></td>
-  <td class="r"><span class="sixty-w">—</span><span class="sixty-d">—</span></td>
+  <td class="r">—</td>
   <td class="r chg-na">—</td>
   <td class="r"><span class="freq">0 / 0</span><span class="freq-d">sessions</span></td>
 </tr>
 </tbody></table></div>
 <div class="summary">
   <div class="summary-title">Summary &middot; 68 exercises tracked</div>
-  <div><div class="stat-val">33</div><div class="stat-lbl">Active (&le; 30 days)</div></div>
-  <div><div class="stat-val">1</div><div class="stat-lbl">Stalled (31&ndash;45 days)</div></div>
+  <div><div class="stat-val">29</div><div class="stat-lbl">Active (&le; 30 days)</div></div>
+  <div><div class="stat-val">5</div><div class="stat-lbl">Stalled (31&ndash;45 days)</div></div>
   <div><div class="stat-val">34</div><div class="stat-lbl">Dormant (&gt; 45 days)</div></div>
-  <div><div class="stat-val">+211%</div><div class="stat-lbl">Biggest % gain (peak vs ~60d)</div><div class="stat-sub">Bulgarian Split Squat</div></div>
-  <div><div class="stat-val">+140%</div><div class="stat-lbl">Second-biggest % gain</div><div class="stat-sub">DB Reverse Lunge</div></div>
+  <div><div class="stat-val">+140%</div><div class="stat-lbl">Biggest % gain (peak vs ~60d)</div><div class="stat-sub">DB Reverse Lunge</div></div>
+  <div><div class="stat-val">+133%</div><div class="stat-lbl">Second-biggest % gain</div><div class="stat-sub">Bulgarian Split Squat</div></div>
   <div><div class="stat-val">360 lbs</div><div class="stat-lbl">Heaviest lift (all-time peak)</div><div class="stat-sub">Leg Press × 10</div></div>
-  <div><div class="stat-val">8</div><div class="stat-lbl">Most frequent (sessions, last 30d)</div><div class="stat-sub">Lateral Raise &middot; 16 in 60d</div></div>
+  <div><div class="stat-val">6</div><div class="stat-lbl">Most frequent (sessions, last 30d)</div><div class="stat-sub">Lateral Raise &middot; 15 in 60d</div></div>
 </div>
 </main>
-<footer>The Daily Brief &middot; Training Dashboard</footer>
+<footer><div class="wrap">The Daily Brief &middot; Training Dashboard</div></footer>
 <script>document.querySelectorAll('main a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});</script>
 </body>
 </html>
