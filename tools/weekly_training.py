@@ -135,12 +135,12 @@ def overhead_press(sections):
 # ---------------------------------------------------------------- running + rowing
 def monday(d): return d - dt.timedelta(days=d.weekday())
 
-def running_by_week(xlsx):
+def running_by_week(*paths):
     import openpyxl
-    wb = openpyxl.load_workbook(xlsx, data_only=True)
     mon = {m: i for i, m in enumerate(MONTHS, 1)}
     run = collections.defaultdict(lambda: [0, 0.0, 0.0])
-    for r in wb['Workout Log'].iter_rows(values_only=True):
+    rows = (r for p in paths if p for r in openpyxl.load_workbook(p, data_only=True)['Workout Log'].iter_rows(values_only=True))
+    for r in rows:
         if len(r) > 7 and r[1] in mon and isinstance(r[6], (int, float)) and r[6] > 0:
             try: y = int(r[3]) if isinstance(r[3], (int, float)) else YEAR0
             except Exception: y = YEAR0
@@ -162,7 +162,7 @@ def rowing_by_week(path):
 # ---------------------------------------------------------------- assemble
 def build(args):
     today = dt.date.fromisoformat(args.today)
-    run = running_by_week(args.xlsx)
+    run = running_by_week(args.xlsx, args.xlsx_2027)
     row, row_asof = rowing_by_week(args.rowing)
     secs = split_sections(load_doc_text(args.doc))
     if args.doc_2027:
@@ -209,7 +209,7 @@ def apply_history(weeks, args, today):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--xlsx', required=True); ap.add_argument('--doc', required=True)
-    ap.add_argument('--doc-2027')
+    ap.add_argument('--doc-2027'); ap.add_argument('--xlsx-2027')
     ap.add_argument('--rowing', required=True); ap.add_argument('--template', required=True)
     ap.add_argument('--out', required=True); ap.add_argument('--build-id', required=True)
     ap.add_argument('--today', required=True); ap.add_argument('--history'); ap.add_argument('--recent-days', type=int, default=30); ap.add_argument('--dump-weekly')

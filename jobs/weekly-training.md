@@ -17,11 +17,13 @@ None. Runs every day.
 
 ## 1 — Inputs (THIS PAGE NEEDS THE GOOGLE DRIVE CONNECTOR)
 
-a. Running log — Google Sheet "2026 Tracker", fileId `1ejIIxiPzVu6hvUDMDyAiGvCVS9Rm8DzpQjeADa7uvm4`.
-   Call the Drive connector's download_file_content with
+a. Running logs — TWO Google Sheets with the same layout:
+   - "2026 Tracker", fileId `1ejIIxiPzVu6hvUDMDyAiGvCVS9Rm8DzpQjeADa7uvm4` -> `$WORKDIR/tracker.xlsx` (--xlsx)
+   - "2027 Tracker", fileId `1CPmv0bfuHEfrnWjXsQoMU_B8foslAahlwdv0pcAX-1A` -> `$WORKDIR/tracker-2027.xlsx` (--xlsx-2027)
+   For each one, call the Drive connector's download_file_content with
    exportMimeType `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`.
    The tool saves the .xlsx to a path it prints; if it returns base64 inline instead, decode it
-   (`base64 -d`) into `$WORKDIR/tracker.xlsx`. Do NOT use read_file_content for this sheet: it only
+   (`base64 -d`) into the path above. Do NOT use read_file_content for this sheet: it only
    returns a sample of rows.
 
 b. Lifting logs — TWO Google Docs, each read with read_file_content:
@@ -46,7 +48,7 @@ c. Rowing — Concept2 logbook API.
    Report "rowing: fallback" in the page's report line so the owner knows to regenerate the token
    (Concept2 > Edit Profile > Applications > Concept2 Logbook API integration).
 
-If a. or b. fails, or the sheet or 2026 log comes back empty, this is a FAILED page — report the error. Do not publish a
+If a. or b. fails, or either sheet or the 2026 log comes back empty, this is a FAILED page — report the error. Do not publish a
 page built from stale or invented data. The page keeps the last good version.
 
 ## 2 — Build
@@ -56,7 +58,7 @@ BUILD_ID=$(date -u +%Y-%m-%dT%H%M%SZ)
 TODAY=$(TZ=America/New_York date +%F)
 # ROWING_CSV=$WORKDIR/rowing.csv, or jobs/data/rowing-weekly.csv when falling back (see 1c)
 python3 tools/weekly_training.py \
-  --xlsx "$WORKDIR/tracker.xlsx" --doc "<path to the 2026 doc result file>" --doc-2027 "<path to the 2027 doc result file>" \
+  --xlsx "$WORKDIR/tracker.xlsx" --xlsx-2027 "$WORKDIR/tracker-2027.xlsx" --doc "<path to the 2026 doc result file>" --doc-2027 "<path to the 2027 doc result file>" \
   --rowing "$ROWING_CSV" --template tools/weekly_training_template.html \
   --out "$WORKDIR/weekly-training.html" --build-id "$BUILD_ID" --today "$TODAY" \
   --history jobs/data/weekly-training-history.csv --recent-days 30
