@@ -1,8 +1,9 @@
 # book.html — Book of the Week
 
-Cadence: Thursdays. History: NONE — single book, page replaced wholesale each run, no
+Cadence: Thursdays. History: NONE — two books, page replaced wholesale each run, no
 <article class="edition"> blocks and no merge step.
-Roster: jobs/rosters/books.csv (title,author,year,country,read)
+Rosters: jobs/rosters/books.csv (title,author,year,country,read) — this week's pick
+         jobs/rosters/books-read.csv (title,author) — "From Your Shelf", books Jim has read
 
 ## Gate
 None. Runs every Thursday.
@@ -48,6 +49,39 @@ Search the web for each of the following. Be accurate — do not invent details.
 5. **Why Jim should read it** — 3–4 sentences written directly to him. Specific about what
    makes it worth his time: style, themes, what kind of reader it is for. A personal
    recommendation, not a blurb.
+
+## 2b — Second book: From Your Shelf
+A book Jim has already read, from jobs/rosters/books-read.csv, in row order. Never re-sort.
+
+python3 -c "
+import csv, datetime
+books=list(csv.DictReader(open('jobs/rosters/books-read.csv')))
+epoch=datetime.date(2027,1,7)
+week=(datetime.date.today().toordinal()-epoch.toordinal())//7
+b=books[week % len(books)]
+print(b['title'],'|',b['author'])
+"
+
+The list was typed by hand: titles may be misspelled or shortened and authors may be blank or
+partial. Identify the real book and show its correct full title and author. Do not edit the
+CSV. If more than one book plausibly matches, pick the likeliest and say so in one line under
+the title.
+
+Research (search the web; do not invent details):
+- Cover image, year, page count, genre — same standards as section 2.
+- Decide: fiction or nonfiction.
+- Synopsis — 3–4 sentences. No "Why You Should Read It"; he has read it.
+
+FICTION: synopsis only.
+
+NONFICTION: synopsis, then exactly 5 key ideas. For each idea:
+- the idea, in 1–2 sentences, as the author argued it;
+- a verdict: Holds up / Disputed / Outdated;
+- 1–3 sentences on why, weighing evidence and criticism published since the book came out,
+  with at least one source link you actually fetched or saw in search results.
+Judge each idea separately. If you find no good evidence either way, write "Not verified"
+rather than guessing. For contested political ideas, say who disputes it and why, without
+taking a side.
 
 ## 3 — Page shell
 Build stamp first line, above the doctype. Long date via `date +"%A, %B %-d, %Y"`.
@@ -112,10 +146,19 @@ Substitute every {PLACEHOLDER}. No edition history — write the page complete e
       <p>{WHY_READ_IT}</p>
     </div>
   </div>
+  {FROM_YOUR_SHELF}
 </main>
 <footer>Updated Thursdays &middot; Tarpey Daily Brief</footer>
 <script>document.querySelectorAll('main a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});</script>
 </body>
 </html>
+
+{FROM_YOUR_SHELF}: a second block after the first, headed "From Your Shelf", using the same
+cover-frame, meta, meta-grid and section-block markup (Author, Style, Year, Pages), with a
+"Synopsis" section. Nonfiction adds a "5 Key Ideas" section: a numbered list, each item with
+its verdict as a short tag, the reason and the source link.
+
+If the second book fails, publish the first book anyway and say "From Your Shelf" could not be
+built this week. Report that in the page's STEP E line.
 
 {THURSDAY_DATE_LONG} format: "Thursday, June 5, 2026"

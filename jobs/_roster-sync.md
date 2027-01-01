@@ -37,7 +37,8 @@ error text. Keep the existing CSVs and continue to STEP B.
 ## 3 — Rebuild a changed CSV
 For each CHANGED row:
 
-1. read_file_content with the sheet_id. Use the first tab.
+1. read_file_content with the sheet_id. Use the first tab, unless sheet_title ends in
+   " / <tab name>": then use that tab only. If that tab is missing, mark the row HELD.
 2. Map columns by header using column_map. Output columns in column_map order. Ignore Sheet
    columns not in the map.
 3. Clean every value:
