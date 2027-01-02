@@ -1,4 +1,4 @@
-<!-- build: 2027-01-01T141155Z -->
+<!-- build: 2027-01-02T080531Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,44 +6,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Weekly Training &mdash; The Daily Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&amp;family=Libre+Franklin:wght@400;600&amp;display=swap">
 <style>
-  :root { --navy:#1f3a5f; --ink:#1c2330; --muted:#6a7280; --line:#e3e6ec; --bg:#f4f6fa; --up:#16a34a; --down:#dc2626; --bar:#2f5d9e; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:1100px; margin:0 auto; }
-  header { background:var(--navy); color:#fff; padding:30px 24px 26px; }
-  .back { display:inline-block; font-size:13px; color:#b9c6da; text-decoration:none; margin-bottom:14px; }
-  header h1 { font-size:25px; font-weight:700; }
-  header .sub { margin-top:6px; font-size:13.5px; color:#b9c6da; }
-  main { padding:28px 24px 40px; }
-  .lede { font-size:15px; line-height:1.5; margin-bottom:20px; }
-  .lede b { font-weight:700; color:var(--navy); }
-  .warn { background:#fef3c7; color:#92400e; border-radius:8px; padding:8px 12px; font-size:13px; margin-bottom:16px; }
-  .section-header { margin:34px 0 14px; padding-bottom:10px; border-bottom:2px solid var(--navy); font-size:16px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:.05em; }
-  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
-  .tile, .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
-  .tile .lbl { font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; }
-  .tile .val { font-size:26px; font-weight:800; color:var(--navy); line-height:1.15; margin-top:4px; font-variant-numeric:tabular-nums; }
-  .tile .unit { font-size:12px; font-weight:500; color:var(--muted); }
-  .tile .chg { font-size:12px; margin-top:2px; font-variant-numeric:tabular-nums; color:var(--muted); }
-  .up { color:var(--up) !important; } .down { color:var(--down) !important; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
-  .card h3 { font-size:13px; font-weight:700; color:var(--ink); margin-bottom:8px; }
-  .chart { position:relative; min-height:190px; }
-  .chart svg { display:block; width:100%; height:auto; }
-  .chart text { font-size:11px; fill:#6a7280; }
-  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid var(--line); box-shadow:0 2px 8px rgba(0,0,0,.12); font-size:12px; padding:4px 8px; border-radius:6px; white-space:nowrap; display:none; }
-  .note { font-size:12px; color:var(--muted); margin-top:8px; }
-  .tbl-wrap { background:#fff; border:1px solid var(--line); border-radius:12px; overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; }
-  thead tr { background:#f0f4f9; }
-  th { padding:10px 13px; text-align:right; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; white-space:nowrap; }
-  td { padding:8px 13px; text-align:right; border-top:1px solid var(--line); white-space:nowrap; }
-  th:first-child, td:first-child { text-align:left; }
-  tfoot td { border-top:2px solid var(--navy); font-weight:700; background:#f8fafc; }
-  details { margin-top:28px; font-size:12.5px; color:var(--muted); }
-  details p { margin-top:6px; line-height:1.5; }
-  footer { text-align:center; font-size:12px; color:var(--muted); padding:24px; border-top:1px solid var(--line); }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:#fff; color:#121212; font-family:"Libre Caslon Text",Georgia,serif; font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+  a { color:#121212; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+  header { padding-top:24px; text-align:center; }
+  .back, .sub, .toc, .ed-head, footer { font-family:"Libre Franklin",Helvetica,Arial,sans-serif; }
+  .back { display:block; text-align:left; font-size:13px; text-decoration:none; margin-bottom:22px; }
+  header h1 { font-size:38px; font-weight:400; line-height:1.2; }
+  header .sub { font-size:13px; line-height:1.6; margin-top:10px; }
+  .double-rule { border-top:1px solid #121212; border-bottom:1px solid #121212; height:4px; margin:20px 0; }
+  .toc { text-align:center; padding-bottom:20px; border-bottom:1px solid #121212; }
+  .toc-title { font-size:11px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; margin-bottom:6px; }
+  .toc ul { list-style:none; padding:0; } .toc li { font-size:14px; line-height:1.9; margin:0; } .toc a { text-decoration:none; } .toc a:hover { text-decoration:underline; }
+  .toc-date { font-weight:600; margin-right:4px; }
+  article.edition { padding:30px 0 34px; }
+  article.edition + article.edition { border-top:1px solid #121212; }
+  .ed-head { text-align:center; font-size:13px; margin-bottom:24px; }
+  h2, h3, h4 { font-weight:400; text-align:center; line-height:1.3; }
+  p { margin-bottom:16px; } p:last-child { margin-bottom:0; }
+  p.lead-summary { text-align:center; font-style:italic; margin:0 auto 20px; max-width:580px; }
+  p.lead-summary + p::first-letter { float:left; font-size:62px; line-height:.82; padding:7px 8px 0 0; }
+  footer { border-top:1px solid #121212; text-align:center; font-size:12px; padding:22px 20px 34px; }
+  :root { --navy:#121212; --ink:#121212; --muted:#121212; --line:#121212; --bg:#fff; --up:#121212; --down:#121212; --bar:#121212; }
+  main.wrap { padding-top:26px; padding-bottom:36px; }
+  .lede { text-align:center; font-style:italic; margin:0 auto 22px; max-width:580px; } .lede b { font-weight:400; }
+  .warn { border:1px solid #121212; padding:10px 12px; font-size:14px; margin-bottom:16px; }
+  .section-header { font-size:26px; text-align:center; border-top:1px solid #121212; margin:30px 0 14px; padding-top:24px; line-height:1.3; }
+  .tiles, .tile, .card h3, .chart, .tip, .note, .tbl-wrap, details { font-family:"Libre Franklin",Helvetica,Arial,sans-serif; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:20px 14px; text-align:center; border-top:1px solid #121212; border-bottom:1px solid #121212; padding:18px 0; }
+  .tile .lbl { font-size:11px; font-weight:600; line-height:1.4; } .tile .val { font-size:22px; font-weight:600; line-height:1.3; font-variant-numeric:tabular-nums; }
+  .tile .unit { font-size:12px; font-weight:400; } .tile .chg { font-size:12px; line-height:1.4; font-variant-numeric:tabular-nums; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+  .card { min-width:0; } .card h3 { font-size:13px; font-weight:600; margin-bottom:8px; line-height:1.4; }
+  .chart { position:relative; min-height:190px; font-size:13px; } .chart svg { display:block; width:100%; height:auto; } .chart text { font-size:11px; fill:#121212; }
+  .tip { position:absolute; pointer-events:none; background:#fff; border:1px solid #121212; font-size:12px; line-height:1.4; padding:4px 8px; white-space:nowrap; display:none; }
+  .note { font-size:12px; line-height:1.55; margin-top:12px; }
+  table { width:100%; border-collapse:collapse; font-size:11.5px; line-height:1.4; font-variant-numeric:tabular-nums; }
+  th { padding:6px 4px; text-align:right; font-weight:600; font-size:10.5px; vertical-align:bottom; } td { padding:6px 4px; text-align:right; border-top:1px solid #121212; }
+  th:first-child, td:first-child { text-align:left; } tfoot td { border-top:3px double #121212; font-weight:600; }
+  details { margin-top:26px; font-size:12.5px; line-height:1.6; } details p { margin-top:8px; }
+  @media (max-width:480px) { body { font-size:16px; } header h1 { font-size:30px; } }
+  @media (max-width:600px) {
+    #wk thead { display:none; } #wk, #wk tbody, #wk tfoot { display:block; } #wk tr { display:grid; grid-template-columns:1fr 1fr; gap:3px 18px; border-top:1px solid #121212; padding:10px 0; font-size:12px; }
+    #wk td { border:0; padding:0; display:flex; justify-content:space-between; gap:8px; } #wk td:first-child { grid-column:1 / -1; font-weight:600; }
+    #wk td:nth-child(2)::before { content:"Runs"; } #wk td:nth-child(3)::before { content:"Run miles"; } #wk td:nth-child(4)::before { content:"Run minutes"; } #wk td:nth-child(5)::before { content:"Row km"; } #wk td:nth-child(6)::before { content:"Row minutes"; }
+    #wk td:nth-child(7)::before { content:"Bench max"; } #wk td:nth-child(8)::before { content:"Squat max"; } #wk td:nth-child(9)::before { content:"Deadlift max"; } #wk td:nth-child(10)::before { content:"OH press max"; }
+  }
 </style>
 </head>
 <body>
@@ -51,6 +64,13 @@
   <a class="back" href="/">&larr; Back to dashboard</a>
   <h1>Weekly Training</h1>
   <div class="sub" id="sub">Weeks run Monday to Sunday</div>
+<div class="double-rule"></div>
+<nav class="toc" aria-label="Contents"><div class="toc-title">Contents</div><ul>
+<li><a href="#s1">Running, weekly</a></li>
+<li><a href="#s2">Rowing, weekly</a></li>
+<li><a href="#s3">Lifting, weekly max</a></li>
+<li><a href="#s4">Week by week</a></li>
+</ul></nav>
 </div></header>
 <main class="wrap">
   <div id="stale" class="warn" hidden></div>
@@ -58,20 +78,20 @@
   <div class="tiles" id="tiles"></div>
   <p class="note">Running and rowing tiles: latest week vs the week before. Lift tiles: latest week with that lift logged vs the previous week it was logged.</p>
 
-  <div class="section-header">Running, weekly</div>
+  <div class="section-header" id="s1">Running, weekly</div>
   <div class="grid">
     <div class="card"><h3>Miles per week &middot; dashed line = 2027 goal, 11.55 mi</h3><div class="chart" data-goal="11.55" data-from="2026-12-28" data-to="2027-12-27" data-start="2026-12-28" data-f="rm" data-k="bar" data-u="mi" data-d="2"></div></div>
     <div class="card"><h3>Minutes per week</h3><div class="chart" data-to="2027-12-27" data-start="2026-12-28" data-f="rt" data-k="bar" data-u="min" data-d="1"></div></div>
   </div>
 
-  <div class="section-header">Rowing, weekly</div>
+  <div class="section-header" id="s2">Rowing, weekly</div>
   <div class="grid">
     <div class="card"><h3>Kilometers per week &middot; dashed line = 2027 goal: 6.65 km in Jan, +0.7 km each month</h3><div class="chart" data-goal="6.65" data-step="0.7" data-from="2026-12-28" data-to="2027-12-27" data-start="2026-12-28" data-f="wk" data-k="bar" data-u="km" data-d="2"></div></div>
     <div class="card"><h3>Minutes per week</h3><div class="chart" data-to="2027-12-27" data-start="2026-12-28" data-f="wt" data-k="bar" data-u="min" data-d="1"></div></div>
   </div>
   <p class="note" id="rownote"></p>
 
-  <div class="section-header">Lifting, weekly max</div>
+  <div class="section-header" id="s3">Lifting, weekly max</div>
   <div class="grid">
     <div class="card"><h3>Bench press (lb)</h3><div class="chart" data-f="bench" data-k="line" data-u="lb" data-d="0"></div></div>
     <div class="card"><h3>Back squat (lb)</h3><div class="chart" data-f="squat" data-k="line" data-u="lb" data-d="0"></div></div>
@@ -80,7 +100,7 @@
   </div>
   <p class="note">Weeks with no logged set for a lift are skipped, and lines connect the weeks that have one. Axes do not start at zero. Ringed points are new highs: heavier than every earlier week since Dec 29, 2025.</p>
 
-  <div class="section-header">Week by week</div>
+  <div class="section-header" id="s4">Week by week</div>
   <div class="tbl-wrap"><table id="wk"><thead><tr>
     <th>Week starting (Mon)</th><th>Runs</th><th>Run miles</th><th>Run minutes</th><th>Row km</th><th>Row minutes</th>
     <th>Bench max (lb)</th><th>Squat max (lb)</th><th>Deadlift max (lb)</th><th>OH press max (lb)</th>
@@ -95,8 +115,8 @@
 </main>
 <footer>The Daily Brief &middot; Weekly Training</footer>
 <script>
-const DATA = [{"w": "2025-12-29", "runs": 3, "rm": 9.72, "rt": 93.8, "wk": 1.6, "wt": 8.1, "bench": null, "squat": 185.0, "dead": 155.0, "ohp": null}, {"w": "2026-01-05", "runs": 3, "rm": 7.83, "rt": 68.6, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": 165.0, "ohp": null}, {"w": "2026-01-12", "runs": 4, "rm": 10.87, "rt": 101.2, "wk": 3.13, "wt": 15.0, "bench": 165.0, "squat": 185.0, "dead": 170.0, "ohp": 85.0}, {"w": "2026-01-19", "runs": 3, "rm": 7.6, "rt": 71.0, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": 95.0}, {"w": "2026-01-26", "runs": 2, "rm": 6.69, "rt": 60.6, "wk": 13.12, "wt": 63.5, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-02-02", "runs": 5, "rm": 13.89, "rt": 130.0, "wk": 6.2, "wt": 32.8, "bench": null, "squat": 190.0, "dead": 190.0, "ohp": null}, {"w": "2026-02-09", "runs": 4, "rm": 11.5, "rt": 107.1, "wk": 9.59, "wt": 44.9, "bench": null, "squat": 195.0, "dead": 190.0, "ohp": 70.0}, {"w": "2026-02-16", "runs": 2, "rm": 5.32, "rt": 48.0, "wk": 2.45, "wt": 11.2, "bench": 175.0, "squat": 200.0, "dead": 195.0, "ohp": 80.0}, {"w": "2026-02-23", "runs": 3, "rm": 7.52, "rt": 71.2, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": 70.0}, {"w": "2026-03-02", "runs": 4, "rm": 9.8, "rt": 87.6, "wk": 4.76, "wt": 28.8, "bench": 180.0, "squat": 205.0, "dead": 200.0, "ohp": 80.0}, {"w": "2026-03-09", "runs": 4, "rm": 10.11, "rt": 98.3, "wk": 1.31, "wt": 6.0, "bench": null, "squat": 210.0, "dead": 205.0, "ohp": 80.0}, {"w": "2026-03-16", "runs": 5, "rm": 12.78, "rt": 120.5, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": 80.0}, {"w": "2026-03-23", "runs": 4, "rm": 10.68, "rt": 97.9, "wk": 2.18, "wt": 10.1, "bench": null, "squat": 215.0, "dead": null, "ohp": 70.0}, {"w": "2026-03-30", "runs": 5, "rm": 11.18, "rt": 103.9, "wk": 11.45, "wt": 60.4, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-04-06", "runs": 4, "rm": 10.31, "rt": 96.7, "wk": 0.0, "wt": 0.0, "bench": null, "squat": 220.0, "dead": 230.0, "ohp": null}, {"w": "2026-04-13", "runs": 2, "rm": 5.43, "rt": 50.0, "wk": 0.0, "wt": 0.0, "bench": null, "squat": 230.0, "dead": 240.0, "ohp": null}, {"w": "2026-04-20", "runs": 4, "rm": 9.41, "rt": 90.0, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-04-27", "runs": 3, "rm": 7.44, "rt": 69.0, "wk": 3.46, "wt": 15.2, "bench": 170.0, "squat": 235.0, "dead": 245.0, "ohp": null}, {"w": "2026-05-04", "runs": 4, "rm": 8.44, "rt": 77.1, "wk": 1.61, "wt": 7.0, "bench": null, "squat": 240.0, "dead": null, "ohp": null}, {"w": "2026-05-11", "runs": 0, "rm": 0.0, "rt": 0.0, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-05-18", "runs": 3, "rm": 3.6, "rt": 35.0, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-05-25", "runs": 5, "rm": 14.09, "rt": 130.2, "wk": 0.0, "wt": 0.0, "bench": 145.0, "squat": null, "dead": null, "ohp": null}, {"w": "2026-06-01", "runs": 4, "rm": 8.92, "rt": 80.6, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-06-08", "runs": 3, "rm": 7.73, "rt": 67.8, "wk": 0.0, "wt": 0.0, "bench": 155.0, "squat": 135.0, "dead": 180.0, "ohp": null}, {"w": "2026-06-15", "runs": 4, "rm": 14.28, "rt": 130.7, "wk": 0.0, "wt": 0.0, "bench": 175.0, "squat": 145.0, "dead": 200.0, "ohp": null}, {"w": "2026-06-22", "runs": 4, "rm": 14.32, "rt": 131.3, "wk": 0.0, "wt": 0.0, "bench": 185.0, "squat": 155.0, "dead": 220.0, "ohp": null}, {"w": "2026-06-29", "runs": 4, "rm": 13.16, "rt": 117.9, "wk": 3.73, "wt": 17.5, "bench": 180.0, "squat": 165.0, "dead": null, "ohp": null}, {"w": "2026-07-06", "runs": 4, "rm": 12.07, "rt": 109.9, "wk": 10.7, "wt": 56.6, "bench": 180.0, "squat": 175.0, "dead": 250.0, "ohp": null}, {"w": "2026-07-13", "runs": 4, "rm": 15.53, "rt": 136.6, "wk": 6.46, "wt": 29.7, "bench": 180.0, "squat": 185.0, "dead": 255.0, "ohp": null}, {"w": "2026-07-20", "runs": 3, "rm": 8.74, "rt": 75.9, "wk": 7.44, "wt": 34.5, "bench": 187.5, "squat": null, "dead": null, "ohp": null}, {"w": "2026-07-27", "runs": 3, "rm": 11.5, "rt": 98.3, "wk": 3.12, "wt": 23.6, "bench": 190.0, "squat": 195.0, "dead": 260.0, "ohp": null}, {"w": "2026-08-03", "runs": 4, "rm": 15.55, "rt": 139.5, "wk": 2.02, "wt": 9.3, "bench": 190.0, "squat": 200.0, "dead": 260.0, "ohp": null}, {"w": "2026-08-10", "runs": 3, "rm": 9.87, "rt": 88.0, "wk": 0.0, "wt": 0.0, "bench": 200.0, "squat": 205.0, "dead": 265.0, "ohp": null}, {"w": "2026-08-17", "runs": 4, "rm": 10.55, "rt": 93.0, "wk": 0.0, "wt": 0.0, "bench": 185.0, "squat": 210.0, "dead": 265.0, "ohp": null}, {"w": "2026-08-24", "runs": 3, "rm": 10.75, "rt": 95.3, "wk": 0.0, "wt": 0.0, "bench": 185.0, "squat": 215.0, "dead": 255.0, "ohp": 45.0}, {"w": "2026-08-31", "runs": 4, "rm": 13.94, "rt": 124.0, "wk": 1.69, "wt": 9.0, "bench": 175.0, "squat": 225.0, "dead": 255.0, "ohp": 55.0}, {"w": "2026-09-07", "runs": 0, "rm": 0.0, "rt": 0.0, "wk": 3.14, "wt": 16.6, "bench": null, "squat": null, "dead": null, "ohp": 60.0}, {"w": "2026-09-14", "runs": 0, "rm": 0.0, "rt": 0.0, "wk": 3.6, "wt": 17.2, "bench": 205.0, "squat": 225.0, "dead": 265.0, "ohp": 65.0}, {"w": "2026-09-21", "runs": 2, "rm": 4.46, "rt": 42.0, "wk": 7.06, "wt": 36.7, "bench": null, "squat": null, "dead": null, "ohp": 80.0}, {"w": "2026-09-28", "runs": 4, "rm": 12.93, "rt": 120.0, "wk": 3.67, "wt": 18.4, "bench": 180.0, "squat": 225.0, "dead": 265.0, "ohp": 70.0}, {"w": "2026-10-05", "runs": 3, "rm": 10.6, "rt": 97.6, "wk": 6.46, "wt": 31.5, "bench": 180.0, "squat": 230.0, "dead": 270.0, "ohp": 80.0}, {"w": "2026-10-12", "runs": 4, "rm": 12.43, "rt": 110.0, "wk": 4.43, "wt": 21.1, "bench": null, "squat": null, "dead": null, "ohp": 80.0}, {"w": "2026-10-19", "runs": 4, "rm": 14.83, "rt": 130.8, "wk": 1.09, "wt": 5.1, "bench": 210.0, "squat": 235.0, "dead": 270.0, "ohp": 80.0}, {"w": "2026-10-26", "runs": 4, "rm": 12.5, "rt": 111.1, "wk": 2.28, "wt": 10.6, "bench": 180.0, "squat": 240.0, "dead": 255.0, "ohp": 85.0}, {"w": "2026-11-02", "runs": 4, "rm": 10.48, "rt": 96.1, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": 80.0}, {"w": "2026-11-09", "runs": 3, "rm": 9.26, "rt": 86.5, "wk": 2.9, "wt": 13.2, "bench": 180.0, "squat": 210.0, "dead": 275.0, "ohp": 85.0}, {"w": "2026-11-16", "runs": 4, "rm": 12.43, "rt": 111.3, "wk": 2.75, "wt": 15.5, "bench": 180.0, "squat": null, "dead": null, "ohp": 90.0}, {"w": "2026-11-23", "runs": 5, "rm": 15.71, "rt": 142.6, "wk": 1.52, "wt": 7.2, "bench": 215.0, "squat": 245.0, "dead": 255.0, "ohp": 90.0}, {"w": "2026-11-30", "runs": 3, "rm": 10.86, "rt": 100.0, "wk": 10.65, "wt": 51.6, "bench": 190.0, "squat": 215.0, "dead": 275.0, "ohp": 80.0}, {"w": "2026-12-07", "runs": 4, "rm": 10.35, "rt": 91.5, "wk": 11.01, "wt": 50.2, "bench": 195.0, "squat": null, "dead": null, "ohp": 95.0}, {"w": "2026-12-14", "runs": 4, "rm": 11.04, "rt": 104.0, "wk": 9.8, "wt": 51.4, "bench": 220.0, "squat": 250.0, "dead": 285.0, "ohp": 100.0}, {"w": "2026-12-21", "runs": 3, "rm": 8.0, "rt": 76.9, "wk": 5.93, "wt": 28.4, "bench": null, "squat": null, "dead": null, "ohp": 88.0}, {"w": "2026-12-28", "runs": 1, "rm": 2.22, "rt": 20.0, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": null}];
-const META = {"today": "2027-01-01", "rowing_as_of": "2027-01-01"};
+const DATA = [{"w": "2025-12-29", "runs": 3, "rm": 9.72, "rt": 93.8, "wk": 1.6, "wt": 8.1, "bench": null, "squat": 185.0, "dead": 155.0, "ohp": null}, {"w": "2026-01-05", "runs": 3, "rm": 7.83, "rt": 68.6, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": 165.0, "ohp": null}, {"w": "2026-01-12", "runs": 4, "rm": 10.87, "rt": 101.2, "wk": 3.13, "wt": 15.0, "bench": 165.0, "squat": 185.0, "dead": 170.0, "ohp": 85.0}, {"w": "2026-01-19", "runs": 3, "rm": 7.6, "rt": 71.0, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": 95.0}, {"w": "2026-01-26", "runs": 2, "rm": 6.69, "rt": 60.6, "wk": 13.12, "wt": 63.5, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-02-02", "runs": 5, "rm": 13.89, "rt": 130.0, "wk": 6.2, "wt": 32.8, "bench": null, "squat": 190.0, "dead": 190.0, "ohp": null}, {"w": "2026-02-09", "runs": 4, "rm": 11.5, "rt": 107.1, "wk": 9.59, "wt": 44.9, "bench": null, "squat": 195.0, "dead": 190.0, "ohp": 70.0}, {"w": "2026-02-16", "runs": 2, "rm": 5.32, "rt": 48.0, "wk": 2.45, "wt": 11.2, "bench": 175.0, "squat": 200.0, "dead": 195.0, "ohp": 80.0}, {"w": "2026-02-23", "runs": 3, "rm": 7.52, "rt": 71.2, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": 70.0}, {"w": "2026-03-02", "runs": 4, "rm": 9.8, "rt": 87.6, "wk": 4.76, "wt": 28.8, "bench": 180.0, "squat": 205.0, "dead": 200.0, "ohp": 80.0}, {"w": "2026-03-09", "runs": 4, "rm": 10.11, "rt": 98.3, "wk": 1.31, "wt": 6.0, "bench": null, "squat": 210.0, "dead": 205.0, "ohp": 80.0}, {"w": "2026-03-16", "runs": 5, "rm": 12.78, "rt": 120.5, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": 80.0}, {"w": "2026-03-23", "runs": 4, "rm": 10.68, "rt": 97.9, "wk": 2.18, "wt": 10.1, "bench": null, "squat": 215.0, "dead": null, "ohp": 70.0}, {"w": "2026-03-30", "runs": 5, "rm": 11.18, "rt": 103.9, "wk": 11.45, "wt": 60.4, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-04-06", "runs": 4, "rm": 10.31, "rt": 96.7, "wk": 0.0, "wt": 0.0, "bench": null, "squat": 220.0, "dead": 230.0, "ohp": null}, {"w": "2026-04-13", "runs": 2, "rm": 5.43, "rt": 50.0, "wk": 0.0, "wt": 0.0, "bench": null, "squat": 230.0, "dead": 240.0, "ohp": null}, {"w": "2026-04-20", "runs": 4, "rm": 9.41, "rt": 90.0, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-04-27", "runs": 3, "rm": 7.44, "rt": 69.0, "wk": 3.46, "wt": 15.2, "bench": 170.0, "squat": 235.0, "dead": 245.0, "ohp": null}, {"w": "2026-05-04", "runs": 4, "rm": 8.44, "rt": 77.1, "wk": 1.61, "wt": 7.0, "bench": null, "squat": 240.0, "dead": null, "ohp": null}, {"w": "2026-05-11", "runs": 0, "rm": 0.0, "rt": 0.0, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-05-18", "runs": 3, "rm": 3.6, "rt": 35.0, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-05-25", "runs": 5, "rm": 14.09, "rt": 130.2, "wk": 0.0, "wt": 0.0, "bench": 145.0, "squat": null, "dead": null, "ohp": null}, {"w": "2026-06-01", "runs": 4, "rm": 8.92, "rt": 80.6, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": null}, {"w": "2026-06-08", "runs": 3, "rm": 7.73, "rt": 67.8, "wk": 0.0, "wt": 0.0, "bench": 155.0, "squat": 135.0, "dead": 180.0, "ohp": null}, {"w": "2026-06-15", "runs": 4, "rm": 14.28, "rt": 130.7, "wk": 0.0, "wt": 0.0, "bench": 175.0, "squat": 145.0, "dead": 200.0, "ohp": null}, {"w": "2026-06-22", "runs": 4, "rm": 14.32, "rt": 131.3, "wk": 0.0, "wt": 0.0, "bench": 185.0, "squat": 155.0, "dead": 220.0, "ohp": null}, {"w": "2026-06-29", "runs": 4, "rm": 13.16, "rt": 117.9, "wk": 3.73, "wt": 17.5, "bench": 180.0, "squat": 165.0, "dead": null, "ohp": null}, {"w": "2026-07-06", "runs": 4, "rm": 12.07, "rt": 109.9, "wk": 10.7, "wt": 56.6, "bench": 180.0, "squat": 175.0, "dead": 250.0, "ohp": null}, {"w": "2026-07-13", "runs": 4, "rm": 15.53, "rt": 136.6, "wk": 6.46, "wt": 29.7, "bench": 180.0, "squat": 185.0, "dead": 255.0, "ohp": null}, {"w": "2026-07-20", "runs": 3, "rm": 8.74, "rt": 75.9, "wk": 7.44, "wt": 34.5, "bench": 187.5, "squat": null, "dead": null, "ohp": null}, {"w": "2026-07-27", "runs": 3, "rm": 11.5, "rt": 98.3, "wk": 3.12, "wt": 23.6, "bench": 190.0, "squat": 195.0, "dead": 260.0, "ohp": null}, {"w": "2026-08-03", "runs": 4, "rm": 15.55, "rt": 139.5, "wk": 2.02, "wt": 9.3, "bench": 190.0, "squat": 200.0, "dead": 260.0, "ohp": null}, {"w": "2026-08-10", "runs": 3, "rm": 9.87, "rt": 88.0, "wk": 0.0, "wt": 0.0, "bench": 200.0, "squat": 205.0, "dead": 265.0, "ohp": null}, {"w": "2026-08-17", "runs": 4, "rm": 10.55, "rt": 93.0, "wk": 0.0, "wt": 0.0, "bench": 185.0, "squat": 210.0, "dead": 265.0, "ohp": null}, {"w": "2026-08-24", "runs": 3, "rm": 10.75, "rt": 95.3, "wk": 0.0, "wt": 0.0, "bench": 185.0, "squat": 215.0, "dead": 255.0, "ohp": 45.0}, {"w": "2026-08-31", "runs": 4, "rm": 13.94, "rt": 124.0, "wk": 1.69, "wt": 9.0, "bench": 175.0, "squat": 225.0, "dead": 255.0, "ohp": 55.0}, {"w": "2026-09-07", "runs": 0, "rm": 0.0, "rt": 0.0, "wk": 3.14, "wt": 16.6, "bench": null, "squat": null, "dead": null, "ohp": 60.0}, {"w": "2026-09-14", "runs": 0, "rm": 0.0, "rt": 0.0, "wk": 3.6, "wt": 17.2, "bench": 205.0, "squat": 225.0, "dead": 265.0, "ohp": 65.0}, {"w": "2026-09-21", "runs": 2, "rm": 4.46, "rt": 42.0, "wk": 7.06, "wt": 36.7, "bench": null, "squat": null, "dead": null, "ohp": 80.0}, {"w": "2026-09-28", "runs": 4, "rm": 12.93, "rt": 120.0, "wk": 3.67, "wt": 18.4, "bench": 180.0, "squat": 225.0, "dead": 265.0, "ohp": 70.0}, {"w": "2026-10-05", "runs": 3, "rm": 10.6, "rt": 97.6, "wk": 6.46, "wt": 31.5, "bench": 180.0, "squat": 230.0, "dead": 270.0, "ohp": 80.0}, {"w": "2026-10-12", "runs": 4, "rm": 12.43, "rt": 110.0, "wk": 4.43, "wt": 21.1, "bench": null, "squat": null, "dead": null, "ohp": 80.0}, {"w": "2026-10-19", "runs": 4, "rm": 14.83, "rt": 130.8, "wk": 1.09, "wt": 5.1, "bench": 210.0, "squat": 235.0, "dead": 270.0, "ohp": 80.0}, {"w": "2026-10-26", "runs": 4, "rm": 12.5, "rt": 111.1, "wk": 2.28, "wt": 10.6, "bench": 180.0, "squat": 240.0, "dead": 255.0, "ohp": 85.0}, {"w": "2026-11-02", "runs": 4, "rm": 10.48, "rt": 96.1, "wk": 0.0, "wt": 0.0, "bench": null, "squat": null, "dead": null, "ohp": 80.0}, {"w": "2026-11-09", "runs": 3, "rm": 9.26, "rt": 86.5, "wk": 2.9, "wt": 13.2, "bench": 180.0, "squat": 210.0, "dead": 275.0, "ohp": 85.0}, {"w": "2026-11-16", "runs": 4, "rm": 12.43, "rt": 111.3, "wk": 2.75, "wt": 15.5, "bench": 180.0, "squat": null, "dead": null, "ohp": 90.0}, {"w": "2026-11-23", "runs": 5, "rm": 15.71, "rt": 142.6, "wk": 1.52, "wt": 7.2, "bench": 215.0, "squat": 245.0, "dead": 255.0, "ohp": 90.0}, {"w": "2026-11-30", "runs": 3, "rm": 10.86, "rt": 100.0, "wk": 10.65, "wt": 51.6, "bench": 190.0, "squat": 215.0, "dead": 275.0, "ohp": 80.0}, {"w": "2026-12-07", "runs": 4, "rm": 10.35, "rt": 91.5, "wk": 11.01, "wt": 50.2, "bench": 195.0, "squat": null, "dead": null, "ohp": 95.0}, {"w": "2026-12-14", "runs": 4, "rm": 11.04, "rt": 104.0, "wk": 9.8, "wt": 51.4, "bench": 220.0, "squat": 250.0, "dead": 285.0, "ohp": 100.0}, {"w": "2026-12-21", "runs": 3, "rm": 8.0, "rt": 76.9, "wk": 5.93, "wt": 28.4, "bench": null, "squat": null, "dead": null, "ohp": 88.0}, {"w": "2026-12-28", "runs": 1, "rm": 2.22, "rt": 20.0, "wk": 1.06, "wt": 5.1, "bench": null, "squat": null, "dead": null, "ohp": null}];
+const META = {"today": "2027-01-02", "rowing_as_of": "2027-01-02"};
 (function () {
   const $ = (s, r) => (r || document).querySelector(s);
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -166,17 +186,17 @@ const META = {"today": "2027-01-01", "rowing_as_of": "2027-01-01"};
     for (let t = Math.ceil(lo / stepT) * stepT; t <= hi + 1e-9; t += stepT) ticks.push(t);
     const y = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
     let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + el.dataset.f + ' by week, latest ' + fx(pts[pts.length - 1].v, dec) + ' ' + unit + '">';
-    ticks.forEach(t => { svg += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="#e3e6ec"/><text x="' + (x0 - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + (+t.toFixed(2)) + '</text>'; });
+    ticks.forEach(t => { svg += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="#d0d0d0"/><text x="' + (x0 - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + (+t.toFixed(2)) + '</text>'; });
     axis.forEach(r => { if (+r.w.split('-')[2] <= 7) svg += '<text x="' + cx(r.w) + '" y="' + (H - 6) + '" text-anchor="middle">' + MON[+r.w.split('-')[1] - 1] + '</text>'; });
     const prs = kind === 'line' ? (prSet[f] || new Set()) : new Set();
-    if (kind === 'bar') { pts.forEach(p => { svg += '<rect x="' + (cx(p.w) - bw / 2) + '" y="' + y(p.v) + '" width="' + bw + '" height="' + Math.max(0, y(0 > lo ? 0 : lo) - y(p.v)) + '" fill="#2f5d9e"/>'; }); }
+    if (kind === 'bar') { pts.forEach(p => { svg += '<rect x="' + (cx(p.w) - bw / 2) + '" y="' + y(p.v) + '" width="' + bw + '" height="' + Math.max(0, y(0 > lo ? 0 : lo) - y(p.v)) + '" fill="#121212"/>'; }); }
     else {
-      svg += '<polyline fill="none" stroke="#2f5d9e" stroke-width="2" points="' + pts.map(p => cx(p.w) + ',' + y(p.v)).join(' ') + '"/>';
-      pts.forEach(p => { svg += '<circle cx="' + cx(p.w) + '" cy="' + y(p.v) + '" r="3" fill="#2f5d9e"/>'; if (prs.has(p.w)) svg += '<circle cx="' + cx(p.w) + '" cy="' + y(p.v) + '" r="6.5" fill="none" stroke="#2f5d9e" stroke-width="2"/>'; });
+      svg += '<polyline fill="none" stroke="#121212" stroke-width="2" points="' + pts.map(p => cx(p.w) + ',' + y(p.v)).join(' ') + '"/>';
+      pts.forEach(p => { svg += '<circle cx="' + cx(p.w) + '" cy="' + y(p.v) + '" r="3" fill="#121212"/>'; if (prs.has(p.w)) svg += '<circle cx="' + cx(p.w) + '" cy="' + y(p.v) + '" r="6.5" fill="none" stroke="#121212" stroke-width="2"/>'; });
     }
-    if (gw.length) svg += '<path fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 2" d="' + gw.map((r, i) => (i ? 'L' : 'M') + (cx(r.w) - step / 2) + ',' + y(goalAt(r.w)) + 'H' + (cx(r.w) + step / 2)).join('') + '"/>';
+    if (gw.length) svg += '<path fill="none" stroke="#8a8a8a" stroke-width="2.5" stroke-dasharray="4 2" d="' + gw.map((r, i) => (i ? 'L' : 'M') + (cx(r.w) - step / 2) + ',' + y(goalAt(r.w)) + 'H' + (cx(r.w) + step / 2)).join('') + '"/>';
     const last = pts[pts.length - 1];
-    svg += '<text x="' + Math.min(x1, cx(last.w) + 4) + '" y="' + (y(last.v) - 8) + '" text-anchor="end" style="fill:#1c2330;font-weight:700">' + fx(last.v, dec) + '</text>';
+    svg += '<text x="' + Math.min(x1, cx(last.w) + 4) + '" y="' + (y(last.v) - 8) + '" text-anchor="end" style="fill:#121212;font-weight:700">' + fx(last.v, dec) + '</text>';
     svg += '<g class="hit">' + shown.map(r => '<rect x="' + (cx(r.w) - step / 2) + '" y="' + m.t + '" width="' + step + '" height="' + (H - m.t - m.b) + '" fill="transparent" data-w="' + r.w + '"/>').join('') + '</g></svg>';
     el.innerHTML = svg + '<div class="tip"></div>';
     const tip = $('.tip', el), byW = {}; weeks.forEach(r => byW[r.w] = r);
