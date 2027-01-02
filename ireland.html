@@ -1,4 +1,4 @@
-<!-- build: 2026-12-26T080604Z -->
+<!-- build: 2027-01-02T080707Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,41 +7,131 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Ireland Weekly Digest &mdash; The Daily Brief</title>
 <style>
-  :root { --navy:#1f3a5f; --ink:#1c2330; --muted:#6a7280; --line:#e3e6ec; --bg:#f4f6fa; }
+  :root { --navy:#0B1F3A; --ink:#111111; --muted:#111111; --line:#111111; --bg:#F7F5EF; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:900px; margin:0 auto; }
-  header { background:var(--navy); color:#fff; padding:30px 24px 26px; }
-  .back { display:inline-block; font-size:13px; color:#b9c6da; text-decoration:none; margin-bottom:14px; }
-  header h1 { font-size:25px; font-weight:700; }
-  header .sub { margin-top:6px; font-size:13.5px; color:#b9c6da; }
-  main { padding:28px 24px 56px; }
+  html { -webkit-text-size-adjust:100%; }
+  body { font-family:Plantin,"Source Serif 4",Georgia,serif; font-weight:400; background:var(--bg); color:var(--ink); font-size:17px; line-height:1.5; overflow-wrap:break-word; }
+  .wrap { max-width:1120px; margin:0 auto; padding-left:24px; padding-right:24px; }
+  header { padding-top:20px; }
+  .back, header .sub, .contents, .ed-head, .box, .trending-label, .trending-meta, footer { font-family:Helvetica,Arial,sans-serif; }
+  .back { display:inline-block; font-size:14px; padding:6px 0; margin-bottom:10px; }
+  .title { border-top:8px solid var(--navy); padding-top:14px; }
+  h1, h2, h3, .trending-title { font-family:Plantin,"Source Serif 4",Georgia,serif; font-weight:400; line-height:1.15; }
+  h1 { font-size:46px; }
+  header .sub { margin-top:8px; font-size:14px; }
+  .contents { border-top:1px solid var(--ink); margin-top:18px; padding-top:12px; font-size:14px; }
+  .contents h2 { font:400 14px Helvetica,Arial,sans-serif; margin-bottom:4px; }
+  .contents ol { columns:3; column-gap:32px; padding-left:24px; }
+  .contents li { break-inside:avoid; padding:4px 0; }
+  main { padding-top:24px; padding-bottom:40px; }
   article.edition { margin-bottom:32px; }
-  article.edition + article.edition { border-top:3px solid var(--navy); padding-top:20px; }
-  .ed-head { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); margin-bottom:14px; }
-  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:20px; }
-  h2 { font-size:17px; color:var(--navy); margin-bottom:12px; }
-  p { font-size:14px; line-height:1.6; margin-bottom:8px; }
-  ul { padding-left:20px; } li { font-size:14px; line-height:1.6; margin-bottom:6px; }
-  a { color:#1f5fae; }
-  .trending-box { margin-top:24px; border-top:2px solid var(--line); padding-top:18px; }
-  .trending-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:#e07b00; margin-bottom:6px; }
-  .trending-title { font-size:16px; font-weight:700; color:var(--navy); margin-bottom:2px; }
-  .trending-meta { font-size:12px; color:var(--muted); margin-bottom:10px; }
-  p.trending-summary { font-size:14px; line-height:1.75; color:var(--ink); }
-  p.trending-summary a { color:#1f5fae; font-weight:600; text-decoration:none; border-bottom:1px solid #c5d8f5; }
-  p.trending-summary a:hover { border-bottom-color:#1f5fae; }
-  footer { text-align:center; font-size:12px; color:var(--muted); padding:24px; }
+  article.edition + article.edition { border-top:8px solid var(--navy); padding-top:16px; }
+  .ed-head { font-size:14px; margin-bottom:14px; }
+  section { border-top:1px solid var(--ink); padding:16px 0 24px; }
+  h2 { font-size:28px; color:var(--navy); margin-bottom:14px; }
+  section ul { list-style:none; columns:3; column-gap:32px; }
+  section li { break-inside:avoid; padding-bottom:14px; }
+  a { color:var(--navy); text-underline-offset:2px; text-decoration-thickness:1px; }
+  .lead { display:grid; grid-template-columns:2fr 1fr; gap:32px; margin-bottom:24px; }
+  .lead h3 { font-size:36px; margin-bottom:10px; }
+  .lead p { margin-bottom:12px; }
+  .lead p.summary { font-style:italic; font-size:20px; line-height:1.4; }
+  .box { border:1px solid var(--ink); padding:16px; align-self:start; font-size:14px; }
+  .box h4 { font-weight:400; font-size:16px; margin-bottom:12px; }
+  .bar-row { margin-bottom:12px; }
+  .bar-label { display:flex; justify-content:space-between; gap:8px; line-height:1.35; margin-bottom:4px; }
+  .bar-label > span:last-child { white-space:nowrap; }
+  .bar { height:12px; background:var(--navy); }
+  .lead .box p.source { font-size:12px; line-height:1.4; margin:0; }
+  .trending-label { font-size:14px; color:var(--navy); margin-bottom:6px; }
+  .trending-title { font-size:28px; margin-bottom:4px; }
+  .trending-meta { font-size:14px; margin-bottom:10px; }
+  p.trending-summary { max-width:720px; }
+  footer { border-top:1px solid var(--ink); font-size:13px; padding-top:16px; padding-bottom:28px; }
+  @media (max-width:900px) { section ul, .contents ol { columns:2; } .lead { grid-template-columns:1fr; gap:16px; } }
+  @media (max-width:620px) { .wrap { padding-left:18px; padding-right:18px; } section ul, .contents ol { columns:1; } .contents li { padding:6px 0; } h1 { font-size:36px; } .lead h3 { font-size:29px; } }
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="back" href="index.html">&larr; Back to dashboard</a>
-<h1>Ireland Weekly Digest</h1>
-<div class="sub">Latest: week of Dec 19 to Dec 26, 2026 &middot; showing the last 8 days</div>
+<div class="title"><h1>Ireland weekly digest</h1>
+<div class="sub">Latest: week of Dec 26, 2026 to Jan 2, 2027 &middot; showing the last 8 days</div></div>
+<nav class="contents" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#s1">Politics</a></li><li><a href="#s2">Economics</a></li><li><a href="#s3">Military / Defence Forces</a></li><li><a href="#s4">Technology</a></li><li><a href="#s5">Sports</a></li><li><a href="#s6">Music</a></li><li><a href="#s7">Books</a></li><li><a href="#s8">Galway news</a></li><li><a href="#s9">Kilkelly news</a></li><li><a href="#s10">Tarpey news</a></li><li><a href="#s11">Trending in Ireland</a></li><li><a href="#previous">Previous edition: December 26</a></li></ol></nav>
 </div></header>
 <main class="wrap">
-<article class="edition" data-date="2026-12-26">
+<article class="edition" data-date="2027-01-02">
+<div class="ed-head">Week of Dec 26, 2026 to Jan 2, 2027</div>
+<section id="s1"><h2>Politics</h2><div class="lead"><div class="lead-text">
+<h3>Minimum wage and welfare payments rise for the new year</h3>
+<p class="summary">The minimum wage is now €14.94 an hour, and more than €1 billion in welfare increases has taken effect.</p>
+<p>Budget 2027 measures <a href="https://www.rte.ie/news/ireland/2027/0101/1604449-budget-measures/">came into force on January 1</a>. The hourly minimum wage went up by 79c, and the top rate of core weekly welfare payments by €10. Tax bands also changed.</p>
+<p>Some 477,000 households receive the fuel allowance, and the child support increases cover about 330,000 children, according to Social Protection Minister Dara Calleary. Vaping costs more: duty adds €2 to a 10ml bottle.</p>
+</div>
+<aside class="box"><h4>New weekly rates from January 1</h4><div class="bar-row"><div class="bar-label"><span>Child support, 12 and over</span><span>€84 <span class="was">(was €78)</span></span></div><div class="bar" style="width:100%"></div></div><div class="bar-row"><div class="bar-label"><span>Child support, under 12</span><span>€64 <span class="was">(was €58)</span></span></div><div class="bar" style="width:76%"></div></div><div class="bar-row"><div class="bar-label"><span>Fuel allowance</span><span>€43 <span class="was">(was €38)</span></span></div><div class="bar" style="width:51%"></div></div><div class="bar-row"><div class="bar-label"><span>Living alone allowance</span><span>€25 <span class="was">(was €22)</span></span></div><div class="bar" style="width:30%"></div></div><p class="source">Source: <a href="https://www.rte.ie/news/ireland/2027/0101/1604449-budget-measures/">RTÉ News, January 1, 2027</a>. Previous rates worked out from the stated increases.</p></aside></div>
+<ul>
+<li>Tánaiste Simon Harris <a href="https://www.irishtimes.com/politics/2027/01/01/its-a-dereliction-of-duty-tanaiste-defends-criticism-of-long-term-unemployed/">defended his criticism of long-term unemployment</a>, saying people who can work must engage with job programmes or face “some consequence”.</li>
+<li>Siptu called Enterprise Minister Peter Burke <a href="https://www.irishtimes.com/politics/2026/12/30/tone-deaf-peter-burke-faces-criticism-for-remarks-likening-high-wage-growth-to-economic-suicide/">“offensive and tone deaf”</a> after he likened Leo Varadkar’s approach to raising wages to “economic suicide”.</li>
+<li>Mary Lou McDonald called May’s Stormont vote <a href="https://www.irishtimes.com/politics/2027/01/01/mcdonald-says-stormont-poll-a-tipping-point-election-for-irish-unity/">a “tipping point election” for Irish unity</a> and urged the Government to press London for a referendum.</li>
+</ul></section>
+<section id="s2"><h2>Economics</h2><ul>
+<li>The median price paid by first-time buyers rose 26.5% between 2020 and 2025, while median earnings grew 14.1%, <a href="https://www.irishtimes.com/business/2026/12/31/house-prices-rising-at-twice-the-pace-of-earnings/">according to Sherry FitzGerald</a>. It puts second-hand price growth at 4.2% in 2026, down from 6.8%.</li>
+<li>Ryanair plans <a href="https://www.irishtimes.com/transport/2027/01/01/ryanair-plans-10-new-routes-from-republic-as-regulator-cuts-charges/">10 new routes from the Republic</a> this year, nine of them from Dublin, after the regulator cut Dublin Airport passenger charges by 14.5%. It also warned of higher fares.</li>
+<li>L’Oréal <a href="https://www.irishtimes.com/ireland/2027/01/01/because-were-worth-it-loreal-lobbied-taoiseach-for-break-on-pollution-charges/">lobbied the Taoiseach</a> over EU rules that will make cosmetics firms help pay to remove micropollutants from wastewater.</li>
+</ul></section>
+<section id="s3"><h2>Military / Defence Forces</h2><ul>
+<li>UNIFIL’s mandate <a href="https://www.thejournal.ie/unifil-withdrawal-helen-mcentee-7272154-Dec2026/">ended on December 31</a>, and the mission will withdraw in phases within a year. More than 30,000 Defence Forces members have served in Lebanon since 1978, and 47 died.</li>
+<li>The Army Ranger Wing will <a href="https://www.irishtimes.com/ireland/2026/12/28/defence-forces-seek-civilian-candidates-for-elite-special-forces-unit/">take candidates directly from civilian life</a> as it seeks to grow sharply. Its selection course, which 80–90% fail, stays the same.</li>
+<li>A Lebanese man who posted a 1990s photo of himself as a boy with an Irish peacekeeper <a href="https://extra.ie/2026/12/31/news/peacekeeper-irish-lebanon-reunion">found the soldier, Willie Hannon</a>, in under an hour.</li>
+</ul></section>
+<section id="s4"><h2>Technology</h2><ul>
+<li>Fianna Fáil TD Malcolm Byrne wants <a href="https://www.irishtimes.com/politics/2026/12/30/sensitive-citizen-information-should-be-stored-in-state-owned-data-centres-td-says/">a State-owned data centre</a> for sensitive citizen records, which are mostly held in commercial facilities.</li>
+<li>Stripe and co-founder Patrick Collison <a href="https://www.irishtimes.com/ireland/2027/01/02/patrick-collison-and-stripe-deploy-financial-muscle-on-us-midterms-and-european-think-tanks/">made sizeable US political donations</a> before the midterms, including $75,000 from Collison to congressman French Hill’s campaign.</li>
+<li>Three Ireland’s network <a href="https://www.con-telegraph.ie/2026/12/29/5g-data-traffic-grows-by-23-in-mayo-during-2026/">carried 16% more data in 2026</a>. The World Cup produced four of its five busiest download peaks.</li>
+</ul></section>
+<section id="s5"><h2>Sports</h2><ul>
+<li>Munster <a href="https://www.irishtimes.com/sport/rugby/2026/12/27/impassioned-munster-outfight-leinster-to-take-the-spoils-at-thomond-park/">beat Leinster 24–7</a>, their first win over them at Thomond Park since 2018.</li>
+<li>Connacht <a href="https://www.irishtimes.com/sport/rugby/2026/12/28/ulster-maintain-winning-momentum-in-advance-of-daunting-dublin-visit-to-take-on-leinster/">lost 34–12 to Ulster</a> in Belfast. They <a href="https://www.irishtimes.com/sport/rugby/2027/01/01/wounded-connacht-have-point-to-prove-in-clash-with-buoyant-munster/">host Munster</a> in Galway today at 5.15pm, before Leinster play Ulster at 7.45pm.</li>
+<li>Salthill-Knocknacarra <a href="https://www.irishexaminer.com/sport/gaa/arid-41947615.html">face Nemo Rangers</a> tomorrow at 1.30pm in Limerick, in the All-Ireland club football semi-final.</li>
+<li>All-Ireland champions Mayo <a href="https://www.con-telegraph.ie/2027/01/01/mayo-face-roscommon-to-get-2027-campaign-underway/">open their season against Roscommon</a> in the FBD League in Castlebar at 6pm today.</li>
+<li>Ireland will <a href="https://www.irishtimes.com/sport/rugby/2027/01/01/ireland-to-play-england-in-world-cup-warm-up-game-at-twickenham/">play England at Twickenham</a> on August 28, a warm-up for the Rugby World Cup.</li>
+</ul></section>
+<section id="s6"><h2>Music</h2><ul>
+<li>Johnny Moynihan, co-founder of Sweeney’s Men and a pioneer of the bouzouki in Irish music, <a href="https://www.irishtimes.com/culture/music/2027/01/01/folk-musician-johnny-moynihan-dies-aged-87/">has died aged 87</a> at home in Kinvara, Co Galway.</li>
+<li>RTÉ’s <a href="https://www.rte.ie/entertainment/2026/1231/1603174-our-top-ten-irish-and-internatonal-albums-of-2026/">albums of the year</a> include Fontaines D.C.’s fifth record, <em>Dopamine Chamber</em>.</li>
+<li>Galway singer-songwriter Dove Ellis goes into 2027 on <a href="https://www.rte.ie/entertainment/2026/1130/1601138-irish-acts-make-bbc-sound-of-2027-longlist/">BBC Radio 1’s Sound of 2027 longlist</a>, named in late November.</li>
+</ul></section>
+<section id="s7"><h2>Books</h2><ul>
+<li>Virginia Evans’s <em>The Correspondent</em> was <a href="https://www.irishtimes.com/culture/books/2026/12/31/irelands-bestselling-books-of-2026-the-correspondent-by-virginia-evans-tops-list/">Ireland’s bestselling book of 2026</a>, with 43,083 copies sold. Evans, an American, studied creative writing at Trinity. Maggie O’Farrell’s <em>Land</em> was second.</li>
+<li>The Irish Times went to Bandon in search of <a href="https://www.irishtimes.com/culture/books/2027/01/02/who-is-chloe-walsh-the-media-shy-international-bestselling-irish-author/">media-shy bestseller Chloe Walsh</a>. Her <em>Boys of Tommen</em> novels reach Prime Video as a series this year.</li>
+<li>Irish Country Magazine picked <a href="https://irishcountrymagazine.ie/11-irish-books-to-look-forward-to-in-2027/">11 Irish books to look forward to in 2027</a>, including Helen Cullen’s <em>Iseult</em>, about Maud Gonne’s daughter.</li>
+</ul></section>
+<section id="s8"><h2>Galway news</h2><ul>
+<li>University Hospital Galway was <a href="https://www.galwaybayfm.ie/galway-bay-fm-news-desk/uhg-2nd-most-overcrowded-hospital-in-2026-237578">the second most overcrowded hospital of 2026</a>, with 11,399 patients on trolleys, down from 11,630 in 2025.</li>
+<li>The hospital is <a href="https://www.galwaybayfm.ie/galway-bay-fm-news-desk/activity-scaled-back-at-uhg-due-to-potential-winter-surge-237570">scaling back elective sessions until January 15</a> in case flu admissions surge. Major and urgent cases still take priority.</li>
+<li>Gardaí are seeking witnesses after <a href="https://www.galwaybayfm.ie/galway-bay-fm-news-desk/man-hospitalised-following-briarhill-assault-237476">a man in his 20s was seriously injured</a> in an assault at Briarhill on December 28.</li>
+<li>The city will <a href="https://www.galwaybayfm.ie/galway-bay-fm-news-desk/2027-to-see-major-preparation-for-galway-bus-network-redesign-237341">upgrade bus stops and shelters in 2027</a>, ahead of a new bus network due to be phased in from 2028.</li>
+</ul></section>
+<section id="s9"><h2>Kilkelly news</h2><ul>
+<li>No new Kilkelly story was found this week. At nearby Knock, Ireland West Airport <a href="https://www.galwaybayfm.ie/galway-bay-fm-news-desk/claregalway-woman-is-ireland-west-airports-one-millionth-passenger-in-2026-237538">passed one million passengers in a year</a> for the first time in its 40-year history.</li>
+<li>In Charlestown, residents of St Attracta’s <a href="https://www.westernpeople.ie/your-community/local-notes-charlestown-nursing-home-residents-open-art-exhibition_arid-20335857.html">opened an art exhibition</a>, and five Sarsfields players made the 2027 Mayo minor ladies panel.</li>
+<li>Swinford Killasser LGFA is <a href="https://www.westernpeople.ie/your-community/local-notes-new-jerseys-for-swinford-killasser-lgfa-u12s_arid-20335860.html">looking for coaches for 2027</a>, from nursery to senior. Newcomers are welcome.</li>
+<li>Kiltimagh’s weekly card drive <a href="https://www.westernpeople.ie/your-community/local-notes-kiltimagh-students-took-part-in-comhairle-na-n%C3%B3g_arid-20335853.html">resumes on January 7</a> at 9pm in the Parish Centre, in aid of the church refurbishment.</li>
+</ul></section>
+<section id="s10"><h2>Tarpey news</h2><ul>
+<li>No Tarpey news found in Irish media this week.</li>
+</ul></section>
+<section id="s11">
+  <div class="trending-box">
+    <div class="trending-label">Trending in Ireland</div>
+    <div class="trending-title">Madra Salach</div>
+    <div class="trending-meta">Music &middot; Dublin</div>
+    <p class="trending-summary">This Dublin folk six-piece <a href="https://www.thelineofbestfit.com/features/interviews/madra-salach-on-the-rise">began as a trad trio playing standards in their local pub</a>, then merged with friends who were experimenting with synths and “weird sounds”. Singer Paul Banks was working full time as a special needs assistant in Baldoyle and still could not afford to rent in Dublin. Word spread through their live shows when they had only a handful of songs out. Since then they have played Electric Picnic and <em>Later… with Jools Holland</em>, won the Breakthrough Award at the Rolling Stone UK Awards and <a href="https://www.rte.ie/entertainment/2026/1130/1601138-irish-acts-make-bbc-sound-of-2027-longlist/">made the BBC Sound of 2027 longlist</a>. Their debut album, <em>Gorta</em>, the Irish for “hunger”, is out on January 15.</p>
+  </div>
+</section>
+</article>
+
+<article class="edition" id="previous" data-date="2026-12-26">
 <div class="ed-head">Week of Dec 19 to Dec 26, 2026</div>
 <section><h2>Politics</h2><ul>
 <li>President Connolly <a href="https://www.irishtimes.com/politics/2026/12/23/president-decides-to-refer-triple-lock-bill-to-supreme-court/">referred the Triple Lock bill to the Supreme Court</a> on Wednesday, after a four-hour Council of State meeting. Seven judges will hear the case on January 27 and 28, with a ruling due by February 21.</li>
@@ -107,70 +197,8 @@
   </div>
 </section>
 </article>
-
-<article class="edition" data-date="2026-12-19">
-<div class="ed-head">Week of Dec 12 to Dec 19, 2026</div>
-<section><h2>Politics</h2><ul>
-<li>The Seanad passed the bill removing the Triple Lock <a href="https://www.irishtimes.com/politics/oireachtas/2026/12/18/triple-lock-legislation-passes-in-the-seanad-by-33-votes-to-17/">by 33 votes to 17</a> on Friday. It now goes to President Connolly, who has the Council of State on standby.</li>
-<li>The Dáil broke on Thursday for a 33-day Christmas recess, <a href="https://www.irishtimes.com/politics/oireachtas/2026/12/17/scrooge-accusations-and-book-recommendations-as-dail-breaks-for-christmas/">after a session dominated by the HSE crisis</a> and the sacking of its chief executive.</li>
-<li>Analysis says this was <a href="https://www.thejournal.ie/analysis-was-this-week-the-closest-this-governent-came-to-collapsing-7253003-Dec2026/">the shakiest stretch yet for the coalition</a>. Health Minister Jennifer Carroll MacNeill survived a confidence vote 91–75.</li>
-<li>Sinn Féin <a href="https://www.irishtimes.com/politics/2026/12/17/sinn-fein-calls-for-fresh-cost-of-living-supports-as-dail-prepares-for-christmas-break/">called for fresh cost-of-living supports</a>, funded by taxes on vulture funds, banks and energy firms.</li>
-</ul></section>
-<section><h2>Economics</h2><ul>
-<li>The Central Bank warned that <a href="https://www.irishtimes.com/business/2026/12/18/irish-households-facing-new-income-challenges-in-2027-central-bank-warns/">real incomes for most households will fall in 2027</a>. It expects inflation of 3.8% next year and corporation tax of about €35bn this year.</li>
-<li>Annual inflation <a href="https://www.irishtimes.com/business/2026/12/10/inflation-remains-above-4-despite-fall-off-in-energy-prices/">stayed above 4%</a> in November (4.2%), even as energy prices eased. Core inflation was 3.3%.</li>
-<li>A Central Bank study found that <a href="https://www.irishtimes.com/business/economy/2026/12/18/majority-of-7bn-generated-by-data-centres-in-ireland-goes-abroad/">most of the €7bn data centres generate goes abroad</a>. They use 23% of metered electricity.</li>
-</ul></section>
-<section><h2>Military / Defence Forces</h2><ul>
-<li>Removing the Triple Lock would end the UN-mandate requirement for overseas deployments of more than 12 troops. <a href="https://www.rte.ie/news/politics/2026/1218/1603360-triple-lock/">The Seanad cleared the bill</a> despite a united opposition calling for a referendum.</li>
-<li>President Connolly <a href="https://thejournal.ie/council-of-state-president-catherine-connolly-triple-lock-bill-7262962-Dec2026">may consult the Council of State</a>. That would be only the second time she has done so on a bill.</li>
-<li>Officers' body RACO is still in a dispute over allowances, saying senior officers <a href="https://www.thejournal.ie/irish-defence-forces-raco-no-allowance-pay-7222759-Nov2026/">"receive nothing"</a> for EU Presidency security duty.</li>
-</ul></section>
-<section><h2>Technology</h2><ul>
-<li>IDA Ireland reported a <a href="https://www.rte.ie/news/business/2026/1217/1603221-ida-ireland/">record 335 investments in 2026</a>, which could bring 17,230 jobs. However, tech employment at client firms dipped 1%.</li>
-<li>The Irish Times credits the AI boom for the <a href="https://www.irishtimes.com/business/2026/12/17/foreign-direct-investment-hits-record-level-as-ireland-benefits-from-ai-boom/">record FDI year</a>. Multinationals committed about €3.2bn to R&amp;D.</li>
-<li>Intel has warned about proposed citizenship changes, and Cliff Taylor asks <a href="https://www.irishtimes.com/opinion/2026/12/19/cliff-taylor-ireland-immigration-foreign-investment-citizenship-intel-jim-ocallaghan-eu/">whether lower immigration means lower investment</a>.</li>
-</ul></section>
-<section><h2>Sports</h2><ul>
-<li>Connacht host Edinburgh at the Dexcom Stadium today. Stuart Lancaster has <a href="https://irishtimes.com/sport/rugby/2026/12/19/stuart-lancaster-picks-strong-connacht-team-in-bid-to-close-gap-on-urc-top-six">picked a strong side</a> to close the seven-point gap on the URC top six.</li>
-<li>Sale stunned Leinster <a href="https://www.irishtimes.com/sport/rugby/2026/12/12/leinster-v-sale-live-updates-follow-the-action-from-the-champions-cup/">34–31 at the RDS</a> in the Champions Cup, while Munster won 15–14 at Bristol.</li>
-<li>Galway's Salthill-Knocknacarra will face <a href="https://www.the42.ie/nemo-rangers-munster-sfc-7249845-Dec2026/">Munster champions Nemo Rangers</a> in the All-Ireland club football semi-final.</li>
-<li>Galway United open the 2027 season <a href="https://www.galwaybayfm.ie/sports/league-of-ireland-mens-and-womens-sse-airtricity-premier-division-fixtures-released-236935">at home to Bohemians on 5 February</a>. The women begin with a Connacht derby against Sligo Rovers on 3 April.</li>
-</ul></section>
-<section><h2>Music</h2><ul>
-<li>Kodaline played <a href="https://www.rte.ie/entertainment/2026/1218/1603345-kodaline-to-play-final-show-at-dublins-3arena-tonight/">their final show at the 3Arena</a> on Friday night, closing their farewell tour.</li>
-<li>New Irish albums from Soak, Robert Grace, Moncrieff and Narcoleptic Choir were <a href="https://www.irishtimes.com/culture/music/review/2026/12/16/new-irish-albums-reviewed-and-rated-soak-robert-grace-moncrieff-narcoleptic-choir-and-paul-quin/">reviewed this week</a>. Soak's <em>Decembers</em> is their first album in more than four years.</li>
-<li>Christmas gig season is in full swing. Hot Press has <a href="https://www.hotpress.com/music/festive-entertainment-guide-the-must-see-gigs-this-christmas-23171189">a guide to the must-see shows</a>, including Damien Dempsey's Vicar Street run.</li>
-</ul></section>
-<section><h2>Books</h2><ul>
-<li>Paul Howard's satire <em>A Nation Once Again</em> was named <a href="https://www.irishtimes.com/culture/books/2026/12/10/ross-ocarroll-kelly-creator-paul-howard-wins-irish-book-of-the-year-2026/">An Post Irish Book of the Year 2026</a>.</li>
-<li>Poet Jessica Traynor's <a href="https://www.irishtimes.com/culture/books/2026/12/17/tramp-to-publish-debut-novel-by-jessica-traynor/">debut novel will be published by Tramp Press</a>.</li>
-<li>The Irish Times picked <a href="https://www.irishtimes.com/culture/books/review/2026/12/12/the-best-irish-language-books-of-2026-from-sparkling-prose-to-sport-and-politics/">the best Irish-language books of 2026</a>.</li>
-</ul></section>
-<section><h2>Galway news</h2><ul>
-<li>The NTA confirmed <a href="https://www.galwaybayfm.ie/galway-bay-fm-news-desk/9-new-or-enhanced-galway-bus-services-from-next-year-236786">nine new or enhanced Galway bus services</a> from next year. Separately, an emergency service was put on in Loughrea after Healy Bus withdrew its route.</li>
-<li>A 27-year-old man was <a href="https://www.rte.ie/news/2026/1209/1602255-galway-arrest/">charged over five assaults</a> on a busy city-centre shopping street and remanded in custody.</li>
-<li>A local MEP said the record <a href="https://www.galwaybayfm.ie/galway-bay-fm-news-desk/local-mep-record-e1-9bn-eu-tiktok-fine-years-overdue-237080">€1.9bn EU fine on TikTok was "years overdue"</a>.</li>
-<li>Overcrowding at UHG remains a live issue. The Government says it will "absolutely consider" a critical-infrastructure designation for new bed blocks.</li>
-</ul></section>
-<section><h2>Kilkelly news</h2><ul>
-<li>No Kilkelly-specific news was found this week. In parish notes, Kilkelly's Kitchen Table Crew <a href="https://www.westernpeople.ie/local-notes-the-kitchen-table-crew-kilkelly-present-cheque-to-cancer-care-west-_arid-84025.html">presented €4,000 to Cancer Care West</a> from their 2026 charity calendar.</li>
-<li>In east Mayo, Amble are playing <a href="https://www.rte.ie/entertainment/2026/1208/1602166-amble-to-play-five-homecoming-christmas-gigs-in-castlebar/">five Christmas shows at TF Royal Castlebar</a> (17–21 Dec) in aid of two children's hospices.</li>
-</ul></section>
-<section><h2>Tarpey news</h2><ul>
-<li>No Tarpey news found in Irish media this week.</li>
-</ul></section>
-<section>
-  <div class="trending-box">
-    <div class="trending-label">&#x1F525; Trending in Ireland</div>
-    <div class="trending-title">Amble's €100,000 homecoming run</div>
-    <div class="trending-meta">Music &middot; West of Ireland (Leitrim / Sligo / Longford)</div>
-    <p class="trending-summary">Amble are a folk trio with roots in Leitrim, Sligo and Longford. They are closing the year with five homecoming nights at TF Royal Castlebar, raising <a href="https://www.rte.ie/entertainment/2026/1208/1602166-amble-to-play-five-homecoming-christmas-gigs-in-castlebar/">€100,000 for Sunflower and LauraLynn children's hospices</a>. Their rise has been unusually organic for a trad-rooted act. Word of mouth around songs like "Lonely Island" and "Schoolyard Days" took their debut <em>Reverie</em> to No 1 in Ireland in 2025, and their new single "Church Bells" recently took them onto US network TV. Instead of a big Dublin arena, they chose a residency in a Mayo hotel ballroom with charity T-shirts. That choice is landing well with fans who see them as a band that has stayed local.</p>
-  </div>
-</section>
-</article>
 </main>
-<footer>The Daily Brief &middot; Ireland Weekly Digest</footer>
+<footer class="wrap">The Daily Brief &middot; Ireland Weekly Digest</footer>
 <script>document.querySelectorAll('main a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});</script>
 </body>
 </html>
