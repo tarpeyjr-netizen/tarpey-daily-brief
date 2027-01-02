@@ -1,4 +1,4 @@
-<!-- build: 2027-01-01T081441Z -->
+<!-- build: 2027-01-02T081622Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,32 +6,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Triangle NC News Digest &mdash; The Daily Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&amp;family=Libre+Franklin:wght@400;600&amp;display=swap">
 <style>
-  :root { --navy:#1f3a5f; --ink:#1c2330; --muted:#6a7280; --line:#e3e6ec; --bg:#f4f6fa; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:900px; margin:0 auto; }
-  header { background:var(--navy); color:#fff; padding:30px 24px 26px; }
-  .back { display:inline-block; font-size:13px; color:#b9c6da; text-decoration:none; margin-bottom:14px; }
-  header h1 { font-size:25px; font-weight:700; }
-  header .sub { margin-top:6px; font-size:13.5px; color:#b9c6da; }
-  main { padding:28px 24px 56px; }
-  article.edition { margin-bottom:32px; }
-  article.edition + article.edition { border-top:3px solid var(--navy); padding-top:20px; }
-  .ed-head { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); margin-bottom:14px; }
-  section.digest-card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:20px; }
-  h2.section-title { font-size:18px; color:var(--navy); margin-bottom:16px; padding-bottom:10px; border-bottom:2px solid var(--line); font-weight:700; }
-  p.story { font-size:14.5px; line-height:1.8; color:var(--ink); margin-bottom:0; }
-  p.story a { color:#1f5fae; font-weight:600; text-decoration:none; border-bottom:1px solid #c5d8f5; }
-  p.story a:hover { border-bottom-color:#1f5fae; }
-  .sources { margin-top:32px; border-top:2px solid var(--line); padding-top:18px; }
-  .sources-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); margin-bottom:10px; }
-  .sources ul { list-style:none; padding:0; margin:0; }
-  .sources ul li { margin-bottom:4px; }
-  .sources ul li a { font-size:13px; color:#1f5fae; text-decoration:none; border-bottom:1px solid #c5d8f5; }
-  .sources ul li a:hover { border-bottom-color:#1f5fae; }
-  a { color:#1f5fae; }
-  footer { text-align:center; font-size:12px; color:var(--muted); padding:24px; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:#fff; color:#121212; font-family:"Libre Caslon Text",Georgia,serif; font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+  a { color:#121212; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+  header { padding-top:24px; text-align:center; }
+  .back, .sub, .toc, .ed-head, footer { font-family:"Libre Franklin",Helvetica,Arial,sans-serif; }
+  .back { display:block; text-align:left; font-size:13px; text-decoration:none; margin-bottom:22px; }
+  header h1 { font-size:38px; font-weight:400; line-height:1.2; }
+  header .sub { font-size:13px; line-height:1.6; margin-top:10px; }
+  .double-rule { border-top:1px solid #121212; border-bottom:1px solid #121212; height:4px; margin:20px 0; }
+  .toc { text-align:center; padding-bottom:20px; border-bottom:1px solid #121212; }
+  .toc-title { font-size:11px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; margin-bottom:6px; }
+  .toc ul { list-style:none; padding:0; } .toc li { font-size:14px; line-height:1.9; margin:0; } .toc a { text-decoration:none; } .toc a:hover { text-decoration:underline; }
+  .toc-date { font-weight:600; margin-right:4px; }
+  article.edition { padding:30px 0 34px; }
+  article.edition + article.edition { border-top:1px solid #121212; }
+  .ed-head { text-align:center; font-size:13px; margin-bottom:24px; }
+  h2, h3, h4 { font-weight:400; text-align:center; line-height:1.3; }
+  p { margin-bottom:16px; } p:last-child { margin-bottom:0; }
+  p.lead-summary { text-align:center; font-style:italic; margin:0 auto 20px; max-width:580px; }
+  p.lead-summary + p::first-letter { float:left; font-size:62px; line-height:.82; padding:7px 8px 0 0; }
+  footer { border-top:1px solid #121212; text-align:center; font-size:12px; padding:22px 20px 34px; }
+  h2.section-title { font-size:26px; margin-bottom:14px; }
+  section.digest-card + section.digest-card, .sources { border-top:1px solid #121212; margin-top:28px; padding-top:26px; }
+  .sources { font-family:"Libre Franklin",Helvetica,Arial,sans-serif; font-size:13px; } .sources-label { font-family:"Libre Franklin",Helvetica,Arial,sans-serif; font-size:11px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; text-align:center; margin-bottom:10px; }
+  .sources ul { list-style:none; text-align:center; } .sources li { margin-bottom:6px; line-height:1.5; }
+  @media (max-width:480px) { body { font-size:16px; } header h1 { font-size:30px; } }
 </style>
 </head>
 <body>
@@ -39,47 +44,56 @@
 <a class="back" href="/">&larr; Back to dashboard</a>
 <h1>Triangle NC News Digest</h1>
 <div class="sub">Raleigh &middot; Durham &middot; Chapel Hill &middot; Cary &middot; Updated daily</div>
+<div class="double-rule"></div>
+<nav class="toc" aria-label="Contents"><div class="toc-title">Contents</div><ul>
+<li><a href="#s1">Duke Energy bills go up for the new year</a></li>
+<li><a href="#s2">New state laws: lower income tax, higher tolls</a></li>
+<li><a href="#s3">New strikes on Iran worry Triangle drivers</a></li>
+<li><a href="#s4">Five days without heat at an Apex complex</a></li>
+<li><a href="#s5">Canes open 2027 at home against Nashville</a></li>
+<li><a href="#s6">UNC keeps its young quarterback</a></li>
+</ul></nav>
 </div></header>
 <main class="wrap">
-<article class="edition" data-date="2027-01-01">
-<div class="ed-head">Friday, January 1, 2027</div>
-<section class="digest-card">
-<h2 class="section-title">&#x1F6A8; Durham police search for missing 11-year-old</h2>
-<p class="story">Durham police are asking for help finding <a href="https://www.wral.com/news/local/missing-child-durham-sir-james-taylor-december-2026/">Sire James Taylor, 11</a>, who was reported missing on December 15. He&#8217;s about 4 feet tall and weighs 70 to 80 pounds, with brown eyes and black hair in locs. He was last known to be living with a relative in the 300 block of South LaSalle Street, and he was homeschooled. If you see him, call 911 or the Durham police front desk at 919-560-4427.</p>
+<article class="edition" data-date="2027-01-02">
+<div class="ed-head">Saturday, January 2, 2027</div>
+<section class="digest-card" id="s1">
+<h2 class="section-title">Duke Energy bills go up for the new year</h2>
+<p class="lead-summary">The cost of keeping the lights on is rising now, and it rises again next year.</p>
+<p class="story">Electric bills across the Triangle went up on Friday. A typical Raleigh household will <a href="https://www.wral.com/news/local/duke-energy-rates-increase-rising-9-percent-next-2-years-january-2027/">pay $9.62 more a month starting now</a>, with another $5.89 to come next year. In Durham, which is served by a different part of Duke Energy, the increases are about $6.50 now and $4.66 in 2028. The company says it needs the money to make the grid more reliable and keep up with the state’s growth, and that it first asked for much more. A $42 monthly credit for qualifying customers was due to expire just as the new rates began.</p>
 </section>
-<section class="digest-card">
-<h2 class="section-title">&#x1F321; Rain helps, but Durham&#8217;s water limits stay</h2>
-<p class="story">Recent rain hasn&#8217;t been enough to lift Durham&#8217;s water restrictions. The city is <a href="https://abc11.com/post/nc-drought-2026-despite-recent-rain-durham-plans-keep-water-restrictions-place-lake-michie-little-river-recovers/20214161/">still in Stage 2</a>, which bans spray irrigation outdoors but allows watering by hand. Little River Reservoir was about 10 feet below full on December 29, and officials have said the limits could last through the winter. Across the state the picture is better, with <a href="https://www.cbs17.com/weather/weather-stories/66-percent-of-north-carolina-is-drought-free-in-latest-update/">66% of North Carolina now free of drought</a>. One local nursery says its ponds are coming back, but customers are still nervous about planting.</p>
+<section class="digest-card" id="s2">
+<h2 class="section-title">New state laws: lower income tax, higher tolls</h2>
+<p class="story">North Carolina’s income tax rate <a href="https://www.wral.com/news/nccapitol/nc-new-laws-january-2027-tax-toll-betting-house-cost-price-crypto-voting/">dropped from 3.99% to 3.49% on Friday</a>, and the state is looking elsewhere for money. The gas tax is up 6%. Tolls on the Triangle Expressway rose 13 cents, so the drive from N.C. 55 to I-40 in Durham now costs $4.30 without a pass; signing up for NC Quick Pass cuts tolls in half. Sports betting companies will pay 23% instead of 18%. Some patients with private insurance could also pay less for prescriptions, because insurers now have to pass on more of the discounts they get from drugmakers.</p>
 </section>
-<section class="digest-card">
-<h2 class="section-title">&#x1F6A8; Smoke in the cockpit on an RDU flight</h2>
-<p class="story">A Breeze Airways flight from Tallahassee <a href="https://www.wral.com/news/local/rdu-plane-emergency-landing-breeze-flight-tallahassee-december-2026/">landed safely at RDU on Thursday morning</a> after smoke entered the cockpit on its final descent. About 100 people were on board. Passengers said they smelled it in the cabin and heard a mechanical sound for around 20 minutes, and that the pilot told them it might be a jammed cooling fan. Crews found no heat when they checked the plane, which was towed to the gate. The airport stayed open.</p>
+<section class="digest-card" id="s3">
+<h2 class="section-title">New strikes on Iran worry Triangle drivers</h2>
+<p class="story">The United States and Israel resumed major strikes on Iran on Friday, and <a href="https://www.wral.com/news/local/renewed-iran-strikes-raise-concerns-gas-prices-triangle-drivers-january-2027/">Triangle drivers are bracing for higher gas prices</a>. Oil had already jumped nearly 6% on Thursday. When the conflict was at its worst last May, pump prices rose by more than 50%. Jocelyn Duncan, who drives from Chapel Hill to Cary every day and fills up about three times a week, called it “pretty frustrating.” It isn’t clear yet how much prices will move this time.</p>
 </section>
-<section class="digest-card">
-<h2 class="section-title">&#x1F3D2; Canes end 2026 with another win</h2>
-<p class="story">The Hurricanes let a 3-0 lead slip in Detroit on New Year&#8217;s Eve, then <a href="https://www.canescountry.com/2010-11-carolina-hurricanes-game-recaps/54985/hurricanes-5-red-wings-3">beat the Red Wings 5-3</a>. William Carrier got credit for the go-ahead goal when a bouncing puck just crossed the line, and Sebastian Aho added an empty-netter. Carolina is 31-6-3, the best record in the league. Canes Country counts it as the team&#8217;s 76th win of the calendar year, the second most in NHL history. They host Nashville on Saturday night.</p>
+<section class="digest-card" id="s4">
+<h2 class="section-title">Five days without heat at an Apex complex</h2>
+<p class="story">Sixteen apartments at The Peak in Apex <a href="https://www.wral.com/news/local/heat-power-apex-apartment-five-days-couple-takes-action-january-2027/">lost heat and power for five days after Christmas</a>. Anthony Wall and Kristen Ruffato spent $554 on a hotel, then looked up their rights and emailed the property manager about a state law that requires working heat in winter. Wall also called an Apex building code official and the fire marshal, who came out the same day. That night the manager offered residents a $500 gift card and rent credits, and the power was back on by Thursday. The property manager hadn’t answered WRAL’s questions.</p>
 </section>
-<section class="digest-card">
-<h2 class="section-title">&#x1F4CA; Raleigh home buyers have the upper hand</h2>
-<p class="story">Raleigh home sales fell 9.3% in November, <a href="https://abc11.com/post/raleigh-housing-market-home-sales-fall-fifth-straight-month-prices-drop/20213567/">the fifth straight monthly drop</a> and a steeper one than the 6.2% decline nationally. Some sellers are cutting prices as homes sit for months. One North Raleigh ranch that&#8217;s been listed since July just came down by $50,000. Realtor Erica Sizemore says buyers can now negotiate better prices and terms, though she expects interest rates to keep some people out of the market this year.</p>
+<section class="digest-card" id="s5">
+<h2 class="section-title">Canes open 2027 at home against Nashville</h2>
+<p class="story">The Hurricanes <a href="https://www.wral.com/news/local/carolina-hurricanes-nashville-predators-preview-fox-50-saturday-night-hockey-on-wral-january-2027/">host the Predators at 7 p.m. tonight</a> at Lenovo Center, on FOX 50. They’re 31-6-3 with 65 points, the most in the NHL, and they’ve led the standings for 51 days this season. Nashville is one of the few teams to beat them, 4-1 on November 3. The Predators are 21-10-9 but played on Friday, a 4-3 shootout win over Florida. Carolina won 76 games in 2026, counting its run to a second Stanley Cup.</p>
 </section>
-<section class="digest-card">
-<h2 class="section-title">&#x1F3D7; Winter paving ahead on the last leg of 540</h2>
-<p class="story">Crews will spend the winter <a href="https://www.wral.com/news/local/complete-540-project-shoulder-construction-paving-december-2026/">paving and building shoulders on the final stretch of I-540</a>, a 10-mile toll road from I-40 to Knightdale. It will complete the outer loop around Raleigh, costs just over $1 billion and is expected to open in 2028. Neighbors near the I-87 interchange have watched the trees come down and the foxes move through. Some look forward to a shorter commute, and others say they&#8217;ll avoid the tolls.</p>
+<section class="digest-card" id="s6">
+<h2 class="section-title">UNC keeps its young quarterback</h2>
+<p class="story">Travis Burgess is <a href="https://www.wral.com/sports/travis-burgess-returning-to-unc-january-2027/">finalizing a deal to stay at UNC</a>, a source told WRAL. The freshman turned down a one-year, $6 million offer from another school, according to the source. He took over after Billy Edwards Jr. was hurt, threw for 1,006 yards and six touchdowns in four games, and led a 35-6 win over NC State. It’s some steadiness in an unsettled offseason. Bill Belichick has deflected questions about his future, and the program still needs a general manager and two coordinators.</p>
 </section>
 <div class="sources">
 <div class="sources-label">Sources</div>
-<ul><li><a href="https://abc11.com/post/nc-drought-2026-despite-recent-rain-durham-plans-keep-water-restrictions-place-lake-michie-little-river-recovers/20214161/">Rain brings drought relief, but Durham&#8217;s Stage 2 water restrictions remain in place &#8212; ABC11</a></li>
-<li><a href="https://www.cbs17.com/weather/weather-stories/66-percent-of-north-carolina-is-drought-free-in-latest-update/">66 percent of North Carolina is drought-free in latest update &#8212; CBS 17</a></li>
-<li><a href="https://www.wral.com/news/local/missing-child-durham-sir-james-taylor-december-2026/">Missing child in Durham: Sire James Taylor &#8212; WRAL</a></li>
-<li><a href="https://www.wral.com/news/local/rdu-plane-emergency-landing-breeze-flight-tallahassee-december-2026/">Plane lands safely at RDU after smoke and haze in cockpit &#8212; WRAL</a></li>
-<li><a href="https://www.canescountry.com/2010-11-carolina-hurricanes-game-recaps/54985/hurricanes-5-red-wings-3">Hurricanes 5, Red Wings 3 &#8212; Canes Country</a></li>
-<li><a href="https://abc11.com/post/raleigh-housing-market-home-sales-fall-fifth-straight-month-prices-drop/20213567/">Raleigh home sales decline for fifth straight month &#8212; ABC11</a></li>
-<li><a href="https://www.wral.com/news/local/complete-540-project-shoulder-construction-paving-december-2026/">Shoulder construction, paving on tap for Complete 540 project &#8212; WRAL</a></li></ul>
+<ul><li><a href="https://www.wral.com/news/local/duke-energy-rates-increase-rising-9-percent-next-2-years-january-2027/">Duke Energy rates increase Friday — WRAL</a></li>
+<li><a href="https://www.wral.com/news/nccapitol/nc-new-laws-january-2027-tax-toll-betting-house-cost-price-crypto-voting/">Tolls, taxes, voting rules and fraud protections: New NC laws for 2027 — WRAL</a></li>
+<li><a href="https://www.wral.com/news/local/renewed-iran-strikes-raise-concerns-gas-prices-triangle-drivers-january-2027/">Renewed Iran strikes raise concerns about rising gas prices for Triangle drivers — WRAL</a></li>
+<li><a href="https://www.wral.com/news/local/heat-power-apex-apartment-five-days-couple-takes-action-january-2027/">Left for 5 days without heat and power in their apartment — WRAL</a></li>
+<li><a href="https://www.wral.com/news/local/carolina-hurricanes-nashville-predators-preview-fox-50-saturday-night-hockey-on-wral-january-2027/">After record-setting 2026, Hurricanes begin new year at home — WRAL</a></li>
+<li><a href="https://www.wral.com/sports/travis-burgess-returning-to-unc-january-2027/">Source: Travis Burgess finalizing a deal to return to UNC — WRAL</a></li></ul>
 </div>
 </article>
 </main>
 <footer>The Daily Brief &middot; Triangle NC News Digest</footer>
-<script>document.querySelectorAll('main a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});</script>
+<script>document.querySelectorAll('main a[href]').forEach(a=>{if(a.getAttribute('href')[0]!=='#'){a.target='_blank';a.rel='noopener noreferrer';}});</script>
 </body>
 </html>
