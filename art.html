@@ -1,60 +1,74 @@
-<!-- build: 2027-01-01T081442Z -->
+<!-- build: 2027-01-02T081926Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Daily Art &#8212; The Daily Brief</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #0f0f0f; color: #f0ede8; font-family: 'Georgia', 'Times New Roman', serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
-    header { width: 100%; padding: 28px 32px 20px; text-align: center; border-bottom: 1px solid #222; }
-    .header-label { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #777; margin-bottom: 6px; }
-    header h1 { font-size: clamp(22px, 4vw, 34px); font-weight: normal; letter-spacing: 0.02em; }
-    .header-date { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; color: #555; margin-top: 8px; letter-spacing: 1px; }
-    .back { display: inline-block; font-size: 13px; color: #555; text-decoration: none; margin-top: 10px; }
-    .back:hover { color: #999; }
-    main { max-width: 880px; width: 100%; padding: 52px 24px 64px; }
-    .artwork-frame { text-align: center; margin-bottom: 44px; }
-    .artwork-frame img { max-width: 100%; max-height: 74vh; object-fit: contain; border: 1px solid #2a2a2a; box-shadow: 0 0 0 8px #141414, 0 0 0 9px #272727, 0 32px 90px rgba(0,0,0,0.8); display: block; margin: 0 auto; }
-    .meta h2 { font-size: clamp(22px, 3.5vw, 30px); font-weight: normal; line-height: 1.25; margin-bottom: 16px; }
-    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 18px 28px; border-top: 1px solid #1e1e1e; padding-top: 20px; margin-bottom: 32px; }
-    .meta-item { display: flex; flex-direction: column; gap: 5px; }
-    .meta-label { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #5a5a5a; }
-    .meta-value { font-size: 15px; color: #ccc9c2; line-height: 1.4; }
-    .fact-block { background: #141414; border-left: 2px solid #3a3a3a; border-radius: 2px; padding: 20px 24px; }
-    .fact-label { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #555; margin-bottom: 10px; }
-    .fact-block p { font-size: 16px; line-height: 1.78; color: #b0aca6; }
-    footer { margin-top: auto; padding: 28px; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; color: #333; letter-spacing: 1px; text-align: center; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Art &mdash; The Daily Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&amp;family=Libre+Franklin:wght@400;600&amp;display=swap">
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:#fff; color:#121212; font-family:"Libre Caslon Text",Georgia,serif; font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+  a { color:#121212; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+  header { padding-top:24px; text-align:center; }
+  .back, .sub, .toc, .ed-head, footer { font-family:"Libre Franklin",Helvetica,Arial,sans-serif; }
+  .back { display:block; text-align:left; font-size:13px; text-decoration:none; margin-bottom:22px; }
+  header h1 { font-size:38px; font-weight:400; line-height:1.2; }
+  header .sub { font-size:13px; line-height:1.6; margin-top:10px; }
+  .double-rule { border-top:1px solid #121212; border-bottom:1px solid #121212; height:4px; margin:20px 0; }
+  .toc { text-align:center; padding-bottom:20px; border-bottom:1px solid #121212; }
+  .toc-title { font-size:11px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; margin-bottom:6px; }
+  .toc ul { list-style:none; padding:0; } .toc li { font-size:14px; line-height:1.9; margin:0; } .toc a { text-decoration:none; } .toc a:hover { text-decoration:underline; }
+  .toc-date { font-weight:600; margin-right:4px; }
+  article.edition { padding:30px 0 34px; }
+  article.edition + article.edition { border-top:1px solid #121212; }
+  .ed-head { text-align:center; font-size:13px; margin-bottom:24px; }
+  h2, h3, h4 { font-weight:400; text-align:center; line-height:1.3; }
+  p { margin-bottom:16px; } p:last-child { margin-bottom:0; }
+  p.lead-summary { text-align:center; font-style:italic; margin:0 auto 20px; max-width:580px; }
+  p.lead-summary + p::first-letter { float:left; font-size:62px; line-height:.82; padding:7px 8px 0 0; }
+  footer { border-top:1px solid #121212; text-align:center; font-size:12px; padding:22px 20px 34px; }
+  main.wrap { padding-top:30px; padding-bottom:36px; }
+  .artwork-frame { text-align:center; margin-bottom:26px; } .artwork-frame img { max-width:100%; max-height:80vh; height:auto; display:block; margin:0 auto; }
+  .meta h2 { font-size:30px; margin-bottom:18px; }
+  .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:14px; text-align:center; font-family:"Libre Franklin",Helvetica,Arial,sans-serif; border-top:1px solid #121212; border-bottom:1px solid #121212; padding:16px 0; margin-bottom:24px; }
+  .meta-item { display:flex; flex-direction:column; gap:4px; } .meta-label, .fact-label { font-family:"Libre Franklin",Helvetica,Arial,sans-serif; font-size:11px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; text-align:center; } .meta-value { font-size:14px; line-height:1.45; }
+  .fact-label { margin-bottom:10px; }
+  @media (max-width:480px) { body { font-size:16px; } header h1 { font-size:30px; } }
+</style>
 </head>
 <body>
-<header>
-  <div class="header-label">Tarpey Daily Brief</div>
-  <h1>Daily Art</h1>
-  <div class="header-date">Friday, January 1, 2027</div>
-  <a class="back" href="index.html">&larr; Back to dashboard</a>
-</header>
-<main>
-  <div class="artwork-frame">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Knut_Bull_-_The_wreck_of_%27George_the_Third%27_-_Google_Art_Project.jpg" alt="The Wreck of &#8216;George the Third&#8217;" onerror="this.style.opacity=0.3">
-  </div>
-  <div class="meta">
-    <h2>The Wreck of &#8216;George the Third&#8217;</h2>
-    <div class="meta-grid">
-      <div class="meta-item"><span class="meta-label">Artist</span><span class="meta-value">Knud Bull (1811&#8211;1889)</span></div>
-      <div class="meta-item"><span class="meta-label">Style</span><span class="meta-value">Seascape, colonial Australian painting</span></div>
-      <div class="meta-item"><span class="meta-label">Year</span><span class="meta-value">1850</span></div>
-      <div class="meta-item"><span class="meta-label">Museum</span><span class="meta-value">National Gallery of Australia, Canberra, Australia</span></div>
-    </div>
-    <div class="fact-block">
-      <div class="fact-label">Interesting Fact</div>
-      <p>The man who painted this convict shipwreck was a convict himself. Knud Bull, a Norwegian artist, was caught in London in 1845 preparing to print false banknotes and was sentenced to 14 years in Australia. The <em>George III</em> had struck a rock off Tasmania in 1835 with 220 male convicts aboard at the start of its voyage. They were kept below deck while the women and children were taken off, and more than 120 of them died. Bull went on to become the only professional landscape painter in Hobart.</p>
-    </div>
-  </div>
+<header><div class="wrap">
+<a class="back" href="index.html">&larr; Back to dashboard</a>
+<h1>Daily Art</h1>
+<div class="sub">Saturday, January 2, 2027</div>
+<div class="double-rule"></div>
+<nav class="toc" aria-label="Contents"><div class="toc-title">Contents</div><ul>
+<li><a href="#work">The painting</a></li>
+<li><a href="#fact">Interesting fact</a></li>
+</ul></nav>
+</div></header>
+<main class="wrap">
+<div class="artwork-frame" id="work"><img src="https://upload.wikimedia.org/wikipedia/commons/6/68/William_rush_carving_his_allegorical_figur_of_schuylkill_river_thomas_eakins.jpeg" alt="William Rush Carving His Allegorical Figure of the Schuylkill River" onerror="this.style.opacity=0.3"></div>
+<div class="meta">
+<h2>William Rush Carving His Allegorical Figure of the Schuylkill River</h2>
+<div class="meta-grid">
+<div class="meta-item"><span class="meta-label">Artist</span><span class="meta-value">Thomas Eakins (1844–1916)</span></div>
+<div class="meta-item"><span class="meta-label">Style</span><span class="meta-value">American realism</span></div>
+<div class="meta-item"><span class="meta-label">Year</span><span class="meta-value">1876–1877</span></div>
+<div class="meta-item"><span class="meta-label">Museum</span><span class="meta-value">Philadelphia Museum of Art, Philadelphia, USA</span></div>
+</div>
+<div class="fact-block" id="fact">
+<div class="fact-label">Interesting Fact</div>
+<p>When this painting was shown in New York in 1878, one reviewer wasn’t bothered so much by the nude model as by her clothes. <a href="https://www.philamuseum.org/objects/42507">Seeing them “cast carelessly over a chair,”</a> the critic wrote, “gives the shock which makes one think about the nudity.” Eakins probably invented the scene. Rush, a Philadelphia sculptor, carved a draped figure for the city’s waterworks, and <a href="https://en.wikipedia.org/wiki/William_Rush_and_His_Model">he likely never used a nude model for it</a>. The carving itself was pine, painted white to look like marble. Decades of water rotted it, and only the head survives.</p>
+</div>
+</div>
 </main>
 <footer>Updated daily &middot; Tarpey Daily Brief</footer>
-<script>document.querySelectorAll('main a[href]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});</script>
+<script>document.querySelectorAll('main a[href]').forEach(a=>{if(a.getAttribute('href')[0]!=='#'){a.target='_blank';a.rel='noopener noreferrer';}});</script>
 </body>
 </html>
