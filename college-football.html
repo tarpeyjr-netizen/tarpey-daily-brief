@@ -1,4 +1,4 @@
-<!-- build: 2027-01-01T081553Z -->
+<!-- build: 2027-01-02T081926Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,48 +6,127 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>College Football Tracker &mdash; The Daily Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&amp;family=Libre+Franklin:wght@400;600&amp;display=swap">
 <style>
-  :root { --navy:#1f3a5f; --ink:#1c2330; --muted:#6a7280; --line:#e3e6ec; --bg:#f4f6fa; --accent:#8a1d2c; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:900px; margin:0 auto; }
-  header { background:var(--navy); color:#fff; padding:30px 24px 26px; }
-  .back { display:inline-block; font-size:13px; color:#b9c6da; text-decoration:none; margin-bottom:14px; }
-  header h1 { font-size:25px; font-weight:700; }
-  header .sub { margin-top:6px; font-size:13.5px; color:#b9c6da; }
-  main { padding:28px 24px 56px; }
-  article.edition { margin-bottom:32px; }
-  article.edition + article.edition { border-top:3px solid var(--navy); padding-top:20px; }
-  .ed-head { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); margin-bottom:14px; }
-  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:20px; }
-  h2 { font-size:17px; color:var(--navy); margin-bottom:12px; }
-  h3 { font-size:15px; margin:16px 0 4px; }
-  h3:first-of-type { margin-top:4px; }
-  h4 { font-size:14px; color:var(--accent); margin:14px 0 6px; text-transform:uppercase; letter-spacing:.4px; }
-  p { font-size:14px; line-height:1.6; margin-bottom:8px; }
-  ul { padding-left:20px; } li { font-size:14px; line-height:1.6; margin-bottom:5px; }
-  .muted { color:var(--muted); font-size:13px; }
-  .tag { display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; padding:2px 7px; border-radius:4px; vertical-align:middle; margin-left:6px; }
-  .tag-primary { background:#1f3a5f; color:#fff; }
-  .tag-gameday { background:var(--accent); color:#fff; }
-  .tag-preview { background:#e8edf5; color:var(--navy); }
-  .nextgame { font-size:13px; color:var(--muted); border-left:3px solid var(--line); padding-left:10px; margin:4px 0 8px; }
-  table { width:100%; border-collapse:collapse; margin-top:8px; font-size:13.5px; }
-  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); border-bottom:1px solid var(--line); padding:6px 8px 6px 0; }
-  td { padding:7px 8px 7px 0; border-bottom:1px solid var(--line); line-height:1.45; }
-  .tbl-wrap { overflow-x:auto; }
-  a { color:#1f5fae; }
-  footer { text-align:center; font-size:12px; color:var(--muted); padding:24px; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:#fff; color:#121212; font-family:"Libre Caslon Text",Georgia,serif; font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+  a { color:#121212; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+  header { padding-top:24px; text-align:center; }
+  .back, .sub, .toc, .ed-head, footer { font-family:"Libre Franklin",Helvetica,Arial,sans-serif; }
+  .back { display:block; text-align:left; font-size:13px; text-decoration:none; margin-bottom:22px; }
+  header h1 { font-size:38px; font-weight:400; line-height:1.2; }
+  header .sub { font-size:13px; line-height:1.6; margin-top:10px; }
+  .double-rule { border-top:1px solid #121212; border-bottom:1px solid #121212; height:4px; margin:20px 0; }
+  .toc { text-align:center; padding-bottom:20px; border-bottom:1px solid #121212; }
+  .toc-title { font-size:11px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; margin-bottom:6px; }
+  .toc ul { list-style:none; padding:0; } .toc li { font-size:14px; line-height:1.9; margin:0; } .toc a { text-decoration:none; } .toc a:hover { text-decoration:underline; }
+  .toc-date { font-weight:600; margin-right:4px; }
+  article.edition { padding:30px 0 34px; }
+  article.edition + article.edition { border-top:1px solid #121212; }
+  .ed-head { text-align:center; font-size:13px; margin-bottom:24px; }
+  h2, h3, h4 { font-weight:400; text-align:center; line-height:1.3; }
+  p { margin-bottom:16px; } p:last-child { margin-bottom:0; }
+  p.lead-summary { text-align:center; font-style:italic; margin:0 auto 20px; max-width:580px; }
+  p.lead-summary + p::first-letter { float:left; font-size:62px; line-height:.82; padding:7px 8px 0 0; }
+  footer { border-top:1px solid #121212; text-align:center; font-size:12px; padding:22px 20px 34px; }
+  h2 { font-size:28px; margin-bottom:14px; } h3 { font-size:22px; margin:26px 0 6px; } h4 { font-size:18px; font-style:italic; margin:16px 0 8px; }
+  section + section { border-top:1px solid #121212; margin-top:28px; padding-top:26px; }
+  ul { list-style:none; } li { margin-bottom:12px; line-height:1.65; } .muted { font-style:italic; font-size:15px; }
+  .tag { display:block; font-family:"Libre Franklin",Helvetica,Arial,sans-serif; font-size:11px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; text-align:center; line-height:1.6; }
+  .nextgame { font-family:"Libre Franklin",Helvetica,Arial,sans-serif; font-size:13px; text-align:center; line-height:1.5; margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; font-family:"Libre Franklin",Helvetica,Arial,sans-serif; font-size:13px; line-height:1.45; margin:10px 0 18px; }
+  th { text-align:left; font-size:11px; font-weight:600; border-bottom:1px solid #121212; padding:6px 8px 6px 0; vertical-align:bottom; }
+  td { padding:8px 8px 8px 0; border-bottom:1px solid #121212; vertical-align:top; }
+  @media (max-width:480px) { table { font-size:12px; } th { font-size:10px; } th, td { padding-right:6px; } }
+  @media (max-width:480px) { body { font-size:16px; } header h1 { font-size:30px; } }
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="back" href="/">&larr; Back to dashboard</a>
 <h1>College Football Tracker</h1>
-<div class="sub">Latest: Friday, January 1, 2027 &middot; Primary teams daily &middot; Secondary teams around game days &middot; Top 25 scoreboard</div>
+<div class="sub">Latest: Saturday, January 2, 2027 &middot; Primary teams daily &middot; Secondary teams around game days &middot; Top 25 scoreboard</div>
+<div class="double-rule"></div>
+<nav class="toc" aria-label="Contents"><div class="toc-title">Contents</div><ul>
+<li><a href="#d2027-01-02"><span class="toc-date">Jan 2</span> Saturday</a></li>
+<li><a href="#d2027-01-01"><span class="toc-date">Jan 1</span> Friday</a></li>
+<li><a href="#d2026-12-31"><span class="toc-date">Dec 31</span> Thursday</a></li>
+<li><a href="#d2026-12-30"><span class="toc-date">Dec 30</span> Wednesday</a></li>
+<li><a href="#d2026-12-29"><span class="toc-date">Dec 29</span> Tuesday</a></li>
+<li><a href="#d2026-12-28"><span class="toc-date">Dec 28</span> Monday</a></li>
+<li><a href="#d2026-12-27"><span class="toc-date">Dec 27</span> Sunday</a></li>
+</ul></nav>
 </div></header>
 <main class="wrap">
-<article class="edition" data-date="2027-01-01">
+<article class="edition" id="d2027-01-02" data-date="2027-01-02">
+<div class="ed-head">Edition for Saturday, January 2, 2027 &middot; Bowl season</div>
+<section>
+<h2>Primary Teams</h2>
+<h3>Texas A&amp;M <span class="tag tag-primary">SEC</span></h3>
+<div class="nextgame">Next: Season complete (4-8). The 2027 opener is Sat, Aug. 28 vs. Texas State at Kyle Field.</div>
+<ul>
+<li>Safety Marcus Ratcliffe plans to transfer, a few hours after two quarterbacks said the same. He started for three years and made 44 tackles this season. (<a href="https://www.on3.com/news/texas-am-safety-marcus-ratcliffe-plans-to-enter-ncaa-transfer-portal/">On3</a>, Dec. 31)</li>
+<li>Ratcliffe was also a 2026 team captain, and he has one season of eligibility left. (<a href="https://www.saturdaydownsouth.com/news/college-football/texas-am-team-captain-to-enter-transfer-portal-per-report/">Saturday Down South</a>, Dec. 31)</li>
+<li>One young receiver is staying. Sophomore TK Norman has re-signed for 2027. He was fourth on the team with 226 receiving yards, and there’s room ahead of him with Mario Craver expected to leave. (<a href="https://sports.yahoo.com/college-football/articles/texas-m-receives-good-news-014531184.html">Yahoo Sports</a>, Dec. 31)</li>
+</ul>
+<h3>Penn State <span class="tag tag-primary">Big Ten</span></h3>
+<div class="nextgame">Next: Season complete (8-5).</div>
+<ul>
+<li>Most of Friday’s news was about who’s staying. On the defensive line, end <a href="https://onwardstate.com/2027/01/01/report-penn-state-football-defensive-end-yvan-kemajou-enters-transfer-portal/">Yvan Kemajou</a> (26 tackles, 2.5 sacks) and tackle <a href="https://onwardstate.com/2027/01/01/penn-state-football-defensive-tackle-armstrong-nnodim-to-return-for-2027-season/">Armstrong Nnodim</a> (20 tackles) will both be back, with two years of eligibility each. (Onward State, Jan. 1)</li>
+<li>Defensive end Max Granville is returning as well, after missing much of the last two seasons with injuries. (<a href="https://onwardstate.com/2027/01/01/report-penn-state-football-defensive-end-max-granville-to-return-for-2027/">Onward State</a>, Jan. 1)</li>
+<li>Linebacker <a href="https://onwardstate.com/2027/01/01/report-penn-state-football-linebacker-cam-smith-enters-transfer-portal/">Cam Smith</a> and offensive linemen <a href="https://onwardstate.com/2027/01/01/report-penn-state-football-offensive-lineman-owen-aliciene-plans-to-enter-transfer-portal-return-for-2027/">Owen Aliciene</a> and <a href="https://onwardstate.com/2027/01/01/report-penn-state-football-offensive-lineman-garrett-sexton-offically-enters-transfer-portal/">Garrett Sexton</a> are staying too. Aliciene started the bowl game at right guard. (Onward State, Jan. 1)</li>
+<li>Receiver Karon Brookins, who followed Matt Campbell from Iowa State and played in two games, plans to enter the portal when it opens Monday. (<a href="https://onwardstate.com/2027/01/01/penn-state-football-wide-receiver-karon-brookins-enters-transfer-portal/">Onward State</a>, Jan. 1)</li>
+<li>A look back at the Music City Bowl shows how thin the roster was: Penn State was missing 10 starters before quarterback Rocco Becht hurt his shoulder. Backup Alex Manske started 2 of 11, then completed four of his last five in the 27-20 win over Kentucky. (<a href="https://www.statecollege.com/articles/penn-state-football/how-did-penn-states-young-players-perform-in-expanded-roles-against-kentucky/">StateCollege.com</a>, Jan. 1)</li>
+</ul>
+<h3>Villanova <span class="tag tag-primary">Patriot League</span></h3>
+<div class="nextgame">Next: Season complete (7-5). Announced for 2027: at San Diego State on Sat, Sept. 11.</div>
+<ul>
+<li>Nothing new in the last 48 hours. From earlier in the week: Omari Bursey was named a first-team All-American by both the AFCA, the coaches’ association, and Walter Camp. (<a href="https://villanova.com/news/2026/12/29/football-omari-bursey-earns-afca-and-walter-camp-first-team-all-america-honors.aspx">Villanova</a>, Dec. 29)</li>
+</ul>
+</section>
+<section>
+<h2>Secondary Teams</h2>
+<p class="muted">All eight secondary teams have finished their seasons, so there are no previews or reviews today.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Team</th><th>Next Game</th><th>Date &amp; Time (ET)</th><th>TV</th></tr></thead>
+<tbody>
+<tr><td><strong>Florida</strong> (8-5, AP No. 18)</td><td>Season complete. Opens 2027 on Aug. 28 vs. South Alabama</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td><strong>Miami</strong> (12-3, AP No. 6)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td><strong>Texas Tech</strong> (11-3, AP No. 9)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td><strong>Duke</strong> (7-6)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td><strong>UNC</strong> (6-7)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td><strong>Minnesota</strong> (6-7)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td><strong>Georgia Tech</strong> (3-9)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td><strong>Wooster</strong> (3-7)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<h2>Top 25 Scoreboard</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Matchup</th><th>Final</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>No. 1 Georgia vs. No. 10 BYU, Peach Bowl (CFP quarterfinal)</td><td>Georgia 31, BYU 15</td><td>Ranked vs. ranked. <a href="https://www.espn.com/college-football/recap/_/gameId/401874342">Georgia recovered a blocked punt in the end zone</a> for its first points and led 31-7 late. Gunner Stockton threw two touchdown passes.</td></tr>
+<tr><td>No. 3 Notre Dame vs. No. 11 Iowa, Cotton Bowl (CFP quarterfinal)</td><td>Notre Dame 34, Iowa 21</td><td>Ranked vs. ranked. <a href="https://fightingirish.com/news/2027/01/01/irish-pull-away-from-iowa-34-21-to-win-cotton-bowl">Iowa came back from 14-0 to tie it at 21</a>, then Notre Dame scored the last 13 points. CJ Carr threw for 311 yards and three touchdowns.</td></tr>
+</tbody>
+</table></div>
+<p>The Rose Bowl was <a href="https://www.pbs.org/newshour/nation/rose-bowl-postponed-until-saturday-due-to-southern-california-storms-and-flooding">postponed for the first time in its history</a> because of storms and flooding in Southern California, and will be played today. Ranked teams still to play:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Matchup</th><th>Game</th><th>Time (ET)</th><th>TV</th></tr></thead>
+<tbody>
+<tr><td>Wisconsin (8-4) vs. No. 17 Oklahoma (8-4)</td><td>Citrus Bowl. Oklahoma -1.5</td><td>Today, 12:00 PM</td><td>ABC</td></tr>
+<tr><td>No. 4 Wake Forest (12-1) vs. No. 5 Texas (11-3)</td><td>CFP quarterfinal, Rose Bowl. Texas -3.5</td><td>Today, 4:00 PM</td><td>ABC</td></tr>
+<tr><td>No. 1 Georgia (13-1) vs. Rose Bowl winner</td><td>CFP semifinal, Orange Bowl</td><td>Thu, Jan 14, 7:30 PM</td><td>TNT</td></tr>
+<tr><td>No. 2 Utah (14-0) vs. No. 3 Notre Dame (12-1)</td><td>CFP semifinal, Sugar Bowl</td><td>Fri, Jan 15, 7:30 PM</td><td>ABC/ESPN</td></tr>
+</tbody>
+</table></div>
+<p class="muted">The national championship is Monday, Jan. 25, in Las Vegas. Schedules, scores and lines are from ESPN’s scoreboard API, and rankings are from the AP Top 25. Miami is No. 6, Texas Tech No. 9 and Florida No. 18. The other tracked teams are unranked.</p>
+</section>
+</article>
+<article class="edition" id="d2027-01-01" data-date="2027-01-01">
 <div class="ed-head">Edition for Friday, January 1, 2027 &middot; Bowl season</div>
 <section>
 <h2>Primary Teams</h2>
@@ -89,7 +168,7 @@
 <tr><td><strong>Wooster</strong> (3-7)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
 </tbody>
 </table></div>
-<h3 style="margin-top:18px">Florida <span class="tag tag-gameday">Review</span></h3>
+<h3>Florida <span class="tag tag-gameday">Review</span></h3>
 <p>Florida let the ReliaQuest Bowl get away and <a href="https://www.espn.com/college-football/recap/_/gameId/401874429">lost 22-18 to Nebraska</a>. The Gators led 18-8 in the fourth quarter. Nebraska scored with 3:13 left, stopped Florida on fourth-and-1, and then hit a fourth-down pass of its own: Anthony Colandrea to Quinn Clark for 35 yards with 1:16 to go. Florida got to the Nebraska 32 before Aaron Philo was sacked and fumbled. Philo finished 23 of 31 for 212 yards with a rushing touchdown and two lost fumbles, and Duke Clark ran for 90 yards and a score. Florida ends Jon Sumrall&#8217;s first season at 8-5.</p>
 </section>
 <section>
@@ -115,7 +194,7 @@
 <p class="muted">Schedules, scores and lines are from ESPN&#8217;s scoreboard API, and rankings in this section are from the AP Top 25. Miami is No. 6, Texas Tech No. 9 and Florida No. 18. The other tracked teams are unranked.</p>
 </section>
 </article>
-<article class="edition" data-date="2026-12-31">
+<article class="edition" id="d2026-12-31" data-date="2026-12-31">
 <div class="ed-head">Edition for Thursday, December 31, 2026 &middot; Bowl season</div>
 <section>
 <h2>Primary Teams</h2>
@@ -159,7 +238,7 @@
 <tr><td><strong>Wooster</strong> (3-7)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
 </tbody>
 </table></div>
-<h3 style="margin-top:18px">Miami <span class="tag tag-gameday">Review</span></h3>
+<h3>Miami <span class="tag tag-gameday">Review</span></h3>
 <p>Miami&#8217;s season ended Wednesday night with <a href="https://www.espn.com/college-football/recap/_/gameId/401874299">a 35-18 loss to No. 2 Utah</a> in the playoff quarterfinal at the Fiesta Bowl. The Hurricanes led 10-7 at halftime, but Utah quarterback Devon Dampier threw two touchdown passes and ran for another in the second half. Wayshawn Parker did much of the rest, with 153 rushing yards and two scores, including an 85-yard run. Darian Mensah threw for 255 yards and pulled Miami within 21-18 early in the fourth quarter with a 42-yard touchdown to Daylyn Upshaw and a two-point run, but Utah scored the last 14 points. Miami finishes 12-3. Utah (14-0) moves on to the Sugar Bowl semifinal on Jan. 15 against the Notre Dame-Iowa winner.</p>
 </section>
 <section>
@@ -186,7 +265,7 @@
 <p class="muted">Schedules, scores, stats and lines are from ESPN&#8217;s scoreboard API, and rankings in this section are from the AP Top 25. Miami is No. 6, Texas Tech No. 9 and Florida No. 18. The other tracked teams are unranked.</p>
 </section>
 </article>
-<article class="edition" data-date="2026-12-30">
+<article class="edition" id="d2026-12-30" data-date="2026-12-30">
 <div class="ed-head">Edition for Wednesday, December 30, 2026 &middot; Bowl season</div>
 <section>
 <h2>Primary Teams</h2>
@@ -227,7 +306,7 @@
 <tr><td><strong>Wooster</strong> (3-7)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
 </tbody>
 </table></div>
-<h3 style="margin-top:18px">Florida <span class="tag tag-preview">Pre-Game</span></h3>
+<h3>Florida <span class="tag tag-preview">Pre-Game</span></h3>
 <p>Florida (8-4) is a 2.5-point favorite over Nebraska (7-5) tomorrow, with a total of 47.5. The Gators have won three straight, but they&#8217;ll be <a href="https://sports.yahoo.com/college-football/articles/florida-vs-nebraska-preview-gators-205539449.html">missing running back Jadan Baugh</a>, who ran for 1,057 yards and 17 touchdowns. That puts more on quarterback Aaron Philo. Nebraska has a top-15 defense in points, yards and rushing yards allowed, and quarterback Anthony Colandrea can hurt teams with his arm or his legs. The Cornhuskers beat Ohio State late in the season.</p>
 <p>Miami plays tonight. Running backs Mark Fletcher Jr. and Javian Mallory are both <a href="https://www.espn.com/college-football/story/_/id/50913816/miami-running-backs-fletcher-mallory-full-go-fiesta-bowl">&#8220;full go,&#8221;</a> coach Mario Cristobal said, and Utah is now a 1.5-point favorite after Miami was favored on Tuesday.</p>
 </section>
@@ -243,7 +322,7 @@
 <p class="muted">Schedules, scores and lines are from ESPN&#8217;s scoreboard API. In the latest AP Top 25, Miami is No. 6, Texas Tech No. 9 and Florida No. 18. The other tracked teams are unranked.</p>
 </section>
 </article>
-<article class="edition" data-date="2026-12-29">
+<article class="edition" id="d2026-12-29" data-date="2026-12-29">
 <div class="ed-head">Edition for Tuesday, December 29, 2026 &middot; Bowl season</div>
 <section>
 <h2>Primary Teams</h2>
@@ -293,7 +372,7 @@
 <tr><td><strong>Wooster</strong> (3-7)</td><td>Season complete</td><td>&#8212;</td><td>&#8212;</td></tr>
 </tbody>
 </table></div>
-<h3 style="margin-top:18px">Duke <span class="tag tag-gameday">Review</span></h3>
+<h3>Duke <span class="tag tag-gameday">Review</span></h3>
 <p>No. 14 Arizona 24, Duke 14. Arizona led 17-0 late in the third quarter before two four-yard touchdown runs by Nate Sheppard <a href="https://abc11.com/post/duke-rally-falls-short-24-14-loss-no-arizona-holiday-bowl/20203196/">cut it to 17-14</a> with 8:45 left. Kedrick Reescano&#8217;s four-yard run with 1:51 to go put it away. Dan Mahan threw for 307 yards in his first start for Duke, and Sheppard reached 27 touchdowns, an ACC single-season record. Noah Fifita went 28 of 34 for 297 yards for Arizona. Duke lost its last four games to finish 7-6, and Sheppard hasn&#8217;t decided whether he&#8217;ll return.</p>
 <h3>Miami <span class="tag tag-preview">Pre-Game</span></h3>
 <p>Miami (12-2) is a 1.5-point favorite against unbeaten Utah (13-0) in tomorrow&#8217;s playoff quarterfinal, with a total of 60.5. It&#8217;s <a href="https://www.thetelegraph.com/sports/article/miami-s-mensah-utah-s-dampier-lead-their-teams-22600282.php">a meeting of two Heisman finalists</a>. Darian Mensah has thrown for 4,330 yards and 38 touchdowns for Miami, one short of Cam Ward&#8217;s school record. Utah&#8217;s Devon Dampier, the runner-up for the award, has 33 touchdown passes and 767 rushing yards. Watch Miami receiver Malachi Toney, who has 101 catches for 1,269 yards.</p>
@@ -319,7 +398,7 @@
 <p class="muted">Schedules and lines are from ESPN&#8217;s scoreboard API. In the latest AP Top 25, Miami is No. 6, Texas Tech No. 9 and Florida No. 18. The other tracked teams are unranked.</p>
 </section>
 </article>
-<article class="edition" data-date="2026-12-28">
+<article class="edition" id="d2026-12-28" data-date="2026-12-28">
 <div class="ed-head">Edition for Monday, December 28, 2026 &middot; Bowl season</div>
 <section>
 <h2>Primary Teams</h2>
@@ -360,7 +439,7 @@
 <tr><td><strong>Wooster</strong> (3-7)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
 </tbody>
 </table></div>
-<p style="margin-top:12px">Next up is Duke tonight, and there&rsquo;s late news: quarterback Walker Eget <a href="https://tucson.com/sports/arizonawildcats/football/article_eb9d71fb-54b0-4d21-addc-34807191f3b2.html">is out after finger surgery</a>, so Dan Mahan starts. Arizona is now a 10-point favorite, up from 7 on Sunday.</p>
+<p>Next up is Duke tonight, and there&rsquo;s late news: quarterback Walker Eget <a href="https://tucson.com/sports/arizonawildcats/football/article_eb9d71fb-54b0-4d21-addc-34807191f3b2.html">is out after finger surgery</a>, so Dan Mahan starts. Arizona is now a 10-point favorite, up from 7 on Sunday.</p>
 </section>
 <section>
 <h2>Top 25 Scoreboard</h2>
@@ -384,7 +463,7 @@
 <p class="muted">Schedules and lines are from ESPN&rsquo;s scoreboard API. In the latest AP Top 25, Miami is No. 6, Texas Tech No. 9 and Florida No. 18. The other tracked teams are unranked.</p>
 </section>
 </article>
-<article class="edition" data-date="2026-12-27">
+<article class="edition" id="d2026-12-27" data-date="2026-12-27">
 <div class="ed-head">Edition for Sunday, December 27, 2026 &middot; Bowl season</div>
 <section>
 <h2>Primary Teams</h2>
@@ -454,74 +533,8 @@
 <p class="muted">Schedules and lines are from ESPN&rsquo;s scoreboard API. In the latest AP Top 25, Miami is No. 6, Texas Tech No. 9 and Florida No. 18. The other tracked teams are unranked.</p>
 </section>
 </article>
-<article class="edition" data-date="2026-12-26">
-<div class="ed-head">Edition for Saturday, December 26, 2026 &middot; Bowl season</div>
-<section>
-<h2>Primary Teams</h2>
-<p class="muted">None of the primary teams played Friday or plays Sunday. Penn State&rsquo;s bowl is Wednesday. Texas A&amp;M and Villanova have finished their seasons.</p>
-<h3>Texas A&amp;M <span class="tag tag-primary">SEC</span></h3>
-<div class="nextgame">Next: Season complete (4-8). The 2027 opener is Sat, Aug. 28 vs. Texas State at Kyle Field.</div>
-<ul>
-<li>Freshman offensive tackle Avery Morcho (6-foot-6, 298 pounds) will return in 2027, TexAgs reports. Reserve linemen Isendre Ahfua and Coen Echols are leaving through the portal. (<a href="https://sports.yahoo.com/college-football/articles/texas-m-retains-young-offensive-031855559.html">Aggies Wire</a>, Dec. 25)</li>
-<li>The Aggies re-signed freshman lineman Sam Roseborough, who started four games, including the last three. He allowed one sack in 170 pass-blocking snaps. (<a href="https://sports.yahoo.com/college-football/articles/texas-m-aggies-sign-starting-220321171.html">Aggies Wire</a>, Dec. 25)</li>
-<li>Safety Dalton Brooks is coming back for a fifth year. He has played in 49 games and started 32. (<a href="https://www.si.com/college/tamu/football/texas-am-re-signs-starting-safety-dalton-brooks-for-2027-season">SI</a>, Dec. 24)</li>
-<li>Linebackers coach and associate head coach Travis Williams is leaving after one season to be SMU&rsquo;s co-defensive coordinator, ESPN&rsquo;s Pete Thamel reports. (<a href="https://www.si.com/college/tamu/football/texas-am-loses-another-assistant-coach-to-acc-program">SI</a>, Dec. 24)</li>
-</ul>
-<h3>Penn State <span class="tag tag-primary">Big Ten</span></h3>
-<div class="nextgame">Next: Wed, Dec. 30 vs. Kentucky (8-4) &middot; Liberty Mutual Music City Bowl &middot; 3:00 PM ET &middot; ESPN &middot; Nissan Stadium, Nashville &middot; Line: UK -3 (ESPN)</div>
-<ul>
-<li>Penn State was due to start bowl practice on Christmas Day without its top two defenders. LB Tony Rojas is going to the NFL Draft and CB Audavion Collins has opted out. Safety Zion Tracy, who missed the last two games hurt, is uncertain. (<a href="https://sports.yahoo.com/college-football/articles/penn-state-music-city-bowl-203414884.html">SI</a>, Dec. 24)</li>
-<li>Three starting offensive linemen are also out for the bowl. RT Anthony Donkoh has declared for the draft, C Brock Riker had surgery and RG Cooper Cousins is entering the portal. (<a href="https://sports.yahoo.com/college-football/articles/penn-state-music-city-bowl-203414884.html">SI</a>, Dec. 24)</li>
-<li>Looking to 2027, coach Matt Campbell has to replace QB Rocco Becht, Rojas and top receiver Chase Sowell after a 7-5 first season. A quarterback from the portal looks likely. (<a href="https://www.si.com/college/pennstate/football/six-reasons-penn-state-football-fans-should-be-optimistic-about-2027">SI</a>, Dec. 25)</li>
-</ul>
-<h3>Villanova <span class="tag tag-primary">Patriot League</span></h3>
-<div class="nextgame">Next: Season complete (7-5). Announced for 2027: at San Diego State on Sat, Sept. 11.</div>
-<ul>
-<li>We found no new Villanova football news from the last 48 hours. The school says the rest of its 2027 schedule will be announced in mid-January. (<a href="https://villanova.com/news/2026/12/21/villanova-football-announces-2027-game-at-san-diego-state.aspx">Villanova Athletics</a>, Dec. 21)</li>
-</ul>
-</section>
-<section>
-<h2>Secondary Teams</h2>
-<p class="muted">Next game dates below. A full preview runs the day before each game and a review the day after.</p>
-<div class="tbl-wrap"><table>
-<thead><tr><th>Team</th><th>Next Game</th><th>Date &amp; Time (ET)</th><th>TV</th></tr></thead>
-<tbody>
-<tr><td><strong>UNC</strong> (6-6)</td><td>vs. Illinois, Duke's Mayo Bowl, Bank of America Stadium, Charlotte</td><td>Sat, Dec 26 &middot; 3:30 PM</td><td>ABC</td></tr>
-<tr><td><strong>Minnesota</strong> (6-6)</td><td>vs. UCF, Cactus Bowl, Mountain America Stadium, Tempe</td><td>Sat, Dec 26 &middot; 7:30 PM</td><td>ABC</td></tr>
-<tr><td><strong>Duke</strong> (7-5)</td><td>vs. No. 14 Arizona, Holiday Bowl, Snapdragon Stadium, San Diego</td><td>Mon, Dec 28 &middot; 5:00 PM</td><td>CW</td></tr>
-<tr><td><strong>Miami</strong> (12-2, AP No. 6)</td><td>vs. No. 2 Utah (13-0), CFP quarterfinal at the Fiesta Bowl, State Farm Stadium, Glendale</td><td>Wed, Dec 30 &middot; 7:30 PM</td><td>TNT</td></tr>
-<tr><td><strong>Florida</strong> (8-4, AP No. 18)</td><td>vs. Nebraska, ReliaQuest Bowl, Raymond James Stadium, Tampa</td><td>Thu, Dec 31 &middot; 12:00 PM</td><td>ESPN</td></tr>
-<tr><td><strong>Texas Tech</strong> (11-3, AP No. 9)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
-<tr><td><strong>Georgia Tech</strong> (3-9)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
-<tr><td><strong>Wooster</strong> (3-7)</td><td>Season complete</td><td>&mdash;</td><td>&mdash;</td></tr>
-</tbody>
-</table></div>
-<p>Two of these teams play today. UNC is now a 7.5-point favorite over Illinois, and Minnesota is a 3.5-point underdog to UCF. Full previews are in yesterday&rsquo;s edition below, and reviews will follow tomorrow. After that, Duke is next on Monday.</p>
-</section>
-<section>
-<h2>Top 25 Scoreboard</h2>
-<p>No games were played on Christmas Day. Five bowls are on today, but none has a ranked team. These are the ranked teams playing in the next seven days:</p>
-<div class="tbl-wrap"><table>
-<thead><tr><th>Matchup</th><th>Date &amp; Time (ET)</th><th>Note</th></tr></thead>
-<tbody>
-<tr><td>Duke (7-5) vs. No. 14 Arizona (9-3), Holiday Bowl, San Diego</td><td>Mon, Dec 28 &middot; 5:00 PM &middot; CW</td><td>ARIZ -5.5</td></tr>
-<tr><td>No. 16 Houston (9-3) vs. No. 20 Oregon (8-4), Alamo Bowl, San Antonio</td><td>Tue, Dec 29 &middot; 9:00 PM &middot; ESPN</td><td>ORE -3. Ranked vs. ranked.</td></tr>
-<tr><td>Louisville (8-4) vs. No. 23 Auburn (8-4), Gator Bowl, Jacksonville</td><td>Wed, Dec 30 &middot; 11:30 AM &middot; ESPN</td><td>AUB -7.5</td></tr>
-<tr><td>No. 6 Miami (12-2) vs. No. 2 Utah (13-0), CFP quarterfinal, Fiesta Bowl</td><td>Wed, Dec 30 &middot; 7:30 PM &middot; TNT</td><td>MIA -1.5. Ranked vs. ranked.</td></tr>
-<tr><td>Nebraska (7-5) vs. No. 18 Florida (8-4), ReliaQuest Bowl, Tampa</td><td>Thu, Dec 31 &middot; 12:00 PM &middot; ESPN</td><td>FLA -3</td></tr>
-<tr><td>SMU (7-5) vs. No. 15 UCLA (10-3), Sun Bowl, El Paso</td><td>Thu, Dec 31 &middot; 2:00 PM &middot; CBS</td><td>UCLA -4.5</td></tr>
-<tr><td>No. 24 Ole Miss (8-4) vs. No. 12 USC (9-3), Las Vegas Bowl</td><td>Thu, Dec 31 &middot; 3:45 PM &middot; ESPN</td><td>USC -1.5. Ranked vs. ranked.</td></tr>
-<tr><td>No. 11 Iowa (11-2) vs. No. 3 Notre Dame (11-1), CFP quarterfinal, Cotton Bowl</td><td>Fri, Jan 1 &middot; 12:00 PM &middot; TNT</td><td>ND -10. Ranked vs. ranked.</td></tr>
-<tr><td>No. 10 BYU (11-2) vs. No. 1 Georgia (12-1), CFP quarterfinal, Peach Bowl</td><td>Fri, Jan 1 &middot; 4:00 PM &middot; ABC/ESPN</td><td>UGA -17.5. Ranked vs. ranked.</td></tr>
-<tr><td>No. 5 Texas (11-3) vs. No. 4 Wake Forest (12-1), CFP quarterfinal, Rose Bowl</td><td>Fri, Jan 1 &middot; 8:00 PM &middot; ESPN</td><td>TEX -3. Ranked vs. ranked.</td></tr>
-<tr><td>Wisconsin (8-4) vs. No. 17 Oklahoma (8-4), Citrus Bowl</td><td>Sat, Jan 2 &middot; 12:00 PM &middot; ABC</td><td>OU -3</td></tr>
-</tbody>
-</table></div>
-<p class="muted">Schedules and lines are from ESPN&rsquo;s scoreboard API. In the latest AP Top 25, Miami is No. 6, Texas Tech No. 9 and Florida No. 18. The other tracked teams are unranked.</p>
-</section>
-</article>
 </main>
 <footer>The Daily Brief &middot; College Football Tracker &middot; updated daily at 5:00 a.m. ET</footer>
-<script>document.querySelectorAll('main a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});</script>
+<script>document.querySelectorAll('main a[href]').forEach(a=>{if(a.getAttribute('href')[0]!=='#'){a.target='_blank';a.rel='noopener noreferrer';}});</script>
 </body>
 </html>
